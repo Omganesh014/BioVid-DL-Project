@@ -1,0 +1,12 @@
+Comparison,Model / Mode,Bin_Acc,Bin_MacroF1,Bin_AUROC,Triage3_Acc,Triage3_MacroF1,Triage3_AUROC,Cls5_Acc,Cls5_MacroF1,Cls5_AUROC
+1. Part 1 (Video Only) vs Part 3 (Video Only),Part 1: CNNLSTM (Video Only),0.6816,0.6806,0.7344,0.4671,0.3462,0.6088,0.2753,0.2172,0.585
+1. Part 1 (Video Only) vs Part 3 (Video Only),Part 3: Multimodal CNN (video_only),0.5228,0.5108,0.5162,0.4062,0.3003,0.5041,0.2126,0.2087,0.5076
+2. Part 2 (Emotions Only) vs Part 3 (Emotions Only),Part 2: 3D CNN (emotions_only),0.4985,0.4984,0.5078,0.3897,0.288,0.4857,0.2103,0.2055,0.4949
+2. Part 2 (Emotions Only) vs Part 3 (Emotions Only),Part 2: videoSwin (emotions_only),0.5596,0.5185,0.5943,0.4294,0.3108,0.5467,0.2232,0.1295,0.5392
+2. Part 2 (Emotions Only) vs Part 3 (Emotions Only),Part 3: Multimodal CNN (emotions_only),0.514,0.4326,0.587,0.4109,0.2531,0.5328,0.2009,0.0936,0.5239
+3. Part 1+2 (Video+Emotion) vs Part 3 (Video+Emotions),Part 1 + Part 2 Combined (Video + Emotion),0.664,0.664,0.7375,0.4674,0.3458,0.605,0.2697,0.2039,0.5855
+3. Part 1+2 (Video+Emotion) vs Part 3 (Video+Emotions),Part 3: Multimodal CNN (video_plus_emotions),0.5324,0.5244,0.5644,0.41,0.2601,0.5163,0.2129,0.1698,0.5188
+3. Part 1+2 (Video+Emotion) vs Part 3 (Video+Emotions),Part 1 + Part 2 Combined (Full Spatio-Temporal+Sensory),0.7154,0.7109,0.8383,0.4803,0.352,0.6603,0.2921,0.2292,0.6294
+3. Part 1+2 (Video+Emotion) vs Part 3 (Video+Emotions),Part 3: Multimodal CNN (full: Video+Emotions+Sensory),0.7537,0.7528,0.8556,0.4812,0.3458,0.6724,0.2979,0.2229,0.6339
+4. Part 2 Standalone Full (Spatio-Temporal+Emotion+Sensory),Part 2: 3D CNN (r2plus1d_18 + Emotion + 3x1D-CNN),0.5478,0.47,0.7605,0.4676,0.3447,0.6015,0.2565,0.1858,0.5828
+4. Part 2 Standalone Full (Spatio-Temporal+Emotion+Sensory),Part 2: videoSwin (swin3d_t + Emotion + 3x1D-CNN),0.7044,0.6947,0.8571,0.4909,0.3571,0.6704,0.2871,0.22,0.6395

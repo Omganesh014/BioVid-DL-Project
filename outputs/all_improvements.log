@@ -1,0 +1,229 @@
+=== [STAGE 1/5] DUMP VAL+TEST LOGITS (Saturday 19 December 2026 11:52:20 AM IST) ===
+[full:resnet50] dumped modes=['full'] in 32.8s
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 45816.63it/s]
+[transformers] [1mVivitModel LOAD REPORT[0m from: google/vivit-b-16x2-kinetics400
+Key                 | Status     | 
+--------------------+------------+-
+classifier.bias     | UNEXPECTED | 
+classifier.weight   | UNEXPECTED | 
+pooler.dense.weight | MISSING    | 
+pooler.dense.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[full:vivit] dumped modes=['full'] in 45.2s
+[full:CNNLSTM] dumped modes=['full'] in 16.6s
+[full:3D_CNN] dumped modes=['full', 'emotions_only', 'emotion_sensory'] in 28.6s
+[full:videoSwin] dumped modes=['full', 'emotions_only', 'emotion_sensory'] in 63.3s
+[full:Multimodal_CNN] dumped modes=['full', 'video_only', 'emotions_only', 'video_plus_emotions'] in 33.1s
+[reg:CNNLSTM] dumped modes=['full'] in 16.9s
+[reg:3D_CNN] dumped modes=['full', 'emotions_only', 'emotion_sensory'] in 29.1s
+[reg:videoSwin] dumped modes=['full', 'emotions_only', 'emotion_sensory'] in 63.7s
+[reg:Multimodal_CNN] dumped modes=['full', 'video_only', 'emotions_only', 'video_plus_emotions'] in 33.6s
+ALL DUMPS COMPLETE in 363.1s -> /home/user3/BIOVID-OM/outputs/calibration_dump
+=== [STAGE 2/5] CALIBRATE + HYBRID ENSEMBLE + BOOTSTRAP CI (Saturday 19 December 2026 11:58:27 AM IST) ===
+Saved outputs/calibration_ensemble/calibrated_and_ensemble_metrics.csv (26 rows)
+Hybrid ensemble weights: {
+  "full_resnet50_full": 0.005,
+  "full_vivit_full": 0.005,
+  "full_CNNLSTM_full": 0.005,
+  "full_3D_CNN_full": 0.005,
+  "full_videoSwin_full": 0.545,
+  "full_Multimodal_CNN_full": 0.425,
+  "reg_Multimodal_CNN_full": 0.005,
+  "reg_videoSwin_emotion_sensory": 0.005
+}
+full_3D_CNN_full                       | T=2.19 tau=0.61 | Bin 77.87% -> 82.87% (+5.00%) CI=[0.734, 0.910] | AUC=0.8859 | 5Cls=31.68% | QWK=+0.3995
+full_CNNLSTM_full                      | T=2.27 tau=0.51 | Bin 73.90% -> 73.82% (-0.07%) CI=[0.628, 0.844] | AUC=0.8016 | 5Cls=29.26% | QWK=+0.2988
+full_Multimodal_CNN_full               | T=1.90 tau=0.62 | Bin 74.04% -> 81.03% (+6.99%) CI=[0.723, 0.888] | AUC=0.8905 | 5Cls=30.44% | QWK=+0.3394
+full_videoSwin_full                    | T=1.27 tau=0.43 | Bin 80.88% -> 81.03% (+0.15%) CI=[0.732, 0.886] | AUC=0.8750 | 5Cls=32.56% | QWK=+0.4136
+reg_Multimodal_CNN_full                | T=0.87 tau=0.57 | Bin 75.37% -> 79.63% (+4.26%) CI=[0.715, 0.873] | AUC=0.8556 | 5Cls=29.79% | QWK=+0.3467
+reg_videoSwin_emotion_sensory          | T=1.77 tau=0.61 | Bin 62.57% -> 78.82% (+16.25%) CI=[0.710, 0.861] | AUC=0.8864 | 5Cls=25.12% | QWK=+0.1825
+ENSEMBLE_fixed_Part1+Part2             | T=1.00 tau=0.52 | Bin 81.03% -> 81.47% (+0.44%) CI=[0.721, 0.901] | AUC=0.8892 | 5Cls=32.88% | QWK=+0.4315
+ENSEMBLE_hybrid_val_weighted_full+reg  | T=1.00 tau=0.52 | Bin 81.47% -> 81.47% (+0.00%) CI=[0.733, 0.891] | AUC=0.8891 | 5Cls=33.35% | QWK=+0.4277
+=== [STAGE 3/5] PART C BASELINE-NORMALIZED FAST EVAL (Saturday 19 December 2026 11:58:43 AM IST) ===
+
+=== Part C Baseline-Norm: Multimodal_CNN_full_basenorm (T=1.895) ===
+[Part C | Multimodal_CNN_full_basenorm] 071911_w_24: 310 windows | mean latency=3.91 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_full_basenorm_071911_w_24.png
+[Part C | Multimodal_CNN_full_basenorm] 080709_m_24: 307 windows | mean latency=3.59 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_full_basenorm_080709_m_24.png
+[Part C | Multimodal_CNN_full_basenorm] 082109_m_53: 316 windows | mean latency=3.54 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_full_basenorm_082109_m_53.png
+[Part C | Multimodal_CNN_full_basenorm] 082208_w_45: 310 windows | mean latency=3.46 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_full_basenorm_082208_w_45.png
+[Part C | Multimodal_CNN_full_basenorm] 083109_m_60: 307 windows | mean latency=3.54 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_full_basenorm_083109_m_60.png
+[Part C | Multimodal_CNN_full_basenorm] 100417_m_44: 322 windows | mean latency=3.54 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_full_basenorm_100417_m_44.png
+[Part C | Multimodal_CNN_full_basenorm] 101809_m_59: 305 windows | mean latency=3.55 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_full_basenorm_101809_m_59.png
+[Part C | Multimodal_CNN_full_basenorm] 101814_m_58: 310 windows | mean latency=3.49 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_full_basenorm_101814_m_58.png
+[Part C | Multimodal_CNN_full_basenorm] 111409_w_63: 309 windows | mean latency=3.46 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_full_basenorm_111409_w_63.png
+[Part C | Multimodal_CNN_full_basenorm] 111914_w_63: 297 windows | mean latency=3.51 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_full_basenorm_111914_w_63.png
+[Part C | Multimodal_CNN_full_basenorm] 112909_w_20: 298 windows | mean latency=3.53 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_full_basenorm_112909_w_20.png
+  SUMMARY: {"windows": 3391, "acc_5cls": 0.4736, "macro_f1_5cls": 0.157, "qwk": 0.0085, "mae_exp": 1.6191, "mae_pred": 1.7431, "auc_pain_vs_bl1": 0.5015, "auc_pa4_vs_bl1": 0.4813, "mean_latency_ms": 3.55, "pred_pa4_count": 1347, "pred_bl1_count": 1933, "elapsed_sec": 658.4}
+
+=== Part C Baseline-Norm: Multimodal_CNN_reg_basenorm (T=0.870) ===
+[Part C | Multimodal_CNN_reg_basenorm] 071911_w_24: 310 windows | mean latency=3.48 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_reg_basenorm_071911_w_24.png
+[Part C | Multimodal_CNN_reg_basenorm] 080709_m_24: 307 windows | mean latency=3.64 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_reg_basenorm_080709_m_24.png
+[Part C | Multimodal_CNN_reg_basenorm] 082109_m_53: 316 windows | mean latency=3.49 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_reg_basenorm_082109_m_53.png
+[Part C | Multimodal_CNN_reg_basenorm] 082208_w_45: 310 windows | mean latency=3.56 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_reg_basenorm_082208_w_45.png
+[Part C | Multimodal_CNN_reg_basenorm] 083109_m_60: 307 windows | mean latency=3.58 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_reg_basenorm_083109_m_60.png
+[Part C | Multimodal_CNN_reg_basenorm] 100417_m_44: 322 windows | mean latency=3.52 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_reg_basenorm_100417_m_44.png
+[Part C | Multimodal_CNN_reg_basenorm] 101809_m_59: 305 windows | mean latency=3.55 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_reg_basenorm_101809_m_59.png
+[Part C | Multimodal_CNN_reg_basenorm] 101814_m_58: 310 windows | mean latency=3.51 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_reg_basenorm_101814_m_58.png
+[Part C | Multimodal_CNN_reg_basenorm] 111409_w_63: 309 windows | mean latency=3.55 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_reg_basenorm_111409_w_63.png
+[Part C | Multimodal_CNN_reg_basenorm] 111914_w_63: 297 windows | mean latency=3.51 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_reg_basenorm_111914_w_63.png
+[Part C | Multimodal_CNN_reg_basenorm] 112909_w_20: 298 windows | mean latency=3.51 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_Multimodal_CNN_reg_basenorm_112909_w_20.png
+  SUMMARY: {"windows": 3391, "acc_5cls": 0.6031, "macro_f1_5cls": 0.1782, "qwk": -0.0036, "mae_exp": 1.4543, "mae_pred": 1.24, "auc_pain_vs_bl1": 0.504, "auc_pa4_vs_bl1": 0.4767, "mean_latency_ms": 3.54, "pred_pa4_count": 769, "pred_bl1_count": 2546, "elapsed_sec": 665.7}
+
+=== Part C Baseline-Norm: videoSwin_full_basenorm (T=1.275) ===
+[Part C | videoSwin_full_basenorm] 071911_w_24: 310 windows | mean latency=8.98 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_videoSwin_full_basenorm_071911_w_24.png
+[Part C | videoSwin_full_basenorm] 080709_m_24: 307 windows | mean latency=8.94 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_videoSwin_full_basenorm_080709_m_24.png
+[Part C | videoSwin_full_basenorm] 082109_m_53: 316 windows | mean latency=8.90 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_videoSwin_full_basenorm_082109_m_53.png
+[Part C | videoSwin_full_basenorm] 082208_w_45: 310 windows | mean latency=9.06 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_videoSwin_full_basenorm_082208_w_45.png
+[Part C | videoSwin_full_basenorm] 083109_m_60: 307 windows | mean latency=8.89 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_videoSwin_full_basenorm_083109_m_60.png
+[Part C | videoSwin_full_basenorm] 100417_m_44: 322 windows | mean latency=8.90 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_videoSwin_full_basenorm_100417_m_44.png
+[Part C | videoSwin_full_basenorm] 101809_m_59: 305 windows | mean latency=8.94 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_videoSwin_full_basenorm_101809_m_59.png
+[Part C | videoSwin_full_basenorm] 101814_m_58: 310 windows | mean latency=8.95 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_videoSwin_full_basenorm_101814_m_58.png
+[Part C | videoSwin_full_basenorm] 111409_w_63: 309 windows | mean latency=8.91 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_videoSwin_full_basenorm_111409_w_63.png
+[Part C | videoSwin_full_basenorm] 111914_w_63: 297 windows | mean latency=8.94 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_videoSwin_full_basenorm_111914_w_63.png
+[Part C | videoSwin_full_basenorm] 112909_w_20: 298 windows | mean latency=8.95 ms | plot -> /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/plots/part_c_timeline_videoSwin_full_basenorm_112909_w_20.png
+  SUMMARY: {"windows": 3391, "acc_5cls": 0.6143, "macro_f1_5cls": 0.185, "qwk": 0.0052, "mae_exp": 1.4867, "mae_pred": 1.1569, "auc_pain_vs_bl1": 0.5044, "auc_pa4_vs_bl1": 0.4713, "mean_latency_ms": 8.94, "pred_pa4_count": 630, "pred_bl1_count": 2591, "elapsed_sec": 680.9}
+SAVED /home/user3/BIOVID-OM/outputs/part_c_baseline_norm/part_c_basenorm_summary.json
+=== [STAGE 4/5] V2 GATED ORDINAL TRAINING (Multimodal_CNN, 3D_CNN, videoSwin, 10 ep) (Saturday 19 December 2026 12:32:13 PM IST) ===
+
+============================================================================
+[v2:Multimodal_CNN_v2] backbone=Multimodal_CNN | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (38.0s) | Tr Acc 0.2755 | Val Loss 1.5829 5Cls 0.3233 QWK +0.405 PA2_F1 0.000 Bin 0.7758 AUC 0.8323 | Gates [V=0.11 E=0.07 B=0.82] [BEST VAL SAVED]
+Ep [02/10] (35.6s) | Tr Acc 0.2951 | Val Loss 1.5741 5Cls 0.3160 QWK +0.391 PA2_F1 0.033 Bin 0.7800 AUC 0.8444 | Gates [V=0.20 E=0.19 B=0.60] [BEST VAL SAVED]
+[v2:Multimodal_CNN_v2] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (75.5s) | Tr Acc 0.2991 | Val Loss 1.6209 5Cls 0.3190 QWK +0.392 PA2_F1 0.091 Bin 0.7758 AUC 0.8379 | Gates [V=0.20 E=0.20 B=0.61]
+Ep [04/10] (74.9s) | Tr Acc 0.3153 | Val Loss 1.6329 5Cls 0.3160 QWK +0.402 PA2_F1 0.089 Bin 0.7725 AUC 0.8376 | Gates [V=0.21 E=0.24 B=0.54]
+Ep [05/10] (74.5s) | Tr Acc 0.3266 | Val Loss 1.6795 5Cls 0.2973 QWK +0.350 PA2_F1 0.036 Bin 0.7492 AUC 0.8228 | Gates [V=0.32 E=0.25 B=0.43]
+Ep [06/10] (74.6s) | Tr Acc 0.3452 | Val Loss 1.7161 5Cls 0.2973 QWK +0.345 PA2_F1 0.041 Bin 0.7525 AUC 0.8299 | Gates [V=0.34 E=0.28 B=0.37]
+Ep [07/10] (75.0s) | Tr Acc 0.3590 | Val Loss 1.8582 5Cls 0.2760 QWK +0.297 PA2_F1 0.179 Bin 0.7008 AUC 0.8014 | Gates [V=0.39 E=0.23 B=0.38]
+Ep [08/10] (74.4s) | Tr Acc 0.3744 | Val Loss 1.8510 5Cls 0.2807 QWK +0.323 PA2_F1 0.123 Bin 0.7133 AUC 0.8107 | Gates [V=0.42 E=0.24 B=0.34]
+Ep [09/10] (74.7s) | Tr Acc 0.3881 | Val Loss 1.9618 5Cls 0.2760 QWK +0.299 PA2_F1 0.121 Bin 0.7017 AUC 0.7904 | Gates [V=0.46 E=0.22 B=0.32]
+Ep [10/10] (74.9s) | Tr Acc 0.4005 | Val Loss 2.0119 5Cls 0.2703 QWK +0.275 PA2_F1 0.125 Bin 0.6783 AUC 0.7785 | Gates [V=0.48 E=0.23 B=0.30]
+  [TEST RAW Multimodal_CNN_v2] 5Cls=0.3259 F1=0.2360 QWK=+0.4201 PA2_F1=0.0327 | Bin=0.7985 (S=0.793/Sp=0.804) AUC=0.8892
+  [TEST CAL Multimodal_CNN_v2] T=1.940 tau=0.520 | 5Cls=0.3259 CI=(0.2888, 0.36) QWK=+0.4201 CI=(0.3112, 0.5132) | Bin=0.8000 CI=(0.7159, 0.8779) (S=0.785/Sp=0.815) AUC=0.8892
+
+============================================================================
+[v2:3D_CNN_v2] backbone=3D_CNN | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (69.6s) | Tr Acc 0.2769 | Val Loss 1.5758 5Cls 0.3120 QWK +0.409 PA2_F1 0.170 Bin 0.7758 AUC 0.8507 | Gates [V=0.11 E=0.09 B=0.80] [BEST VAL SAVED]
+Ep [02/10] (69.5s) | Tr Acc 0.3080 | Val Loss 1.6056 5Cls 0.3167 QWK +0.407 PA2_F1 0.063 Bin 0.7758 AUC 0.8403 | Gates [V=0.27 E=0.20 B=0.53]
+[v2:3D_CNN_v2] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (167.4s) | Tr Acc 0.3227 | Val Loss 1.5704 5Cls 0.3373 QWK +0.417 PA2_F1 0.118 Bin 0.7825 AUC 0.8560 | Gates [V=0.25 E=0.24 B=0.51] [BEST VAL SAVED]
+Ep [04/10] (167.4s) | Tr Acc 0.3521 | Val Loss 1.6731 5Cls 0.3167 QWK +0.400 PA2_F1 0.107 Bin 0.7508 AUC 0.8538 | Gates [V=0.34 E=0.26 B=0.40]
+Ep [05/10] (167.0s) | Tr Acc 0.3733 | Val Loss 1.8016 5Cls 0.3043 QWK +0.348 PA2_F1 0.155 Bin 0.7375 AUC 0.8420 | Gates [V=0.36 E=0.18 B=0.47]
+Ep [06/10] (167.0s) | Tr Acc 0.4038 | Val Loss 1.9729 5Cls 0.3000 QWK +0.363 PA2_F1 0.116 Bin 0.7492 AUC 0.8513 | Gates [V=0.38 E=0.19 B=0.44]
+Ep [07/10] (167.2s) | Tr Acc 0.4411 | Val Loss 2.0437 5Cls 0.2973 QWK +0.348 PA2_F1 0.160 Bin 0.7308 AUC 0.8291 | Gates [V=0.43 E=0.19 B=0.38]
+Ep [08/10] (167.2s) | Tr Acc 0.4686 | Val Loss 2.2331 5Cls 0.2853 QWK +0.313 PA2_F1 0.149 Bin 0.7208 AUC 0.8082 | Gates [V=0.51 E=0.18 B=0.31]
+Ep [09/10] (167.1s) | Tr Acc 0.4970 | Val Loss 2.2833 5Cls 0.2873 QWK +0.316 PA2_F1 0.172 Bin 0.7208 AUC 0.8047 | Gates [V=0.52 E=0.17 B=0.31]
+Ep [10/10] (167.2s) | Tr Acc 0.5221 | Val Loss 2.3392 5Cls 0.2780 QWK +0.303 PA2_F1 0.167 Bin 0.7017 AUC 0.7891 | Gates [V=0.56 E=0.17 B=0.27]
+  [TEST RAW 3D_CNN_v2] 5Cls=0.3388 F1=0.2639 QWK=+0.4522 PA2_F1=0.0688 | Bin=0.8228 (S=0.776/Sp=0.869) AUC=0.8975
+  [TEST CAL 3D_CNN_v2] T=2.020 tau=0.555 | 5Cls=0.3388 CI=(0.2981, 0.3774) QWK=+0.4522 CI=(0.3248, 0.5613) | Bin=0.8221 CI=(0.734, 0.9045) (S=0.757/Sp=0.887) AUC=0.8975
+
+============================================================================
+[v2:videoSwin_v2] backbone=videoSwin | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (189.4s) | Tr Acc 0.2766 | Val Loss 1.5434 5Cls 0.3200 QWK +0.404 PA2_F1 0.056 Bin 0.7758 AUC 0.8363 | Gates [V=0.09 E=0.05 B=0.86] [BEST VAL SAVED]
+Ep [02/10] (188.9s) | Tr Acc 0.3049 | Val Loss 1.5411 5Cls 0.3230 QWK +0.402 PA2_F1 0.127 Bin 0.7783 AUC 0.8405 | Gates [V=0.20 E=0.10 B=0.70] [BEST VAL SAVED]
+[v2:videoSwin_v2] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (456.6s) | Tr Acc 0.3166 | Val Loss 1.6380 5Cls 0.3193 QWK +0.403 PA2_F1 0.081 Bin 0.7808 AUC 0.8399 | Gates [V=0.19 E=0.11 B=0.70]
+Ep [04/10] (456.6s) | Tr Acc 0.3358 | Val Loss 1.6369 5Cls 0.3257 QWK +0.423 PA2_F1 0.116 Bin 0.7858 AUC 0.8438 | Gates [V=0.22 E=0.20 B=0.58]
+Ep [05/10] (456.4s) | Tr Acc 0.3432 | Val Loss 1.8032 5Cls 0.3033 QWK +0.371 PA2_F1 0.075 Bin 0.7508 AUC 0.8431 | Gates [V=0.32 E=0.18 B=0.50]
+Ep [06/10] (456.1s) | Tr Acc 0.3673 | Val Loss 1.8475 5Cls 0.3190 QWK +0.395 PA2_F1 0.156 Bin 0.7575 AUC 0.8359 | Gates [V=0.35 E=0.17 B=0.48]
+Ep [07/10] (456.0s) | Tr Acc 0.3853 | Val Loss 1.7859 5Cls 0.3177 QWK +0.398 PA2_F1 0.218 Bin 0.7450 AUC 0.8406 | Gates [V=0.37 E=0.20 B=0.43]
+Ep [08/10] (455.9s) | Tr Acc 0.4098 | Val Loss 1.8954 5Cls 0.3130 QWK +0.403 PA2_F1 0.205 Bin 0.7617 AUC 0.8461 | Gates [V=0.37 E=0.18 B=0.45]
+Ep [09/10] (456.1s) | Tr Acc 0.4206 | Val Loss 2.0037 5Cls 0.3160 QWK +0.388 PA2_F1 0.199 Bin 0.7342 AUC 0.8379 | Gates [V=0.41 E=0.17 B=0.42]
+Ep [10/10] (456.3s) | Tr Acc 0.4317 | Val Loss 2.0266 5Cls 0.3190 QWK +0.386 PA2_F1 0.222 Bin 0.7333 AUC 0.8346 | Gates [V=0.41 E=0.17 B=0.42]
+  [TEST RAW videoSwin_v2] 5Cls=0.3371 F1=0.2509 QWK=+0.4309 PA2_F1=0.1239 | Bin=0.8074 (S=0.771/Sp=0.844) AUC=0.8854
+  [TEST CAL videoSwin_v2] T=1.660 tau=0.500 | 5Cls=0.3371 CI=(0.2988, 0.3719) QWK=+0.4309 CI=(0.3142, 0.5301) | Bin=0.8074 CI=(0.7264, 0.8838) (S=0.771/Sp=0.844) AUC=0.8855
+V2 RUN COMPLETE -> /home/user3/BIOVID-OM/outputs/server_rtx6000_v2/v2_summary.json
+=== [STAGE 5/5] 5-FOLD SUBJECT CV ON Multimodal_CNN_v2 (10 ep x 5 folds) (Saturday 19 December 2026 02:16:39 PM IST) ===
+
+============================================================================
+[v2:Multimodal_CNN_cv5_f0] backbone=Multimodal_CNN | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (32.4s) | Tr Acc 0.2665 | Val Loss 1.5719 5Cls 0.2837 QWK +0.396 PA2_F1 0.065 Bin 0.7755 AUC 0.8695 | Gates [V=0.06 E=0.16 B=0.78] [BEST VAL SAVED]
+Ep [02/10] (30.0s) | Tr Acc 0.2944 | Val Loss 1.5338 5Cls 0.3163 QWK +0.383 PA2_F1 0.038 Bin 0.7848 AUC 0.8802 | Gates [V=0.20 E=0.25 B=0.55] [BEST VAL SAVED]
+[v2:Multimodal_CNN_cv5_f0] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (61.3s) | Tr Acc 0.3041 | Val Loss 1.5382 5Cls 0.3198 QWK +0.401 PA2_F1 0.127 Bin 0.7891 AUC 0.8781 | Gates [V=0.11 E=0.33 B=0.56]
+Ep [04/10] (61.0s) | Tr Acc 0.3072 | Val Loss 1.5175 5Cls 0.3215 QWK +0.405 PA2_F1 0.103 Bin 0.7940 AUC 0.8799 | Gates [V=0.20 E=0.39 B=0.41] [BEST VAL SAVED]
+Ep [05/10] (60.6s) | Tr Acc 0.3219 | Val Loss 1.5800 5Cls 0.3130 QWK +0.386 PA2_F1 0.086 Bin 0.7772 AUC 0.8817 | Gates [V=0.23 E=0.32 B=0.45]
+Ep [06/10] (60.6s) | Tr Acc 0.3355 | Val Loss 1.5620 5Cls 0.3167 QWK +0.402 PA2_F1 0.110 Bin 0.7793 AUC 0.8772 | Gates [V=0.29 E=0.34 B=0.37]
+Ep [07/10] (60.9s) | Tr Acc 0.3445 | Val Loss 1.5821 5Cls 0.3159 QWK +0.392 PA2_F1 0.134 Bin 0.7745 AUC 0.8697 | Gates [V=0.33 E=0.34 B=0.33]
+Ep [08/10] (61.1s) | Tr Acc 0.3589 | Val Loss 1.6092 5Cls 0.3165 QWK +0.386 PA2_F1 0.123 Bin 0.7772 AUC 0.8699 | Gates [V=0.33 E=0.33 B=0.34]
+Ep [09/10] (60.6s) | Tr Acc 0.3749 | Val Loss 1.6756 5Cls 0.3093 QWK +0.375 PA2_F1 0.111 Bin 0.7712 AUC 0.8625 | Gates [V=0.36 E=0.30 B=0.34]
+Ep [10/10] (60.6s) | Tr Acc 0.3738 | Val Loss 1.6667 5Cls 0.3111 QWK +0.370 PA2_F1 0.136 Bin 0.7576 AUC 0.8542 | Gates [V=0.39 E=0.31 B=0.30]
+  [TEST RAW Multimodal_CNN_cv5_f0] 5Cls=0.3324 F1=0.2794 QWK=+0.4576 PA2_F1=0.1346 | Bin=0.8048 (S=0.855/Sp=0.755) AUC=0.8916
+  [TEST CAL Multimodal_CNN_cv5_f0] T=1.515 tau=0.505 | 5Cls=0.3324 CI=(0.3104, 0.3499) QWK=+0.4576 CI=(0.3758, 0.5211) | Bin=0.8048 CI=(0.7462, 0.8509) (S=0.847/Sp=0.763) AUC=0.8916
+
+============================================================================
+[v2:Multimodal_CNN_cv5_f1] backbone=Multimodal_CNN | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (33.6s) | Tr Acc 0.2789 | Val Loss 1.5988 5Cls 0.2778 QWK +0.339 PA2_F1 0.002 Bin 0.7310 AUC 0.7911 | Gates [V=0.13 E=0.28 B=0.59] [BEST VAL SAVED]
+Ep [02/10] (33.4s) | Tr Acc 0.3047 | Val Loss 1.6581 5Cls 0.3057 QWK +0.337 PA2_F1 0.009 Bin 0.7293 AUC 0.8043 | Gates [V=0.21 E=0.27 B=0.52]
+[v2:Multimodal_CNN_cv5_f1] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (66.4s) | Tr Acc 0.3149 | Val Loss 1.7318 5Cls 0.3054 QWK +0.344 PA2_F1 0.043 Bin 0.7380 AUC 0.8096 | Gates [V=0.15 E=0.22 B=0.62]
+Ep [04/10] (66.2s) | Tr Acc 0.3282 | Val Loss 1.6414 5Cls 0.2937 QWK +0.357 PA2_F1 0.004 Bin 0.7489 AUC 0.8157 | Gates [V=0.21 E=0.35 B=0.44]
+Ep [05/10] (66.3s) | Tr Acc 0.3389 | Val Loss 1.7156 5Cls 0.3065 QWK +0.354 PA2_F1 0.095 Bin 0.7375 AUC 0.8117 | Gates [V=0.25 E=0.32 B=0.43]
+Ep [06/10] (66.5s) | Tr Acc 0.3449 | Val Loss 1.7685 5Cls 0.2976 QWK +0.352 PA2_F1 0.065 Bin 0.7446 AUC 0.8123 | Gates [V=0.29 E=0.30 B=0.41]
+Ep [07/10] (66.1s) | Tr Acc 0.3635 | Val Loss 1.7279 5Cls 0.2991 QWK +0.344 PA2_F1 0.113 Bin 0.7408 AUC 0.8103 | Gates [V=0.32 E=0.35 B=0.33]
+Ep [08/10] (66.2s) | Tr Acc 0.3820 | Val Loss 1.7918 5Cls 0.2904 QWK +0.349 PA2_F1 0.100 Bin 0.7408 AUC 0.8139 | Gates [V=0.33 E=0.31 B=0.35]
+Ep [09/10] (66.4s) | Tr Acc 0.3942 | Val Loss 1.8368 5Cls 0.2865 QWK +0.342 PA2_F1 0.105 Bin 0.7402 AUC 0.8126 | Gates [V=0.35 E=0.31 B=0.34]
+Ep [10/10] (66.2s) | Tr Acc 0.4009 | Val Loss 1.8574 5Cls 0.2850 QWK +0.334 PA2_F1 0.111 Bin 0.7299 AUC 0.8058 | Gates [V=0.37 E=0.31 B=0.32]
+  [TEST RAW Multimodal_CNN_cv5_f1] 5Cls=0.2963 F1=0.2451 QWK=+0.4079 PA2_F1=0.0000 | Bin=0.7723 (S=0.666/Sp=0.878) AUC=0.8679
+  [TEST CAL Multimodal_CNN_cv5_f1] T=2.070 tau=0.465 | 5Cls=0.2963 CI=(0.2683, 0.325) QWK=+0.4079 CI=(0.307, 0.4978) | Bin=0.7777 CI=(0.7022, 0.8467) (S=0.707/Sp=0.849) AUC=0.8679
+
+============================================================================
+[v2:Multimodal_CNN_cv5_f2] backbone=Multimodal_CNN | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (33.3s) | Tr Acc 0.2765 | Val Loss 1.5003 5Cls 0.3358 QWK +0.422 PA2_F1 0.076 Bin 0.8061 AUC 0.8925 | Gates [V=0.17 E=0.23 B=0.60] [BEST VAL SAVED]
+Ep [02/10] (32.5s) | Tr Acc 0.2986 | Val Loss 1.5253 5Cls 0.3377 QWK +0.429 PA2_F1 0.042 Bin 0.8110 AUC 0.8962 | Gates [V=0.19 E=0.24 B=0.56]
+[v2:Multimodal_CNN_cv5_f2] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (64.1s) | Tr Acc 0.3112 | Val Loss 1.5505 5Cls 0.3298 QWK +0.446 PA2_F1 0.083 Bin 0.8132 AUC 0.8868 | Gates [V=0.13 E=0.27 B=0.60]
+Ep [04/10] (63.7s) | Tr Acc 0.3222 | Val Loss 1.5259 5Cls 0.3386 QWK +0.431 PA2_F1 0.074 Bin 0.8101 AUC 0.8859 | Gates [V=0.21 E=0.35 B=0.44]
+Ep [05/10] (63.3s) | Tr Acc 0.3324 | Val Loss 1.5703 5Cls 0.3346 QWK +0.440 PA2_F1 0.103 Bin 0.8136 AUC 0.8861 | Gates [V=0.27 E=0.33 B=0.40]
+Ep [06/10] (63.7s) | Tr Acc 0.3490 | Val Loss 1.5296 5Cls 0.3260 QWK +0.436 PA2_F1 0.143 Bin 0.8026 AUC 0.8768 | Gates [V=0.30 E=0.37 B=0.33]
+Ep [07/10] (63.5s) | Tr Acc 0.3586 | Val Loss 1.6059 5Cls 0.3279 QWK +0.417 PA2_F1 0.164 Bin 0.7996 AUC 0.8807 | Gates [V=0.31 E=0.34 B=0.35]
+Ep [08/10] (63.7s) | Tr Acc 0.3818 | Val Loss 1.6357 5Cls 0.3300 QWK +0.419 PA2_F1 0.141 Bin 0.7899 AUC 0.8726 | Gates [V=0.36 E=0.33 B=0.31]
+Ep [09/10] (63.5s) | Tr Acc 0.3894 | Val Loss 1.6619 5Cls 0.3232 QWK +0.407 PA2_F1 0.142 Bin 0.7833 AUC 0.8695 | Gates [V=0.35 E=0.34 B=0.31]
+Ep [10/10] (63.8s) | Tr Acc 0.3936 | Val Loss 1.6901 5Cls 0.3191 QWK +0.396 PA2_F1 0.134 Bin 0.7728 AUC 0.8584 | Gates [V=0.39 E=0.32 B=0.29]
+  [TEST RAW Multimodal_CNN_cv5_f2] 5Cls=0.3017 F1=0.2401 QWK=+0.3364 PA2_F1=0.0813 | Bin=0.7342 (S=0.623/Sp=0.846) AUC=0.8049
+  [TEST CAL Multimodal_CNN_cv5_f2] T=1.495 tau=0.665 | 5Cls=0.3017 CI=(0.2717, 0.3294) QWK=+0.3364 CI=(0.2401, 0.4184) | Bin=0.7250 CI=(0.6587, 0.7883) (S=0.559/Sp=0.891) AUC=0.8049
+
+============================================================================
+[v2:Multimodal_CNN_cv5_f3] backbone=Multimodal_CNN | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (32.6s) | Tr Acc 0.2723 | Val Loss 1.5381 5Cls 0.3096 QWK +0.387 PA2_F1 0.080 Bin 0.7750 AUC 0.8554 | Gates [V=0.14 E=0.06 B=0.80] [BEST VAL SAVED]
+Ep [02/10] (31.3s) | Tr Acc 0.2954 | Val Loss 1.5361 5Cls 0.3094 QWK +0.393 PA2_F1 0.109 Bin 0.7735 AUC 0.8588 | Gates [V=0.37 E=0.21 B=0.42] [BEST VAL SAVED]
+[v2:Multimodal_CNN_cv5_f3] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (62.0s) | Tr Acc 0.3009 | Val Loss 1.5578 5Cls 0.3145 QWK +0.406 PA2_F1 0.113 Bin 0.7821 AUC 0.8522 | Gates [V=0.24 E=0.27 B=0.48]
+Ep [04/10] (61.5s) | Tr Acc 0.3282 | Val Loss 1.5599 5Cls 0.3155 QWK +0.415 PA2_F1 0.061 Bin 0.7852 AUC 0.8644 | Gates [V=0.29 E=0.29 B=0.43]
+Ep [05/10] (61.3s) | Tr Acc 0.3326 | Val Loss 1.6409 5Cls 0.3202 QWK +0.397 PA2_F1 0.091 Bin 0.7852 AUC 0.8589 | Gates [V=0.34 E=0.30 B=0.36]
+Ep [06/10] (61.1s) | Tr Acc 0.3536 | Val Loss 1.6768 5Cls 0.3104 QWK +0.385 PA2_F1 0.066 Bin 0.7643 AUC 0.8454 | Gates [V=0.36 E=0.30 B=0.35]
+Ep [07/10] (61.7s) | Tr Acc 0.3654 | Val Loss 1.6994 5Cls 0.3073 QWK +0.382 PA2_F1 0.085 Bin 0.7622 AUC 0.8510 | Gates [V=0.37 E=0.28 B=0.35]
+Ep [08/10] (61.8s) | Tr Acc 0.3810 | Val Loss 1.7610 5Cls 0.2996 QWK +0.367 PA2_F1 0.085 Bin 0.7383 AUC 0.8297 | Gates [V=0.41 E=0.26 B=0.32]
+Ep [09/10] (61.4s) | Tr Acc 0.3953 | Val Loss 1.8114 5Cls 0.3000 QWK +0.353 PA2_F1 0.099 Bin 0.7214 AUC 0.8145 | Gates [V=0.43 E=0.28 B=0.29]
+Ep [10/10] (61.1s) | Tr Acc 0.4027 | Val Loss 1.8377 5Cls 0.2973 QWK +0.347 PA2_F1 0.092 Bin 0.7158 AUC 0.8114 | Gates [V=0.44 E=0.27 B=0.29]
+  [TEST RAW Multimodal_CNN_cv5_f3] 5Cls=0.3263 F1=0.2554 QWK=+0.4148 PA2_F1=0.1295 | Bin=0.8070 (S=0.731/Sp=0.883) AUC=0.8888
+  [TEST CAL Multimodal_CNN_cv5_f3] T=1.640 tau=0.435 | 5Cls=0.3263 CI=(0.3033, 0.3482) QWK=+0.4148 CI=(0.346, 0.4789) | Bin=0.8127 CI=(0.7699, 0.8544) (S=0.772/Sp=0.854) AUC=0.8888
+
+============================================================================
+[v2:Multimodal_CNN_cv5_f4] backbone=Multimodal_CNN | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (33.3s) | Tr Acc 0.2655 | Val Loss 1.5154 5Cls 0.3289 QWK +0.434 PA2_F1 0.015 Bin 0.8202 AUC 0.8692 | Gates [V=0.07 E=0.17 B=0.77] [BEST VAL SAVED]
+Ep [02/10] (32.3s) | Tr Acc 0.2917 | Val Loss 1.5229 5Cls 0.3282 QWK +0.433 PA2_F1 0.014 Bin 0.8109 AUC 0.8845 | Gates [V=0.16 E=0.20 B=0.64]
+[v2:Multimodal_CNN_cv5_f4] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (61.8s) | Tr Acc 0.3056 | Val Loss 1.4985 5Cls 0.3244 QWK +0.419 PA2_F1 0.030 Bin 0.7992 AUC 0.8842 | Gates [V=0.21 E=0.30 B=0.48] [BEST VAL SAVED]
+Ep [04/10] (61.2s) | Tr Acc 0.3126 | Val Loss 1.5130 5Cls 0.3221 QWK +0.426 PA2_F1 0.125 Bin 0.8044 AUC 0.8865 | Gates [V=0.25 E=0.29 B=0.46]
+Ep [05/10] (61.3s) | Tr Acc 0.3203 | Val Loss 1.4887 5Cls 0.3487 QWK +0.484 PA2_F1 0.137 Bin 0.8310 AUC 0.8898 | Gates [V=0.29 E=0.29 B=0.43] [BEST VAL SAVED]
+Ep [06/10] (61.4s) | Tr Acc 0.3384 | Val Loss 1.5200 5Cls 0.3258 QWK +0.447 PA2_F1 0.185 Bin 0.8020 AUC 0.8806 | Gates [V=0.34 E=0.32 B=0.34]
+Ep [07/10] (61.4s) | Tr Acc 0.3538 | Val Loss 1.5390 5Cls 0.3339 QWK +0.437 PA2_F1 0.147 Bin 0.8052 AUC 0.8798 | Gates [V=0.37 E=0.30 B=0.33]
+Ep [08/10] (61.0s) | Tr Acc 0.3645 | Val Loss 1.5745 5Cls 0.3218 QWK +0.416 PA2_F1 0.161 Bin 0.7964 AUC 0.8779 | Gates [V=0.44 E=0.26 B=0.30]
+Ep [09/10] (61.1s) | Tr Acc 0.3707 | Val Loss 1.5950 5Cls 0.3231 QWK +0.416 PA2_F1 0.165 Bin 0.7940 AUC 0.8769 | Gates [V=0.43 E=0.25 B=0.32]
+Ep [10/10] (61.3s) | Tr Acc 0.3821 | Val Loss 1.6460 5Cls 0.3142 QWK +0.395 PA2_F1 0.157 Bin 0.7722 AUC 0.8624 | Gates [V=0.47 E=0.24 B=0.29]
+  [TEST RAW Multimodal_CNN_cv5_f4] 5Cls=0.3320 F1=0.2665 QWK=+0.4273 PA2_F1=0.1532 | Bin=0.7837 (S=0.777/Sp=0.791) AUC=0.8621
+  [TEST CAL Multimodal_CNN_cv5_f4] T=1.615 tau=0.525 | 5Cls=0.3320 CI=(0.2988, 0.3598) QWK=+0.4273 CI=(0.3122, 0.5209) | Bin=0.7837 CI=(0.707, 0.8469) (S=0.759/Sp=0.808) AUC=0.8621
+V2 RUN COMPLETE -> /home/user3/BIOVID-OM/outputs/server_rtx6000_cv5_multimodal/v2_summary.json
+=== ALL 7 IMPROVEMENTS COMPLETE (Saturday 19 December 2026 03:05:10 PM IST) ===

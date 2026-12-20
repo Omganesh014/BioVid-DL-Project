@@ -1,85 +1,121 @@
-import os
+"""Central configuration for BioVid Parts A+B+C training (RTX 4050 6GB & Server RTX 6000 Ada 48GB)."""
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional
+
+
+PAIN_CLASSES: List[str] = ["BL1", "PA1", "PA2", "PA3", "PA4"]
+TRIAGE_CLASSES: List[str] = ["No_Pain", "Mild_Moderate", "Severe_Pain"]
+
+IMAGENET_MEAN = (0.485, 0.456, 0.406)
+IMAGENET_STD = (0.229, 0.224, 0.225)
+KINETICS_MEAN = (0.43216, 0.394666, 0.37645)
+KINETICS_STD = (0.22803, 0.22145, 0.216989)
 
 
 @dataclass
-class ProjectConfig:
-    # --- Paths ---
-    db_root: Path = Path("/run/media/acernitro/Ventoy/DB")
-    part_a_root: Path = Path("/run/media/acernitro/Ventoy/DB/PartA")
-    samples_csv_path: Path = Path("/run/media/acernitro/Ventoy/DB/PartA/starting_point/samples.csv")
+class LocalPipelineConfig:
     project_root: Path = field(default_factory=lambda: Path(__file__).resolve().parent.parent)
-    output_dir: Path = field(init=False)
-    manifest_dir: Path = field(init=False)
+    db_root: Path = Path("/run/media/acernitro/Ventoy/DB")
+    hsemotion_weights: Path = Path.home() / ".hsemotion" / "enet_b0_8_va_mtl.pt"
+    profile: str = "rtx4050"
+
+    # Existing splits & manifests
+    splits_json: Path = field(init=False)
+    inventory_csv: Path = field(init=False)
+    part_c_manifest_csv: Path = field(init=False)
+    legacy_cache_dir: Path = field(init=False)
+    legacy_cache_manifest: Path = field(init=False)
+
+    # Aligned cache (face crops + f_emotion + GSR/ECG/EMG)
+    aligned_cache_dir: Path = field(init=False)
+    aligned_emotion_dir: Path = field(init=False)
+    aligned_manifest_csv: Path = field(init=False)
+
+    # Outputs
+    results_dir: Path = field(init=False)
     checkpoints_dir: Path = field(init=False)
     logs_dir: Path = field(init=False)
-    visualizations_dir: Path = field(init=False)
-    evaluation_dir: Path = field(init=False)
+    plots_dir: Path = field(init=False)
 
-    # --- Dataset & Labels ---
-    label_map: Dict[int, str] = field(default_factory=lambda: {
-        0: "BL1",  # Baseline (no pain)
-        1: "PA1",  # Lowest pain intensity
-        2: "PA2",  # Pain level 2
-        3: "PA3",  # Pain level 3
-        4: "PA4",  # Highest pain intensity
-    })
+    # Hardware & Training settings
+    num_frames: int = 8
+    image_size: int = 224
+    r2plus1d_size: int = 112
+    bio_channels: int = 3
+    bio_length: int = 2816
+    bio_fs: int = 512
+    emotion_emb_dim: int = 1280
+    emotion_logits_dim: int = 10
+    emotion_feat_dim: int = 1290
+
     num_classes: int = 5
-    raw_fps: float = 25.0
-    raw_frame_count: int = 138
-    raw_width: int = 1388
-    raw_height: int = 1038
+    epochs: int = 25
+    effective_batch_size: int = 16
+    lr: float = 1e-4
+    backbone_lr: Optional[float] = None
+    weight_decay: float = 1e-4
+    dropout: float = 0.3
+    label_smoothing: float = 0.0
+    warmup_epochs: int = 0
+    augment_reg: bool = False
+    results_subdir: Optional[str] = None
+    num_workers: int = 4
+    seed: int = 42
+    use_grad_ckpt: bool = True
 
-    # --- Temporal & Spatial Processing ---
-    num_frames: int = 16           # T: sampled frames per video clip
-    image_size: int = 224          # H = W = 224
-    crop_mode: str = "center_square" # 1038x1038 center crop then resize to 224x224
-    sampling_strategy: str = "uniform" # Uniformly spaced indices across 138 frames
+    # Per-model micro-batch sizes
+    batch_sizes: Dict[str, int] = field(default_factory=lambda: {
+        "resnet50": 4,
+        "vivit": 4,
+        "CNNLSTM": 4,
+        "3D_CNN": 4,
+        "videoSwin": 4,
+        "Multimodal_CNN": 8,
+    })
 
-    # --- ViViT Architecture Parameters ---
-    patch_size: int = 16           # Spatial patch dimension P
-    tubelet_t: int = 1             # Temporal tubelet size t
-    embed_dim: int = 256           # Token embedding dimension D
-    spatial_layers: int = 4        # Number of Spatial Transformer blocks
-    temporal_layers: int = 4       # Number of Temporal Transformer blocks
-    num_heads: int = 4             # Attention heads
-    mlp_dim: int = 512             # Feedforward hidden dimension
-    dropout: float = 0.1           # Dropout rate
+    def __post_init__(self) -> None:
+        if (self.project_root / "DB").exists():
+            self.db_root = self.project_root / "DB"
 
-    # --- Training Hyperparameters ---
-    batch_size: int = 8            # Batch size B (chosen for RTX 4050 6GB VRAM safety)
-    learning_rate: float = 1e-4    # AdamW initial learning rate
-    weight_decay: float = 1e-2     # Weight decay
-    epochs: int = 5                # Number of epochs for demonstration/training
-    num_workers: int = 2           # DataLoader worker threads
-    use_amp: bool = True           # Mixed precision (torch.cuda.amp)
-    gradient_clip_norm: float = 1.0# Max gradient norm
-    seed: int = 42                 # Random seed for full reproducibility
+        biovid_dl = self.project_root / "BioVid-DL"
+        self.splits_json = biovid_dl / "shared/subject_splits/subject_splits.json"
+        self.inventory_csv = biovid_dl / "shared/subject_splits/inventory_with_splits.csv"
+        self.part_c_manifest_csv = biovid_dl / "Part_1_Pain_Recognition/preprocessing/part_c_segmented_manifest.csv"
+        self.legacy_cache_dir = biovid_dl / "shared/cache/part1_pain"
+        self.legacy_cache_manifest = biovid_dl / "shared/cache/part1_cached_manifest.csv"
 
-    # --- Subject Splitting ---
-    train_ratio: float = 0.70      # ~61 subjects
-    val_ratio: float = 0.15        # ~13 subjects
-    test_ratio: float = 0.15       # ~13 subjects
+        if self.profile == "server_48gb":
+            self.num_frames = 16
+            self.effective_batch_size = 32
+            self.num_workers = 12
+            self.use_grad_ckpt = False
+            self.batch_sizes = {
+                "resnet50": 32,
+                "vivit": 32,
+                "CNNLSTM": 32,
+                "3D_CNN": 32,
+                "videoSwin": 32,
+                "Multimodal_CNN": 32,
+            }
+            self.aligned_cache_dir = biovid_dl / "shared/cache/aligned_abc_full_16f"
+            self.aligned_emotion_dir = biovid_dl / "shared/cache/aligned_abc_full_16f_emotion"
+            self.aligned_manifest_csv = biovid_dl / "shared/cache/aligned_abc_full_16f_manifest.csv"
+            self.results_dir = self.project_root / "outputs/server_rtx6000_full"
+        else:
+            self.aligned_cache_dir = biovid_dl / "shared/cache/aligned_abc"
+            self.aligned_emotion_dir = biovid_dl / "shared/cache/aligned_abc_emotion"
+            self.aligned_manifest_csv = biovid_dl / "shared/cache/aligned_abc_manifest.csv"
+            self.results_dir = self.project_root / "outputs/rtx4050_benchmark"
 
-    def __post_init__(self):
-        self.output_dir = self.project_root / "outputs"
-        self.manifest_dir = self.output_dir / "manifest"
-        self.checkpoints_dir = self.output_dir / "checkpoints"
-        self.logs_dir = self.output_dir / "logs"
-        self.visualizations_dir = self.output_dir / "visualizations"
-        self.evaluation_dir = self.output_dir / "evaluation"
+        if self.results_subdir:
+            self.results_dir = self.project_root / "outputs" / self.results_subdir
 
-        for d in [
-            self.output_dir,
-            self.manifest_dir,
-            self.checkpoints_dir,
-            self.logs_dir,
-            self.visualizations_dir,
-            self.evaluation_dir,
-        ]:
+        self.checkpoints_dir = self.results_dir / "checkpoints"
+        self.logs_dir = self.results_dir / "logs"
+        self.plots_dir = self.results_dir / "plots"
+
+        for d in [self.aligned_cache_dir, self.results_dir, self.checkpoints_dir, self.logs_dir, self.plots_dir]:
             d.mkdir(parents=True, exist_ok=True)
-
-
-config = ProjectConfig()
+        if self.profile == "server_48gb":
+            self.aligned_emotion_dir.mkdir(parents=True, exist_ok=True)

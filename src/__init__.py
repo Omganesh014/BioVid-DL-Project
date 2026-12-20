@@ -1,1 +1,0 @@
-# BioVid ViViT Project Package

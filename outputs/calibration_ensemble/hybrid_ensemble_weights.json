@@ -1,0 +1,14 @@
+{
+  "weights": {
+    "full_resnet50_full": 0.005,
+    "full_vivit_full": 0.005,
+    "full_CNNLSTM_full": 0.005,
+    "full_3D_CNN_full": 0.005,
+    "full_videoSwin_full": 0.545,
+    "full_Multimodal_CNN_full": 0.425,
+    "reg_Multimodal_CNN_full": 0.005,
+    "reg_videoSwin_emotion_sensory": 0.005
+  },
+  "val_tau": 0.52,
+  "n_boot": 2000
+}

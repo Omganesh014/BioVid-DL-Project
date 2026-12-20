@@ -1,0 +1,14 @@
+Comparison,Model / Mode,Bin_Acc,Bin_MacroF1,Bin_AUROC,Triage3_Acc,Triage3_MacroF1,Triage3_AUROC,Cls5_Acc,Cls5_MacroF1,Cls5_AUROC
+1. Part 1 (Video Only) vs Part 3 (Video Only),Part 1: resnet50 (Video Only),0.5765,0.5719,0.6677,0.4544,0.331,0.5889,0.2341,0.2155,0.5735
+1. Part 1 (Video Only) vs Part 3 (Video Only),Part 1: vivit (Video Only),0.6691,0.6687,0.7268,0.4759,0.3516,0.6106,0.2797,0.2247,0.6002
+1. Part 1 (Video Only) vs Part 3 (Video Only),Part 1: CNNLSTM (Video Only),0.739,0.7375,0.8016,0.4888,0.3601,0.6428,0.2926,0.2607,0.6167
+1. Part 1 (Video Only) vs Part 3 (Video Only),Part 3: Multimodal CNN (video_only),0.5544,0.5099,0.6563,0.4376,0.3199,0.569,0.2344,0.1865,0.5536
+2. Part 2 (Emotions Only) vs Part 3 (Emotions Only),Part 2: 3D CNN (emotions_only),0.5632,0.5511,0.6018,0.4297,0.3183,0.5404,0.215,0.155,0.5324
+2. Part 2 (Emotions Only) vs Part 3 (Emotions Only),Part 2: videoSwin (emotions_only),0.5735,0.5693,0.6238,0.4076,0.2242,0.5468,0.2079,0.1304,0.5392
+2. Part 2 (Emotions Only) vs Part 3 (Emotions Only),Part 3: Multimodal CNN (emotions_only),0.5632,0.5132,0.6028,0.4353,0.2978,0.5439,0.2321,0.1414,0.5354
+3. Part 1+2 (Video+Emotion) vs Part 3 (Video+Emotions),Part 1 + Part 2 Combined (Video + Emotion),0.7044,0.7044,0.8059,0.4974,0.3688,0.6427,0.2953,0.2561,0.6207
+3. Part 1+2 (Video+Emotion) vs Part 3 (Video+Emotions),Part 3: Multimodal CNN (video_plus_emotions),0.5566,0.5135,0.6741,0.4376,0.303,0.5812,0.2279,0.1519,0.5638
+3. Part 1+2 (Video+Emotion) vs Part 3 (Video+Emotions),Part 1 + Part 2 Combined (Full Spatio-Temporal+Sensory),0.811,0.811,0.8892,0.5156,0.382,0.6994,0.3291,0.2772,0.6666
+3. Part 1+2 (Video+Emotion) vs Part 3 (Video+Emotions),Part 3: Multimodal CNN (full: Video+Emotions+Sensory),0.7404,0.7317,0.8906,0.5024,0.3638,0.695,0.3044,0.2545,0.6583
+4. Part 2 Standalone Full (Spatio-Temporal+Emotion+Sensory),Part 2: 3D CNN (r2plus1d_18 + Emotion + 3x1D-CNN),0.7787,0.777,0.8859,0.5253,0.3873,0.6985,0.3168,0.2525,0.6566
+4. Part 2 Standalone Full (Spatio-Temporal+Emotion+Sensory),Part 2: videoSwin (swin3d_t + Emotion + 3x1D-CNN),0.8088,0.8076,0.875,0.5112,0.4213,0.6802,0.3256,0.2394,0.645

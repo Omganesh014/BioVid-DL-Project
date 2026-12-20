@@ -20,10 +20,17 @@ ENV/
 .DS_Store
 Thumbs.db
 
-# BioVid Local Cache
+# Raw Datasets & Local Caches
+DB/
 BioVid-DL/shared/cache/
+server_backup_*/
 
-# PyTorch Model Checkpoints
+# PyTorch Checkpoints & Large Binary Dumps
 *.pt
 *.pth
+*.bin
+*.npy
+*.npz
+*.pid
 **/checkpoints/
+outputs/calibration_dump/

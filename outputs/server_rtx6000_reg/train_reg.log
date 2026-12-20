@@ -1,0 +1,124 @@
+[Preprocess] Full aligned cache already verified: 26000 samples | subjects={'train': 55, 'val': 10, 'test': 12}
+
+========================================================================
+[CNNLSTM] family=part1 | bs=32 accum=1 eff_bs=32 | epochs=15 | lr=5e-05 bb_lr=1e-05 wd=0.01 drop=0.5 ls=0.1 aug=True
+========================================================================
+Ep [01/15] (165.4s) | Train Loss 1.6375 Acc 0.2067 | Val Loss 1.5963 Acc 0.2140 F1 0.1786 [BEST VAL SAVED]
+Ep [02/15] (168.6s) | Train Loss 1.5997 Acc 0.2449 | Val Loss 1.5781 Acc 0.2820 F1 0.2426 [BEST VAL SAVED]
+Ep [03/15] (167.8s) | Train Loss 1.5578 Acc 0.2789 | Val Loss 1.6063 Acc 0.2577 F1 0.2316
+Ep [04/15] (168.0s) | Train Loss 1.5195 Acc 0.3043 | Val Loss 1.6190 Acc 0.2687 F1 0.2252
+Ep [05/15] (167.7s) | Train Loss 1.4877 Acc 0.3231 | Val Loss 1.7150 Acc 0.2590 F1 0.2280
+Ep [06/15] (167.8s) | Train Loss 1.4542 Acc 0.3491 | Val Loss 1.7237 Acc 0.2623 F1 0.2488
+Ep [07/15] (167.8s) | Train Loss 1.4277 Acc 0.3593 | Val Loss 1.7426 Acc 0.2550 F1 0.2515
+Ep [08/15] (167.6s) | Train Loss 1.3987 Acc 0.3794 | Val Loss 1.7791 Acc 0.2497 F1 0.2426
+Ep [09/15] (168.1s) | Train Loss 1.3715 Acc 0.4012 | Val Loss 1.8134 Acc 0.2513 F1 0.2385
+Ep [10/15] (167.7s) | Train Loss 1.3532 Acc 0.4093 | Val Loss 1.8625 Acc 0.2473 F1 0.2393
+Ep [11/15] (168.1s) | Train Loss 1.3238 Acc 0.4324 | Val Loss 1.9338 Acc 0.2447 F1 0.2330
+Ep [12/15] (167.9s) | Train Loss 1.3075 Acc 0.4433 | Val Loss 2.0006 Acc 0.2390 F1 0.2274
+Ep [13/15] (168.0s) | Train Loss 1.2856 Acc 0.4600 | Val Loss 2.0149 Acc 0.2467 F1 0.2381
+Ep [14/15] (168.0s) | Train Loss 1.2754 Acc 0.4598 | Val Loss 2.0293 Acc 0.2460 F1 0.2349
+Ep [15/15] (168.1s) | Train Loss 1.2698 Acc 0.4668 | Val Loss 2.0336 Acc 0.2450 F1 0.2369
+[CNNLSTM] Training complete. Restoring best val ckpt (epoch 2, val_loss=1.5781) for held-out TEST evaluation...
+  [TEST CNNLSTM::full] 5-Cls Acc=0.2753 F1=0.2172 AUC=0.5850 | 3-Cls Acc=0.4671 F1=0.3462 AUC=0.6088 | Bin Acc=0.6816 F1=0.6806 AUC=0.7344
+
+========================================================================
+[3D_CNN] family=part2 | bs=32 accum=1 eff_bs=32 | epochs=15 | lr=5e-05 bb_lr=1e-05 wd=0.01 drop=0.5 ls=0.1 aug=True
+========================================================================
+Ep [01/15] (167.8s) | Train Loss 2.7859 Acc 0.2017 | Val Loss 1.5929 Acc 0.2717 F1 0.2207 [BEST VAL SAVED]
+Ep [02/15] (167.2s) | Train Loss 2.6819 Acc 0.2770 | Val Loss 1.6540 Acc 0.2287 F1 0.1500
+Ep [03/15] (167.3s) | Train Loss 2.5837 Acc 0.3304 | Val Loss 1.7362 Acc 0.2347 F1 0.1621
+Ep [04/15] (167.2s) | Train Loss 2.5274 Acc 0.3702 | Val Loss 1.7880 Acc 0.2320 F1 0.1678
+Ep [05/15] (167.4s) | Train Loss 2.4766 Acc 0.4020 | Val Loss 1.9303 Acc 0.2200 F1 0.1564
+Ep [06/15] (167.4s) | Train Loss 2.4327 Acc 0.4314 | Val Loss 1.9653 Acc 0.2253 F1 0.1750
+Ep [07/15] (167.6s) | Train Loss 2.3877 Acc 0.4599 | Val Loss 1.9235 Acc 0.2263 F1 0.1830
+Ep [08/15] (167.5s) | Train Loss 2.3412 Acc 0.4905 | Val Loss 2.0634 Acc 0.2247 F1 0.1784
+Ep [09/15] (167.3s) | Train Loss 2.2941 Acc 0.5257 | Val Loss 2.1147 Acc 0.2313 F1 0.1836
+Ep [10/15] (167.7s) | Train Loss 2.2523 Acc 0.5529 | Val Loss 2.1171 Acc 0.2327 F1 0.1918
+Ep [11/15] (167.2s) | Train Loss 2.2199 Acc 0.5735 | Val Loss 2.1816 Acc 0.2317 F1 0.1934
+Ep [12/15] (167.5s) | Train Loss 2.1861 Acc 0.5983 | Val Loss 2.1957 Acc 0.2310 F1 0.1959
+Ep [13/15] (167.2s) | Train Loss 2.1619 Acc 0.6114 | Val Loss 2.2945 Acc 0.2340 F1 0.1938
+Ep [14/15] (167.1s) | Train Loss 2.1446 Acc 0.6253 | Val Loss 2.3164 Acc 0.2327 F1 0.1938
+Ep [15/15] (167.3s) | Train Loss 2.1264 Acc 0.6360 | Val Loss 2.3182 Acc 0.2327 F1 0.1940
+[3D_CNN] Training complete. Restoring best val ckpt (epoch 1, val_loss=1.5929) for held-out TEST evaluation...
+  [TEST 3D_CNN::full] 5-Cls Acc=0.2565 F1=0.1858 AUC=0.5828 | 3-Cls Acc=0.4676 F1=0.3447 AUC=0.6015 | Bin Acc=0.5478 F1=0.4700 AUC=0.7605
+  [TEST 3D_CNN::emotions_only] 5-Cls Acc=0.2103 F1=0.2055 AUC=0.4949 | 3-Cls Acc=0.3897 F1=0.2880 AUC=0.4857 | Bin Acc=0.4985 F1=0.4984 AUC=0.5078
+  [TEST 3D_CNN::emotion_sensory] 5-Cls Acc=0.2456 F1=0.2239 AUC=0.5545 | 3-Cls Acc=0.4518 F1=0.3304 AUC=0.5772 | Bin Acc=0.5941 F1=0.5650 AUC=0.7036
+
+========================================================================
+[videoSwin] family=part2 | bs=32 accum=1 eff_bs=32 | epochs=15 | lr=5e-05 bb_lr=1e-05 wd=0.01 drop=0.5 ls=0.1 aug=True
+========================================================================
+Ep [01/15] (453.7s) | Train Loss 2.7794 Acc 0.2110 | Val Loss 1.5978 Acc 0.2293 F1 0.1569 [BEST VAL SAVED]
+Ep [02/15] (453.1s) | Train Loss 2.6933 Acc 0.2693 | Val Loss 1.6510 Acc 0.2157 F1 0.1232
+Ep [03/15] (453.3s) | Train Loss 2.6139 Acc 0.3192 | Val Loss 1.7032 Acc 0.2337 F1 0.1392
+Ep [04/15] (453.4s) | Train Loss 2.5834 Acc 0.3347 | Val Loss 1.5651 Acc 0.3053 F1 0.2470 [BEST VAL SAVED]
+Ep [05/15] (453.0s) | Train Loss 2.5500 Acc 0.3537 | Val Loss 1.6756 Acc 0.2663 F1 0.2161
+Ep [06/15] (453.2s) | Train Loss 2.5249 Acc 0.3665 | Val Loss 1.6237 Acc 0.2833 F1 0.2699
+Ep [07/15] (453.0s) | Train Loss 2.4956 Acc 0.3884 | Val Loss 1.7074 Acc 0.2843 F1 0.2692
+Ep [08/15] (453.1s) | Train Loss 2.4699 Acc 0.4005 | Val Loss 1.7416 Acc 0.2810 F1 0.2676
+Ep [09/15] (453.4s) | Train Loss 2.4494 Acc 0.4070 | Val Loss 1.7876 Acc 0.2773 F1 0.2602
+Ep [10/15] (453.1s) | Train Loss 2.4318 Acc 0.4224 | Val Loss 1.7876 Acc 0.2773 F1 0.2655
+Ep [11/15] (453.2s) | Train Loss 2.4165 Acc 0.4334 | Val Loss 1.8420 Acc 0.2763 F1 0.2689
+Ep [12/15] (453.3s) | Train Loss 2.3979 Acc 0.4437 | Val Loss 1.8359 Acc 0.2787 F1 0.2690
+Ep [13/15] (453.1s) | Train Loss 2.3915 Acc 0.4469 | Val Loss 1.8227 Acc 0.2820 F1 0.2714
+Ep [14/15] (453.8s) | Train Loss 2.3805 Acc 0.4519 | Val Loss 1.8857 Acc 0.2813 F1 0.2703
+Ep [15/15] (453.0s) | Train Loss 2.3797 Acc 0.4537 | Val Loss 1.8436 Acc 0.2720 F1 0.2668
+[videoSwin] Training complete. Restoring best val ckpt (epoch 4, val_loss=1.5651) for held-out TEST evaluation...
+  [TEST videoSwin::full] 5-Cls Acc=0.2871 F1=0.2200 AUC=0.6395 | 3-Cls Acc=0.4909 F1=0.3571 AUC=0.6704 | Bin Acc=0.7044 F1=0.6947 AUC=0.8571
+  [TEST videoSwin::emotions_only] 5-Cls Acc=0.2232 F1=0.1295 AUC=0.5392 | 3-Cls Acc=0.4294 F1=0.3108 AUC=0.5467 | Bin Acc=0.5596 F1=0.5185 AUC=0.5943
+  [TEST videoSwin::emotion_sensory] 5-Cls Acc=0.2512 F1=0.1467 AUC=0.6472 | 3-Cls Acc=0.4632 F1=0.3099 AUC=0.6941 | Bin Acc=0.6257 F1=0.5722 AUC=0.8865
+
+========================================================================
+[Multimodal_CNN] family=part3 | bs=32 accum=1 eff_bs=32 | epochs=15 | lr=5e-05 bb_lr=1e-05 wd=0.01 drop=0.5 ls=0.1 aug=True
+========================================================================
+Ep [01/15] (74.0s) | Train Loss 3.3733 Acc 0.2054 | Val Loss 1.6004 Acc 0.2317 F1 0.1970 [BEST VAL SAVED]
+Ep [02/15] (72.5s) | Train Loss 3.3012 Acc 0.2504 | Val Loss 1.5437 Acc 0.2747 F1 0.2064 [BEST VAL SAVED]
+Ep [03/15] (72.4s) | Train Loss 3.2338 Acc 0.2974 | Val Loss 1.5741 Acc 0.2503 F1 0.1905
+Ep [04/15] (72.8s) | Train Loss 3.2007 Acc 0.3120 | Val Loss 1.5517 Acc 0.2767 F1 0.2213
+Ep [05/15] (72.7s) | Train Loss 3.1623 Acc 0.3314 | Val Loss 1.5576 Acc 0.2787 F1 0.2263
+Ep [06/15] (72.6s) | Train Loss 3.1134 Acc 0.3430 | Val Loss 1.5922 Acc 0.2927 F1 0.2469
+Ep [07/15] (72.6s) | Train Loss 3.0671 Acc 0.3601 | Val Loss 1.6709 Acc 0.2700 F1 0.2351
+Ep [08/15] (72.7s) | Train Loss 3.0333 Acc 0.3702 | Val Loss 1.7175 Acc 0.2580 F1 0.2323
+Ep [09/15] (72.4s) | Train Loss 3.0077 Acc 0.3776 | Val Loss 1.7329 Acc 0.2600 F1 0.2394
+Ep [10/15] (72.6s) | Train Loss 2.9794 Acc 0.3895 | Val Loss 1.8176 Acc 0.2587 F1 0.2359
+Ep [11/15] (72.6s) | Train Loss 2.9553 Acc 0.3987 | Val Loss 1.8076 Acc 0.2597 F1 0.2436
+Ep [12/15] (72.6s) | Train Loss 2.9382 Acc 0.4023 | Val Loss 1.8616 Acc 0.2583 F1 0.2415
+Ep [13/15] (72.5s) | Train Loss 2.9265 Acc 0.4126 | Val Loss 1.8565 Acc 0.2540 F1 0.2378
+Ep [14/15] (72.5s) | Train Loss 2.9163 Acc 0.4137 | Val Loss 1.8631 Acc 0.2563 F1 0.2398
+Ep [15/15] (72.8s) | Train Loss 2.9073 Acc 0.4228 | Val Loss 1.8724 Acc 0.2580 F1 0.2430
+[Multimodal_CNN] Training complete. Restoring best val ckpt (epoch 2, val_loss=1.5437) for held-out TEST evaluation...
+  [TEST Multimodal_CNN::full] 5-Cls Acc=0.2979 F1=0.2229 AUC=0.6339 | 3-Cls Acc=0.4812 F1=0.3458 AUC=0.6724 | Bin Acc=0.7537 F1=0.7528 AUC=0.8556
+  [TEST Multimodal_CNN::video_only] 5-Cls Acc=0.2126 F1=0.2087 AUC=0.5076 | 3-Cls Acc=0.4062 F1=0.3003 AUC=0.5041 | Bin Acc=0.5228 F1=0.5108 AUC=0.5162
+  [TEST Multimodal_CNN::emotions_only] 5-Cls Acc=0.2009 F1=0.0936 AUC=0.5239 | 3-Cls Acc=0.4109 F1=0.2531 AUC=0.5328 | Bin Acc=0.5140 F1=0.4326 AUC=0.5870
+  [TEST Multimodal_CNN::video_plus_emotions] 5-Cls Acc=0.2129 F1=0.1698 AUC=0.5188 | 3-Cls Acc=0.4100 F1=0.2601 AUC=0.5163 | Bin Acc=0.5324 F1=0.5244 AUC=0.5644
+
+Saved Required Comparison Matrix -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/required_comparison_matrix.csv
+Saved comparison matrix chart -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/comparison_matrix_overview.png
+
+=== Running Part C Continuous Pain Monitoring (Multimodal_CNN) ===
+[Part C | Multimodal_CNN] 071911_w_24: 310 windows | mean latency=6.03 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_Multimodal_CNN_071911_w_24.png
+[Part C | Multimodal_CNN] 080709_m_24: 307 windows | mean latency=6.11 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_Multimodal_CNN_080709_m_24.png
+[Part C | Multimodal_CNN] 082109_m_53: 316 windows | mean latency=6.11 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_Multimodal_CNN_082109_m_53.png
+[Part C | Multimodal_CNN] 082208_w_45: 310 windows | mean latency=6.23 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_Multimodal_CNN_082208_w_45.png
+[Part C | Multimodal_CNN] 083109_m_60: 307 windows | mean latency=7.24 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_Multimodal_CNN_083109_m_60.png
+[Part C | Multimodal_CNN] 100417_m_44: 322 windows | mean latency=8.70 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_Multimodal_CNN_100417_m_44.png
+[Part C | Multimodal_CNN] 101809_m_59: 305 windows | mean latency=7.06 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_Multimodal_CNN_101809_m_59.png
+[Part C | Multimodal_CNN] 101814_m_58: 310 windows | mean latency=7.54 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_Multimodal_CNN_101814_m_58.png
+[Part C | Multimodal_CNN] 111409_w_63: 309 windows | mean latency=5.75 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_Multimodal_CNN_111409_w_63.png
+[Part C | Multimodal_CNN] 111914_w_63: 297 windows | mean latency=6.09 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_Multimodal_CNN_111914_w_63.png
+[Part C | Multimodal_CNN] 112909_w_20: 298 windows | mean latency=5.90 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_Multimodal_CNN_112909_w_20.png
+Part C monitoring complete (Multimodal_CNN): 3391 total sliding windows evaluated.
+
+=== Running Part C Continuous Pain Monitoring (videoSwin) ===
+[Part C | videoSwin] 071911_w_24: 310 windows | mean latency=11.87 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_videoSwin_071911_w_24.png
+[Part C | videoSwin] 080709_m_24: 307 windows | mean latency=12.18 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_videoSwin_080709_m_24.png
+[Part C | videoSwin] 082109_m_53: 316 windows | mean latency=11.86 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_videoSwin_082109_m_53.png
+[Part C | videoSwin] 082208_w_45: 310 windows | mean latency=12.05 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_videoSwin_082208_w_45.png
+[Part C | videoSwin] 083109_m_60: 307 windows | mean latency=12.06 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_videoSwin_083109_m_60.png
+[Part C | videoSwin] 100417_m_44: 322 windows | mean latency=12.12 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_videoSwin_100417_m_44.png
+[Part C | videoSwin] 101809_m_59: 305 windows | mean latency=12.10 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_videoSwin_101809_m_59.png
+[Part C | videoSwin] 101814_m_58: 310 windows | mean latency=11.69 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_videoSwin_101814_m_58.png
+[Part C | videoSwin] 111409_w_63: 309 windows | mean latency=11.94 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_videoSwin_111409_w_63.png
+[Part C | videoSwin] 111914_w_63: 297 windows | mean latency=12.44 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_videoSwin_111914_w_63.png
+[Part C | videoSwin] 112909_w_20: 298 windows | mean latency=12.30 ms | plot -> /home/user3/BIOVID-OM/outputs/server_rtx6000_reg/plots/part_c_timeline_videoSwin_112909_w_20.png
+Part C monitoring complete (videoSwin): 3391 total sliding windows evaluated.
+RealTimePainPredictor smoke test OK (Multimodal_CNN): {'pred_class': 'PA4', 'pred_id': 4, 'expected_pain_level': 2.6008, 'probs': [0.11298643052577972, 0.14514830708503723, 0.13535918295383453, 0.2410682886838913, 0.36543771624565125], 'smoothed_probs': [0.11298643052577972, 0.14514830708503723, 0.13535918295383453, 0.2410682886838913, 0.36543771624565125], 'latency_ms': 3.69}

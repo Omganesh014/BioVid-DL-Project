@@ -1,0 +1,249 @@
+=== START Tuesday 15 December 2026 11:36:54 AM IST ===
+GPU check:
+2.15.0+cu132 True NVIDIA RTX 6000 Ada Generation
+=== [1/7] Part 1 Pain Recognition (train_part1_fast.py) ===
+Downloading: "https://download.pytorch.org/models/resnet50-11ad3fa6.pth" to /home/user3/.cache/torch/hub/checkpoints/resnet50-11ad3fa6.pth
+  0%|          | 0.00/97.8M [00:00<?, ?B/s]  0%|          | 384k/97.8M [00:00<00:29, 3.51MB/s]  1%|          | 1.12M/97.8M [00:00<00:17, 5.76MB/s]  2%|▏         | 1.75M/97.8M [00:00<00:19, 5.04MB/s]  4%|▍         | 4.12M/97.8M [00:00<00:08, 11.5MB/s]  5%|▌         | 5.38M/97.8M [00:00<00:08, 11.5MB/s]  7%|▋         | 6.62M/97.8M [00:00<00:08, 11.4MB/s]  8%|▊         | 7.75M/97.8M [00:00<00:08, 11.3MB/s]  9%|▉         | 8.88M/97.8M [00:00<00:08, 11.3MB/s] 10%|█         | 10.0M/97.8M [00:01<00:08, 11.2MB/s] 11%|█▏        | 11.1M/97.8M [00:01<00:08, 11.2MB/s] 13%|█▎        | 12.2M/97.8M [00:01<00:08, 11.2MB/s] 14%|█▎        | 13.4M/97.8M [00:01<00:07, 11.2MB/s] 15%|█▍        | 14.5M/97.8M [00:01<00:07, 11.1MB/s] 16%|█▌        | 15.6M/97.8M [00:01<00:07, 11.1MB/s] 17%|█▋        | 16.8M/97.8M [00:01<00:07, 11.1MB/s] 18%|█▊        | 17.9M/97.8M [00:01<00:07, 11.1MB/s] 19%|█▉        | 19.0M/97.8M [00:01<00:07, 11.1MB/s] 21%|██        | 20.1M/97.8M [00:01<00:07, 11.1MB/s] 22%|██▏       | 21.2M/97.8M [00:02<00:07, 11.1MB/s] 23%|██▎       | 22.4M/97.8M [00:02<00:07, 11.1MB/s] 24%|██▍       | 23.5M/97.8M [00:02<00:06, 11.1MB/s] 25%|██▌       | 24.6M/97.8M [00:02<00:06, 11.1MB/s] 26%|██▋       | 25.8M/97.8M [00:02<00:07, 10.5MB/s] 28%|██▊       | 27.1M/97.8M [00:02<00:06, 11.4MB/s] 29%|██▉       | 28.2M/97.8M [00:02<00:06, 11.5MB/s] 30%|███       | 29.4M/97.8M [00:02<00:06, 11.4MB/s] 31%|███       | 30.5M/97.8M [00:02<00:06, 11.5MB/s] 32%|███▏      | 31.6M/97.8M [00:03<00:06, 10.4MB/s] 34%|███▍      | 33.1M/97.8M [00:03<00:05, 11.8MB/s] 35%|███▌      | 34.4M/97.8M [00:03<00:05, 11.8MB/s] 36%|███▋      | 35.6M/97.8M [00:03<00:05, 11.7MB/s] 38%|███▊      | 36.9M/97.8M [00:03<00:05, 11.7MB/s] 39%|███▉      | 38.0M/97.8M [00:03<00:05, 10.6MB/s] 40%|████      | 39.5M/97.8M [00:03<00:05, 11.9MB/s] 42%|████▏     | 40.8M/97.8M [00:03<00:05, 11.8MB/s] 43%|████▎     | 42.0M/97.8M [00:03<00:05, 11.6MB/s] 44%|████▍     | 43.1M/97.8M [00:04<00:04, 11.6MB/s] 45%|████▌     | 44.2M/97.8M [00:04<00:05, 10.6MB/s] 47%|████▋     | 45.8M/97.8M [00:04<00:04, 11.9MB/s] 48%|████▊     | 47.0M/97.8M [00:04<00:04, 11.8MB/s] 49%|████▉     | 48.2M/97.8M [00:04<00:04, 11.7MB/s] 51%|█████     | 49.5M/97.8M [00:04<00:04, 11.6MB/s] 52%|█████▏    | 50.6M/97.8M [00:04<00:04, 10.7MB/s] 53%|█████▎    | 52.1M/97.8M [00:04<00:04, 11.9MB/s] 55%|█████▍    | 53.4M/97.8M [00:05<00:03, 11.8MB/s] 56%|█████▌    | 54.6M/97.8M [00:05<00:03, 11.7MB/s] 57%|█████▋    | 55.8M/97.8M [00:05<00:03, 11.6MB/s] 58%|█████▊    | 56.9M/97.8M [00:05<00:04, 10.7MB/s] 60%|█████▉    | 58.4M/97.8M [00:05<00:03, 11.9MB/s] 61%|██████    | 59.6M/97.8M [00:05<00:03, 11.8MB/s] 62%|██████▏   | 60.9M/97.8M [00:05<00:03, 11.6MB/s] 63%|██████▎   | 62.0M/97.8M [00:05<00:03, 11.7MB/s] 65%|██████▍   | 63.1M/97.8M [00:05<00:03, 10.6MB/s] 66%|██████▌   | 64.6M/97.8M [00:06<00:02, 11.9MB/s] 67%|██████▋   | 65.9M/97.8M [00:06<00:02, 11.8MB/s] 69%|██████▊   | 67.1M/97.8M [00:06<00:02, 11.7MB/s] 70%|██████▉   | 68.2M/97.8M [00:06<00:02, 11.7MB/s] 71%|███████   | 69.4M/97.8M [00:06<00:02, 10.8MB/s] 72%|███████▏  | 70.8M/97.8M [00:06<00:02, 11.8MB/s] 74%|███████▎  | 72.0M/97.8M [00:06<00:02, 11.7MB/s] 75%|███████▍  | 73.2M/97.8M [00:06<00:02, 11.6MB/s] 76%|███████▌  | 74.4M/97.8M [00:06<00:02, 11.6MB/s] 77%|███████▋  | 75.5M/97.8M [00:07<00:02, 10.9MB/s] 79%|███████▊  | 76.9M/97.8M [00:07<00:01, 11.8MB/s] 80%|███████▉  | 78.1M/97.8M [00:07<00:01, 11.7MB/s] 81%|████████  | 79.4M/97.8M [00:07<00:01, 11.6MB/s] 82%|████████▏ | 80.5M/97.8M [00:07<00:01, 11.6MB/s] 83%|████████▎ | 81.6M/97.8M [00:07<00:01, 10.9MB/s] 85%|████████▍ | 83.0M/97.8M [00:07<00:01, 11.6MB/s] 86%|████████▌ | 84.1M/97.8M [00:07<00:01, 11.6MB/s] 87%|████████▋ | 85.2M/97.8M [00:07<00:01, 11.0MB/s] 89%|████████▊ | 86.6M/97.8M [00:08<00:01, 11.6MB/s] 90%|████████▉ | 87.8M/97.8M [00:08<00:00, 11.6MB/s] 91%|█████████ | 88.9M/97.8M [00:08<00:00, 11.6MB/s] 92%|█████████▏| 90.0M/97.8M [00:08<00:00, 11.6MB/s] 93%|█████████▎| 91.1M/97.8M [00:08<00:00, 11.4MB/s] 94%|█████████▍| 92.2M/97.8M [00:08<00:00, 11.5MB/s] 95%|█████████▌| 93.4M/97.8M [00:08<00:00, 10.5MB/s] 97%|█████████▋| 94.9M/97.8M [00:08<00:00, 11.8MB/s] 98%|█████████▊| 96.1M/97.8M [00:08<00:00, 11.8MB/s]100%|█████████▉| 97.4M/97.8M [00:09<00:00, 11.6MB/s]100%|██████████| 97.8M/97.8M [00:09<00:00, 11.3MB/s]
+
+========================================
+Training ResNet50 on cuda (Max Epochs: 35, Accum: 4, Effective Batch: 32)
+========================================
+Epoch [01/35] (6.5s) — Train Loss: 1.1622, Train Acc: 0.1820 | Val Loss: 1.1539, Val Acc: 0.1800 [BEST CHECKPOINT SAVED]
+Epoch [02/35] (5.8s) — Train Loss: 1.1503, Train Acc: 0.2240 | Val Loss: 1.1530, Val Acc: 0.2000 [BEST CHECKPOINT SAVED]
+Epoch [03/35] (5.6s) — Train Loss: 1.1465, Train Acc: 0.2660 | Val Loss: 1.1536, Val Acc: 0.1800
+Epoch [04/35] (5.6s) — Train Loss: 1.1380, Train Acc: 0.2760 | Val Loss: 1.1554, Val Acc: 0.1867
+Epoch [05/35] (5.4s) — Train Loss: 1.1282, Train Acc: 0.2960 | Val Loss: 1.1571, Val Acc: 0.2000
+Epoch [06/35] (5.2s) — Train Loss: 1.1150, Train Acc: 0.3140 | Val Loss: 1.1615, Val Acc: 0.1533
+Epoch [07/35] (5.3s) — Train Loss: 1.1053, Train Acc: 0.3260 | Val Loss: 1.1695, Val Acc: 0.1733
+Epoch [08/35] (5.4s) — Train Loss: 1.0935, Train Acc: 0.3200 | Val Loss: 1.1831, Val Acc: 0.1533
+Epoch [09/35] (5.3s) — Train Loss: 1.0656, Train Acc: 0.3260 | Val Loss: 1.1874, Val Acc: 0.1533
+--> Early stopping triggered at Epoch 9. Best Val Loss: 1.1530, Best Val Acc: 0.2000
+Restoring best weights for ResNet50 (Lowest Val Loss: 1.1530)...
+[ResNet50] Complete — Acc: 0.1900 (19.00%), Macro-F1: 0.1689, MAE: 1.680, QWK: 0.005
+
+========================================
+Training ViViT on cuda (Max Epochs: 35, Accum: 4, Effective Batch: 32)
+========================================
+Epoch [01/35] (5.3s) — Train Loss: 1.2546, Train Acc: 0.1860 | Val Loss: 1.1591, Val Acc: 0.2000 [BEST CHECKPOINT SAVED]
+Epoch [02/35] (5.2s) — Train Loss: 1.1985, Train Acc: 0.1720 | Val Loss: 1.1770, Val Acc: 0.2000
+Epoch [03/35] (5.0s) — Train Loss: 1.1789, Train Acc: 0.2140 | Val Loss: 1.1739, Val Acc: 0.2000
+Epoch [04/35] (5.3s) — Train Loss: 1.1858, Train Acc: 0.2060 | Val Loss: 1.1681, Val Acc: 0.2000
+Epoch [05/35] (5.2s) — Train Loss: 1.1856, Train Acc: 0.1720 | Val Loss: 1.1548, Val Acc: 0.2000 [BEST CHECKPOINT SAVED]
+Epoch [06/35] (5.4s) — Train Loss: 1.1778, Train Acc: 0.1980 | Val Loss: 1.1604, Val Acc: 0.2000
+Epoch [07/35] (5.4s) — Train Loss: 1.1616, Train Acc: 0.2080 | Val Loss: 1.1600, Val Acc: 0.2000
+Epoch [08/35] (5.2s) — Train Loss: 1.1731, Train Acc: 0.2140 | Val Loss: 1.1546, Val Acc: 0.2000 [BEST CHECKPOINT SAVED]
+Epoch [09/35] (5.5s) — Train Loss: 1.1704, Train Acc: 0.1920 | Val Loss: 1.1552, Val Acc: 0.2000
+Epoch [10/35] (5.5s) — Train Loss: 1.1672, Train Acc: 0.1920 | Val Loss: 1.1539, Val Acc: 0.2000 [BEST CHECKPOINT SAVED]
+Epoch [11/35] (5.5s) — Train Loss: 1.1679, Train Acc: 0.1940 | Val Loss: 1.1559, Val Acc: 0.2000
+Epoch [12/35] (5.6s) — Train Loss: 1.1645, Train Acc: 0.1960 | Val Loss: 1.1539, Val Acc: 0.2000
+Epoch [13/35] (5.4s) — Train Loss: 1.1632, Train Acc: 0.1860 | Val Loss: 1.1542, Val Acc: 0.2000
+Epoch [14/35] (5.1s) — Train Loss: 1.1649, Train Acc: 0.1700 | Val Loss: 1.1541, Val Acc: 0.1933
+Epoch [15/35] (5.1s) — Train Loss: 1.1614, Train Acc: 0.1940 | Val Loss: 1.1580, Val Acc: 0.2000
+Epoch [16/35] (5.6s) — Train Loss: 1.1606, Train Acc: 0.1980 | Val Loss: 1.1544, Val Acc: 0.2000
+Epoch [17/35] (5.6s) — Train Loss: 1.1651, Train Acc: 0.1900 | Val Loss: 1.1525, Val Acc: 0.2067 [BEST CHECKPOINT SAVED]
+Epoch [18/35] (5.1s) — Train Loss: 1.1627, Train Acc: 0.1740 | Val Loss: 1.1531, Val Acc: 0.2000
+Epoch [19/35] (5.5s) — Train Loss: 1.1604, Train Acc: 0.1940 | Val Loss: 1.1526, Val Acc: 0.2000
+Epoch [20/35] (5.2s) — Train Loss: 1.1652, Train Acc: 0.1960 | Val Loss: 1.1539, Val Acc: 0.1933
+Epoch [21/35] (5.1s) — Train Loss: 1.1584, Train Acc: 0.2160 | Val Loss: 1.1554, Val Acc: 0.2000
+Epoch [22/35] (5.3s) — Train Loss: 1.1685, Train Acc: 0.1940 | Val Loss: 1.1540, Val Acc: 0.2000
+Epoch [23/35] (5.2s) — Train Loss: 1.1565, Train Acc: 0.2140 | Val Loss: 1.1532, Val Acc: 0.2000
+Epoch [24/35] (5.3s) — Train Loss: 1.1565, Train Acc: 0.1840 | Val Loss: 1.1521, Val Acc: 0.2000 [BEST CHECKPOINT SAVED]
+Epoch [25/35] (5.3s) — Train Loss: 1.1617, Train Acc: 0.1960 | Val Loss: 1.1531, Val Acc: 0.2000
+Epoch [26/35] (5.2s) — Train Loss: 1.1544, Train Acc: 0.2080 | Val Loss: 1.1523, Val Acc: 0.2000
+Epoch [27/35] (5.4s) — Train Loss: 1.1492, Train Acc: 0.2360 | Val Loss: 1.1522, Val Acc: 0.1933
+Epoch [28/35] (5.5s) — Train Loss: 1.1567, Train Acc: 0.2180 | Val Loss: 1.1526, Val Acc: 0.1733
+Epoch [29/35] (5.5s) — Train Loss: 1.1561, Train Acc: 0.1880 | Val Loss: 1.1522, Val Acc: 0.2067
+Epoch [30/35] (4.9s) — Train Loss: 1.1551, Train Acc: 0.1940 | Val Loss: 1.1522, Val Acc: 0.1933
+Epoch [31/35] (5.4s) — Train Loss: 1.1537, Train Acc: 0.1900 | Val Loss: 1.1524, Val Acc: 0.1933
+--> Early stopping triggered at Epoch 31. Best Val Loss: 1.1521, Best Val Acc: 0.2000
+Restoring best weights for ViViT (Lowest Val Loss: 1.1521)...
+[ViViT] Complete — Acc: 0.1900 (19.00%), Macro-F1: 0.1134, MAE: 1.325, QWK: -0.036
+Downloading: "https://download.pytorch.org/models/resnet18-f37072fd.pth" to /home/user3/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+  0%|          | 0.00/44.7M [00:00<?, ?B/s]  1%|▏         | 640k/44.7M [00:00<00:07, 6.37MB/s]  3%|▎         | 1.38M/44.7M [00:00<00:07, 6.29MB/s]  7%|▋         | 3.12M/44.7M [00:00<00:03, 10.9MB/s] 10%|▉         | 4.25M/44.7M [00:00<00:03, 11.2MB/s] 12%|█▏        | 5.38M/44.7M [00:00<00:03, 11.3MB/s] 15%|█▍        | 6.50M/44.7M [00:00<00:03, 11.4MB/s] 17%|█▋        | 7.62M/44.7M [00:00<00:03, 11.4MB/s] 20%|█▉        | 8.75M/44.7M [00:00<00:03, 11.5MB/s] 22%|██▏       | 9.88M/44.7M [00:00<00:03, 11.5MB/s] 25%|██▍       | 11.0M/44.7M [00:01<00:03, 11.6MB/s] 27%|██▋       | 12.1M/44.7M [00:01<00:02, 11.6MB/s] 30%|██▉       | 13.2M/44.7M [00:01<00:03, 10.7MB/s] 33%|███▎      | 14.8M/44.7M [00:01<00:02, 11.8MB/s] 36%|███▌      | 16.0M/44.7M [00:01<00:02, 11.7MB/s] 39%|███▊      | 17.2M/44.7M [00:01<00:02, 11.7MB/s] 41%|████      | 18.4M/44.7M [00:01<00:02, 11.6MB/s] 44%|████▎     | 19.5M/44.7M [00:01<00:02, 11.6MB/s] 46%|████▌     | 20.6M/44.7M [00:01<00:02, 11.6MB/s] 49%|████▊     | 21.8M/44.7M [00:02<00:02, 11.6MB/s] 51%|█████     | 22.9M/44.7M [00:02<00:01, 11.5MB/s] 54%|█████▎    | 24.0M/44.7M [00:02<00:01, 11.6MB/s] 56%|█████▋    | 25.1M/44.7M [00:02<00:01, 11.6MB/s] 59%|█████▉    | 26.2M/44.7M [00:02<00:01, 11.6MB/s] 61%|██████▏   | 27.4M/44.7M [00:02<00:01, 11.5MB/s] 64%|██████▍   | 28.5M/44.7M [00:02<00:01, 11.6MB/s] 66%|██████▋   | 29.6M/44.7M [00:02<00:01, 11.6MB/s] 69%|██████▉   | 30.8M/44.7M [00:02<00:01, 11.6MB/s] 71%|███████▏  | 31.9M/44.7M [00:02<00:01, 11.5MB/s] 74%|███████▍  | 33.0M/44.7M [00:03<00:01, 11.6MB/s] 76%|███████▋  | 34.1M/44.7M [00:03<00:00, 11.6MB/s] 79%|███████▉  | 35.2M/44.7M [00:03<00:00, 10.8MB/s] 82%|████████▏ | 36.8M/44.7M [00:03<00:00, 11.8MB/s] 85%|████████▌ | 38.0M/44.7M [00:03<00:00, 11.7MB/s] 88%|████████▊ | 39.1M/44.7M [00:03<00:00, 11.7MB/s] 90%|█████████ | 40.2M/44.7M [00:03<00:00, 11.7MB/s] 93%|█████████▎| 41.4M/44.7M [00:03<00:00, 11.7MB/s] 95%|█████████▌| 42.5M/44.7M [00:03<00:00, 11.6MB/s] 98%|█████████▊| 43.6M/44.7M [00:04<00:00, 11.7MB/s]100%|██████████| 44.7M/44.7M [00:04<00:00, 11.4MB/s]
+
+========================================
+Training CNN_LSTM on cuda (Max Epochs: 35, Accum: 4, Effective Batch: 32)
+========================================
+Epoch [01/35] (5.2s) — Train Loss: 1.1550, Train Acc: 0.1860 | Val Loss: 1.1515, Val Acc: 0.1467 [BEST CHECKPOINT SAVED]
+Epoch [02/35] (5.2s) — Train Loss: 1.1525, Train Acc: 0.2060 | Val Loss: 1.1511, Val Acc: 0.1800 [BEST CHECKPOINT SAVED]
+Epoch [03/35] (5.5s) — Train Loss: 1.1506, Train Acc: 0.2220 | Val Loss: 1.1523, Val Acc: 0.2000
+Epoch [04/35] (5.3s) — Train Loss: 1.1477, Train Acc: 0.2140 | Val Loss: 1.1526, Val Acc: 0.1933
+Epoch [05/35] (5.3s) — Train Loss: 1.1428, Train Acc: 0.2600 | Val Loss: 1.1525, Val Acc: 0.2000
+Epoch [06/35] (5.2s) — Train Loss: 1.1385, Train Acc: 0.2640 | Val Loss: 1.1541, Val Acc: 0.1933
+Epoch [07/35] (5.6s) — Train Loss: 1.1311, Train Acc: 0.2760 | Val Loss: 1.1562, Val Acc: 0.1733
+Epoch [08/35] (5.4s) — Train Loss: 1.1234, Train Acc: 0.2920 | Val Loss: 1.1651, Val Acc: 0.2000
+Epoch [09/35] (5.5s) — Train Loss: 1.1067, Train Acc: 0.3040 | Val Loss: 1.1804, Val Acc: 0.1733
+--> Early stopping triggered at Epoch 9. Best Val Loss: 1.1511, Best Val Acc: 0.1800
+Restoring best weights for CNN_LSTM (Lowest Val Loss: 1.1511)...
+[CNN_LSTM] Complete — Acc: 0.2250 (22.50%), Macro-F1: 0.1681, MAE: 1.620, QWK: 0.058
+
+Part 1 Model Comparison Summary:
+  model_name  accuracy  ...  inference_time_ms  parameter_count
+0   ResNet50     0.190  ...           7.637581         24559685
+1      ViViT     0.190  ...           8.097596          4469765
+2   CNN_LSTM     0.225  ...           8.077242         14463045
+
+[3 rows x 8 columns]
+=== [2/7] Part 2 Emotion Recognition (train_part2_fast.py) ===
+
+--- Benchmarking Part D Emotion Recognition (7 Classes) ---
+Downloading: "https://download.pytorch.org/models/r3d_18-b3b3357e.pth" to /home/user3/.cache/torch/hub/checkpoints/r3d_18-b3b3357e.pth
+  0%|          | 0.00/127M [00:00<?, ?B/s]  0%|          | 128k/127M [00:00<01:59, 1.11MB/s]  0%|          | 256k/127M [00:00<02:01, 1.10MB/s]  0%|          | 384k/127M [00:00<02:01, 1.10MB/s]  0%|          | 512k/127M [00:00<01:54, 1.16MB/s]  1%|          | 768k/127M [00:00<01:21, 1.63MB/s]  1%|          | 1.12M/127M [00:00<01:03, 2.09MB/s]  1%|          | 1.50M/127M [00:00<00:50, 2.61MB/s]  2%|▏         | 2.12M/127M [00:00<00:35, 3.69MB/s]  2%|▏         | 2.88M/127M [00:01<00:27, 4.76MB/s]  3%|▎         | 3.88M/127M [00:01<00:20, 6.29MB/s]  4%|▍         | 4.88M/127M [00:01<00:18, 7.08MB/s]  4%|▍         | 5.62M/127M [00:01<00:20, 6.37MB/s]  6%|▋         | 8.00M/127M [00:01<00:11, 10.9MB/s]  7%|▋         | 9.25M/127M [00:01<00:11, 11.2MB/s]  8%|▊         | 10.4M/127M [00:01<00:11, 11.1MB/s]  9%|▉         | 11.5M/127M [00:01<00:10, 11.2MB/s] 10%|▉         | 12.6M/127M [00:01<00:10, 11.2MB/s] 11%|█         | 13.8M/127M [00:02<00:10, 11.2MB/s] 12%|█▏        | 14.9M/127M [00:02<00:10, 11.2MB/s] 13%|█▎        | 16.0M/127M [00:02<00:10, 11.3MB/s] 13%|█▎        | 17.1M/127M [00:02<00:10, 11.3MB/s] 14%|█▍        | 18.2M/127M [00:02<00:12, 8.86MB/s] 15%|█▌        | 19.2M/127M [00:02<00:17, 6.49MB/s] 16%|█▌        | 20.1M/127M [00:03<00:18, 6.01MB/s] 16%|█▋        | 20.9M/127M [00:03<00:17, 6.23MB/s] 17%|█▋        | 21.6M/127M [00:03<00:18, 5.88MB/s] 17%|█▋        | 22.2M/127M [00:03<00:21, 5.20MB/s] 18%|█▊        | 23.1M/127M [00:03<00:18, 5.84MB/s] 19%|█▉        | 24.1M/127M [00:03<00:15, 6.80MB/s] 20%|█▉        | 24.9M/127M [00:03<00:15, 6.87MB/s] 21%|██        | 26.2M/127M [00:03<00:12, 8.58MB/s] 21%|██▏       | 27.2M/127M [00:04<00:12, 8.38MB/s] 23%|██▎       | 28.9M/127M [00:04<00:10, 10.3MB/s] 24%|██▎       | 30.0M/127M [00:04<00:09, 10.6MB/s] 24%|██▍       | 31.1M/127M [00:04<00:09, 10.9MB/s] 25%|██▌       | 32.2M/127M [00:04<00:08, 11.1MB/s] 26%|██▌       | 33.4M/127M [00:04<00:08, 11.2MB/s] 27%|██▋       | 34.5M/127M [00:04<00:09, 10.6MB/s] 28%|██▊       | 36.0M/127M [00:04<00:08, 11.7MB/s] 29%|██▉       | 37.2M/127M [00:04<00:08, 11.6MB/s] 30%|███       | 38.4M/127M [00:04<00:08, 11.7MB/s] 31%|███       | 39.5M/127M [00:05<00:07, 11.6MB/s] 32%|███▏      | 40.6M/127M [00:05<00:07, 11.6MB/s] 33%|███▎      | 41.8M/127M [00:05<00:07, 11.6MB/s] 34%|███▎      | 42.9M/127M [00:05<00:08, 10.8MB/s] 35%|███▍      | 44.2M/127M [00:05<00:07, 11.7MB/s] 36%|███▌      | 45.5M/127M [00:05<00:07, 11.7MB/s] 37%|███▋      | 46.6M/127M [00:05<00:07, 11.7MB/s] 37%|███▋      | 47.8M/127M [00:05<00:07, 11.7MB/s] 38%|███▊      | 48.9M/127M [00:05<00:07, 11.7MB/s] 39%|███▉      | 50.0M/127M [00:06<00:06, 11.6MB/s] 40%|████      | 51.1M/127M [00:06<00:06, 11.7MB/s] 41%|████      | 52.2M/127M [00:06<00:06, 11.5MB/s] 42%|████▏     | 53.4M/127M [00:06<00:07, 10.4MB/s] 43%|████▎     | 54.6M/127M [00:06<00:07, 10.6MB/s] 44%|████▍     | 56.0M/127M [00:06<00:06, 11.6MB/s] 45%|████▍     | 57.1M/127M [00:06<00:07, 9.64MB/s] 46%|████▌     | 58.2M/127M [00:06<00:07, 9.27MB/s] 47%|████▋     | 59.9M/127M [00:07<00:06, 11.1MB/s] 48%|████▊     | 61.0M/127M [00:07<00:06, 10.9MB/s] 49%|████▉     | 62.1M/127M [00:07<00:06, 10.5MB/s] 50%|████▉     | 63.2M/127M [00:07<00:06, 10.7MB/s] 51%|█████     | 64.4M/127M [00:07<00:06, 10.8MB/s] 51%|█████▏    | 65.5M/127M [00:07<00:06, 9.74MB/s] 53%|█████▎    | 67.0M/127M [00:07<00:05, 11.1MB/s] 53%|█████▎    | 68.1M/127M [00:07<00:05, 11.0MB/s] 54%|█████▍    | 69.2M/127M [00:07<00:05, 11.0MB/s] 55%|█████▌    | 70.4M/127M [00:08<00:05, 10.1MB/s] 56%|█████▋    | 71.8M/127M [00:08<00:06, 9.38MB/s] 58%|█████▊    | 73.4M/127M [00:08<00:05, 10.6MB/s] 59%|█████▊    | 74.8M/127M [00:08<00:04, 11.4MB/s] 60%|█████▉    | 76.0M/127M [00:08<00:04, 11.5MB/s] 61%|██████    | 77.1M/127M [00:08<00:04, 11.4MB/s] 61%|██████▏   | 78.2M/127M [00:08<00:04, 10.7MB/s] 62%|██████▏   | 79.4M/127M [00:08<00:04, 10.7MB/s] 63%|██████▎   | 80.5M/127M [00:09<00:04, 10.8MB/s] 64%|██████▍   | 81.6M/127M [00:09<00:04, 10.9MB/s] 65%|██████▍   | 82.8M/127M [00:09<00:04, 10.7MB/s] 66%|██████▌   | 84.1M/127M [00:09<00:04, 10.9MB/s] 67%|██████▋   | 85.2M/127M [00:09<00:04, 10.0MB/s] 68%|██████▊   | 86.4M/127M [00:09<00:04, 10.0MB/s] 69%|██████▉   | 87.8M/127M [00:09<00:03, 11.1MB/s] 70%|███████   | 89.2M/127M [00:09<00:03, 12.0MB/s] 71%|███████   | 90.5M/127M [00:09<00:03, 11.8MB/s] 72%|███████▏  | 91.8M/127M [00:10<00:03, 11.8MB/s] 73%|███████▎  | 93.0M/127M [00:10<00:03, 11.7MB/s] 74%|███████▍  | 94.1M/127M [00:10<00:02, 11.7MB/s] 75%|███████▍  | 95.2M/127M [00:10<00:02, 11.7MB/s] 76%|███████▌  | 96.4M/127M [00:10<00:02, 10.9MB/s] 77%|███████▋  | 97.9M/127M [00:10<00:02, 11.9MB/s] 78%|███████▊  | 99.1M/127M [00:10<00:02, 11.8MB/s] 79%|███████▉  | 100M/127M [00:10<00:02, 11.8MB/s]  80%|███████▉  | 102M/127M [00:10<00:02, 11.7MB/s] 81%|████████  | 103M/127M [00:11<00:02, 10.9MB/s] 82%|████████▏ | 104M/127M [00:11<00:02, 11.9MB/s] 83%|████████▎ | 105M/127M [00:11<00:01, 11.8MB/s] 84%|████████▎ | 107M/127M [00:11<00:01, 11.7MB/s] 85%|████████▍ | 108M/127M [00:11<00:01, 11.7MB/s] 85%|████████▌ | 109M/127M [00:11<00:01, 11.7MB/s] 86%|████████▋ | 110M/127M [00:11<00:01, 11.6MB/s] 87%|████████▋ | 111M/127M [00:11<00:01, 10.9MB/s] 88%|████████▊ | 113M/127M [00:11<00:01, 11.9MB/s] 89%|████████▉ | 114M/127M [00:12<00:01, 11.8MB/s] 90%|█████████ | 115M/127M [00:12<00:01, 11.8MB/s] 91%|█████████▏| 116M/127M [00:12<00:00, 11.7MB/s] 92%|█████████▏| 117M/127M [00:12<00:00, 10.7MB/s] 93%|█████████▎| 119M/127M [00:12<00:00, 11.7MB/s] 94%|█████████▍| 120M/127M [00:12<00:00, 11.6MB/s] 95%|█████████▌| 121M/127M [00:12<00:00, 11.7MB/s] 96%|█████████▌| 122M/127M [00:12<00:00, 11.6MB/s] 97%|█████████▋| 124M/127M [00:12<00:00, 11.6MB/s] 98%|█████████▊| 125M/127M [00:13<00:00, 11.6MB/s] 99%|█████████▊| 126M/127M [00:13<00:00, 10.8MB/s]100%|█████████▉| 127M/127M [00:13<00:00, 11.9MB/s]100%|██████████| 127M/127M [00:13<00:00, 10.0MB/s]
+
+========================================
+Training PartD_3D_CNN_R3D18 on cuda (Max Epochs: 35, Accum: 4, Effective Batch: 16)
+========================================
+Epoch [01/35] (2.5s) — Train Loss: 1.5928, Train Acc: 0.1379 | Val Loss: 1.5492, Val Acc: 0.1429 [BEST CHECKPOINT SAVED]
+Epoch [02/35] (1.5s) — Train Loss: 1.4579, Train Acc: 0.2069 | Val Loss: 1.5463, Val Acc: 0.1429 [BEST CHECKPOINT SAVED]
+Epoch [03/35] (1.4s) — Train Loss: 1.4027, Train Acc: 0.2644 | Val Loss: 1.5545, Val Acc: 0.1429
+Epoch [04/35] (1.4s) — Train Loss: 1.3765, Train Acc: 0.2529 | Val Loss: 1.5475, Val Acc: 0.1429
+Epoch [05/35] (1.5s) — Train Loss: 1.3490, Train Acc: 0.2874 | Val Loss: 1.5412, Val Acc: 0.1429 [BEST CHECKPOINT SAVED]
+Epoch [06/35] (1.4s) — Train Loss: 1.2536, Train Acc: 0.3908 | Val Loss: 1.5224, Val Acc: 0.1429 [BEST CHECKPOINT SAVED]
+Epoch [07/35] (1.4s) — Train Loss: 1.2496, Train Acc: 0.4138 | Val Loss: 1.5172, Val Acc: 0.1429 [BEST CHECKPOINT SAVED]
+Epoch [08/35] (1.2s) — Train Loss: 1.1931, Train Acc: 0.3793 | Val Loss: 1.5044, Val Acc: 0.1429 [BEST CHECKPOINT SAVED]
+Epoch [09/35] (1.3s) — Train Loss: 1.1311, Train Acc: 0.5057 | Val Loss: 1.4785, Val Acc: 0.1786 [BEST CHECKPOINT SAVED]
+Epoch [10/35] (1.3s) — Train Loss: 1.0627, Train Acc: 0.4713 | Val Loss: 1.4685, Val Acc: 0.1786 [BEST CHECKPOINT SAVED]
+Epoch [11/35] (1.3s) — Train Loss: 1.0109, Train Acc: 0.5632 | Val Loss: 1.4531, Val Acc: 0.1786 [BEST CHECKPOINT SAVED]
+Epoch [12/35] (1.2s) — Train Loss: 0.9437, Train Acc: 0.6092 | Val Loss: 1.4358, Val Acc: 0.1786 [BEST CHECKPOINT SAVED]
+Epoch [13/35] (1.3s) — Train Loss: 0.8580, Train Acc: 0.7241 | Val Loss: 1.4282, Val Acc: 0.2143 [BEST CHECKPOINT SAVED]
+Epoch [14/35] (1.3s) — Train Loss: 0.7491, Train Acc: 0.7931 | Val Loss: 1.4086, Val Acc: 0.3214 [BEST CHECKPOINT SAVED]
+Epoch [15/35] (1.2s) — Train Loss: 0.7079, Train Acc: 0.7586 | Val Loss: 1.4366, Val Acc: 0.2500
+Epoch [16/35] (1.3s) — Train Loss: 0.6746, Train Acc: 0.8276 | Val Loss: 1.4873, Val Acc: 0.1429
+Epoch [17/35] (1.2s) — Train Loss: 0.5337, Train Acc: 0.9080 | Val Loss: 1.3651, Val Acc: 0.2857 [BEST CHECKPOINT SAVED]
+Epoch [18/35] (1.2s) — Train Loss: 0.5836, Train Acc: 0.8506 | Val Loss: 1.3709, Val Acc: 0.3929
+Epoch [19/35] (1.2s) — Train Loss: 0.4671, Train Acc: 0.9195 | Val Loss: 1.3822, Val Acc: 0.3571
+Epoch [20/35] (1.1s) — Train Loss: 0.4436, Train Acc: 0.9080 | Val Loss: 1.3666, Val Acc: 0.3214
+Epoch [21/35] (1.2s) — Train Loss: 0.4028, Train Acc: 0.9770 | Val Loss: 1.3844, Val Acc: 0.2857
+Epoch [22/35] (1.2s) — Train Loss: 0.3722, Train Acc: 0.9770 | Val Loss: 1.3447, Val Acc: 0.2857 [BEST CHECKPOINT SAVED]
+Epoch [23/35] (1.2s) — Train Loss: 0.3295, Train Acc: 0.9310 | Val Loss: 1.3822, Val Acc: 0.2857
+Epoch [24/35] (1.2s) — Train Loss: 0.3684, Train Acc: 0.9425 | Val Loss: 1.3953, Val Acc: 0.2857
+Epoch [25/35] (1.2s) — Train Loss: 0.3025, Train Acc: 0.9770 | Val Loss: 1.3504, Val Acc: 0.3929
+Epoch [26/35] (1.3s) — Train Loss: 0.3649, Train Acc: 0.9195 | Val Loss: 1.3742, Val Acc: 0.3929
+Epoch [27/35] (1.4s) — Train Loss: 0.3125, Train Acc: 0.9885 | Val Loss: 1.3831, Val Acc: 0.3571
+Epoch [28/35] (1.2s) — Train Loss: 0.3663, Train Acc: 0.9195 | Val Loss: 1.4004, Val Acc: 0.3929
+Epoch [29/35] (1.3s) — Train Loss: 0.3243, Train Acc: 0.9425 | Val Loss: 1.3871, Val Acc: 0.3929
+--> Early stopping triggered at Epoch 29. Best Val Loss: 1.3447, Best Val Acc: 0.2857
+Restoring best weights for PartD_3D_CNN_R3D18 (Lowest Val Loss: 1.3447)...
+[PartD_3D_CNN_R3D18] Complete — Acc: 0.3462 (34.62%), Macro-F1: 0.3353, MAE: 2.038, QWK: 0.075
+
+========================================
+Training PartD_Video_Swin on cuda (Max Epochs: 35, Accum: 4, Effective Batch: 16)
+========================================
+Epoch [01/35] (1.3s) — Train Loss: 1.5692, Train Acc: 0.1034 | Val Loss: 1.5529, Val Acc: 0.1071 [BEST CHECKPOINT SAVED]
+Epoch [02/35] (1.3s) — Train Loss: 1.5526, Train Acc: 0.1494 | Val Loss: 1.5500, Val Acc: 0.1429 [BEST CHECKPOINT SAVED]
+Epoch [03/35] (1.2s) — Train Loss: 1.5346, Train Acc: 0.1494 | Val Loss: 1.5513, Val Acc: 0.1429
+Epoch [04/35] (1.2s) — Train Loss: 1.5358, Train Acc: 0.1264 | Val Loss: 1.5502, Val Acc: 0.1429
+Epoch [05/35] (1.2s) — Train Loss: 1.5323, Train Acc: 0.1149 | Val Loss: 1.5497, Val Acc: 0.1429 [BEST CHECKPOINT SAVED]
+Epoch [06/35] (1.2s) — Train Loss: 1.5155, Train Acc: 0.2184 | Val Loss: 1.5498, Val Acc: 0.1429
+Epoch [07/35] (1.2s) — Train Loss: 1.5248, Train Acc: 0.1149 | Val Loss: 1.5488, Val Acc: 0.0714 [BEST CHECKPOINT SAVED]
+Epoch [08/35] (1.2s) — Train Loss: 1.5189, Train Acc: 0.1724 | Val Loss: 1.5492, Val Acc: 0.1071
+Epoch [09/35] (1.2s) — Train Loss: 1.5160, Train Acc: 0.2069 | Val Loss: 1.5482, Val Acc: 0.1071 [BEST CHECKPOINT SAVED]
+Epoch [10/35] (1.2s) — Train Loss: 1.5123, Train Acc: 0.1839 | Val Loss: 1.5482, Val Acc: 0.1071
+Epoch [11/35] (1.2s) — Train Loss: 1.5065, Train Acc: 0.2299 | Val Loss: 1.5491, Val Acc: 0.1429
+Epoch [12/35] (1.2s) — Train Loss: 1.5118, Train Acc: 0.2414 | Val Loss: 1.5501, Val Acc: 0.1429
+Epoch [13/35] (1.2s) — Train Loss: 1.5037, Train Acc: 0.2299 | Val Loss: 1.5520, Val Acc: 0.1429
+Epoch [14/35] (1.2s) — Train Loss: 1.5028, Train Acc: 0.2184 | Val Loss: 1.5528, Val Acc: 0.1429
+Epoch [15/35] (1.2s) — Train Loss: 1.4960, Train Acc: 0.2184 | Val Loss: 1.5544, Val Acc: 0.1429
+Epoch [16/35] (1.2s) — Train Loss: 1.4967, Train Acc: 0.2184 | Val Loss: 1.5554, Val Acc: 0.1429
+--> Early stopping triggered at Epoch 16. Best Val Loss: 1.5482, Best Val Acc: 0.1071
+Restoring best weights for PartD_Video_Swin (Lowest Val Loss: 1.5482)...
+[PartD_Video_Swin] Complete — Acc: 0.1538 (15.38%), Macro-F1: 0.0654, MAE: 2.346, QWK: -0.096
+
+--- Benchmarking Part E Emotion Recognition (5 Classes) ---
+
+========================================
+Training PartE_3D_CNN_R3D18 on cuda (Max Epochs: 35, Accum: 4, Effective Batch: 16)
+========================================
+Epoch [01/35] (0.9s) — Train Loss: 1.2055, Train Acc: 0.1500 | Val Loss: 1.1567, Val Acc: 0.1667 [BEST CHECKPOINT SAVED]
+Epoch [02/35] (0.9s) — Train Loss: 1.1332, Train Acc: 0.2000 | Val Loss: 1.1474, Val Acc: 0.2778 [BEST CHECKPOINT SAVED]
+Epoch [03/35] (0.9s) — Train Loss: 1.0815, Train Acc: 0.3500 | Val Loss: 1.1395, Val Acc: 0.2778 [BEST CHECKPOINT SAVED]
+Epoch [04/35] (0.8s) — Train Loss: 0.9890, Train Acc: 0.4167 | Val Loss: 1.1084, Val Acc: 0.2222 [BEST CHECKPOINT SAVED]
+Epoch [05/35] (0.9s) — Train Loss: 0.8968, Train Acc: 0.6000 | Val Loss: 1.0785, Val Acc: 0.2222 [BEST CHECKPOINT SAVED]
+Epoch [06/35] (0.9s) — Train Loss: 0.9369, Train Acc: 0.4833 | Val Loss: 1.0420, Val Acc: 0.3333 [BEST CHECKPOINT SAVED]
+Epoch [07/35] (0.9s) — Train Loss: 0.8047, Train Acc: 0.5500 | Val Loss: 1.0228, Val Acc: 0.3333 [BEST CHECKPOINT SAVED]
+Epoch [08/35] (0.9s) — Train Loss: 0.7051, Train Acc: 0.6500 | Val Loss: 1.0073, Val Acc: 0.3333 [BEST CHECKPOINT SAVED]
+Epoch [09/35] (0.9s) — Train Loss: 0.6858, Train Acc: 0.7000 | Val Loss: 0.9843, Val Acc: 0.3333 [BEST CHECKPOINT SAVED]
+Epoch [10/35] (1.0s) — Train Loss: 0.6988, Train Acc: 0.6667 | Val Loss: 0.9674, Val Acc: 0.3333 [BEST CHECKPOINT SAVED]
+Epoch [11/35] (0.8s) — Train Loss: 0.6230, Train Acc: 0.8000 | Val Loss: 1.0130, Val Acc: 0.3333
+Epoch [12/35] (0.9s) — Train Loss: 0.5251, Train Acc: 0.8167 | Val Loss: 1.0215, Val Acc: 0.3333
+Epoch [13/35] (0.9s) — Train Loss: 0.4548, Train Acc: 0.8833 | Val Loss: 1.0241, Val Acc: 0.3333
+Epoch [14/35] (0.9s) — Train Loss: 0.4314, Train Acc: 0.9000 | Val Loss: 1.0169, Val Acc: 0.3333
+Epoch [15/35] (0.9s) — Train Loss: 0.3924, Train Acc: 0.9333 | Val Loss: 0.9948, Val Acc: 0.3889
+Epoch [16/35] (0.9s) — Train Loss: 0.3868, Train Acc: 0.8667 | Val Loss: 0.9907, Val Acc: 0.4444
+Epoch [17/35] (0.9s) — Train Loss: 0.3086, Train Acc: 0.9333 | Val Loss: 1.0328, Val Acc: 0.3333
+--> Early stopping triggered at Epoch 17. Best Val Loss: 0.9674, Best Val Acc: 0.3333
+Restoring best weights for PartE_3D_CNN_R3D18 (Lowest Val Loss: 0.9674)...
+[PartE_3D_CNN_R3D18] Complete — Acc: 0.3750 (37.50%), Macro-F1: 0.3571, MAE: 1.500, QWK: 0.038
+
+========================================
+Training PartE_Video_Swin on cuda (Max Epochs: 35, Accum: 4, Effective Batch: 16)
+========================================
+Epoch [01/35] (0.9s) — Train Loss: 1.1695, Train Acc: 0.1667 | Val Loss: 1.1527, Val Acc: 0.1111 [BEST CHECKPOINT SAVED]
+Epoch [02/35] (0.9s) — Train Loss: 1.1444, Train Acc: 0.2000 | Val Loss: 1.1484, Val Acc: 0.1667 [BEST CHECKPOINT SAVED]
+Epoch [03/35] (0.9s) — Train Loss: 1.1458, Train Acc: 0.2833 | Val Loss: 1.1434, Val Acc: 0.2778 [BEST CHECKPOINT SAVED]
+Epoch [04/35] (0.7s) — Train Loss: 1.1374, Train Acc: 0.2333 | Val Loss: 1.1375, Val Acc: 0.2778 [BEST CHECKPOINT SAVED]
+Epoch [05/35] (0.9s) — Train Loss: 1.1348, Train Acc: 0.2333 | Val Loss: 1.1369, Val Acc: 0.2778 [BEST CHECKPOINT SAVED]
+Epoch [06/35] (0.9s) — Train Loss: 1.1322, Train Acc: 0.2667 | Val Loss: 1.1352, Val Acc: 0.2778 [BEST CHECKPOINT SAVED]
+Epoch [07/35] (0.8s) — Train Loss: 1.1289, Train Acc: 0.2333 | Val Loss: 1.1369, Val Acc: 0.2778
+Epoch [08/35] (0.8s) — Train Loss: 1.1319, Train Acc: 0.2500 | Val Loss: 1.1370, Val Acc: 0.2778
+Epoch [09/35] (0.8s) — Train Loss: 1.1215, Train Acc: 0.3000 | Val Loss: 1.1380, Val Acc: 0.2778
+Epoch [10/35] (0.9s) — Train Loss: 1.1245, Train Acc: 0.2333 | Val Loss: 1.1407, Val Acc: 0.2778
+Epoch [11/35] (0.9s) — Train Loss: 1.1310, Train Acc: 0.2667 | Val Loss: 1.1404, Val Acc: 0.2778
+Epoch [12/35] (0.9s) — Train Loss: 1.1181, Train Acc: 0.3000 | Val Loss: 1.1407, Val Acc: 0.2778
+Epoch [13/35] (0.8s) — Train Loss: 1.1232, Train Acc: 0.2833 | Val Loss: 1.1421, Val Acc: 0.2778
+--> Early stopping triggered at Epoch 13. Best Val Loss: 1.1352, Best Val Acc: 0.2778
+Restoring best weights for PartE_Video_Swin (Lowest Val Loss: 1.1352)...
+[PartE_Video_Swin] Complete — Acc: 0.2500 (25.00%), Macro-F1: 0.1241, MAE: 1.333, QWK: 0.167
+
+Part 2 Emotion Model Comparison Summary:
+           model_name  accuracy  ...  inference_time_ms  parameter_count
+0  PartD_3D_CNN_R3D18  0.346154  ...          11.477883         33299399
+1    PartD_Video_Swin  0.153846  ...          11.669553           201303
+2  PartE_3D_CNN_R3D18  0.375000  ...          11.718402         33298885
+3    PartE_Video_Swin  0.250000  ...          11.045615           200789
+
+[4 rows x 6 columns]
+=== [3/7] Part 3 Multimodal Recognition & Ablations (train_part3.py) ===
+
+========================================
+Training Multimodal CNN on cuda (Max Epochs: 35, Effective Batch: 32)
+========================================
+Epoch [01/35] (5.8s) — Train Loss: 1.2978, Train Acc: 0.1940 | Val Loss: 1.1673, Val Acc: 0.1867 [BEST CHECKPOINT SAVED]
+Epoch [02/35] (5.2s) — Train Loss: 1.1906, Train Acc: 0.2080 | Val Loss: 1.1575, Val Acc: 0.1867 [BEST CHECKPOINT SAVED]
+Epoch [03/35] (5.3s) — Train Loss: 1.1853, Train Acc: 0.2200 | Val Loss: 1.1566, Val Acc: 0.1733 [BEST CHECKPOINT SAVED]
+Epoch [04/35] (5.6s) — Train Loss: 1.1523, Train Acc: 0.2100 | Val Loss: 1.1531, Val Acc: 0.1667 [BEST CHECKPOINT SAVED]
+Epoch [05/35] (5.6s) — Train Loss: 1.1398, Train Acc: 0.2660 | Val Loss: 1.1507, Val Acc: 0.2400 [BEST CHECKPOINT SAVED]
+Epoch [06/35] (5.2s) — Train Loss: 1.1274, Train Acc: 0.2660 | Val Loss: 1.1521, Val Acc: 0.2067
+Epoch [07/35] (5.5s) — Train Loss: 1.1015, Train Acc: 0.3060 | Val Loss: 1.1459, Val Acc: 0.2600 [BEST CHECKPOINT SAVED]
+Epoch [08/35] (5.7s) — Train Loss: 1.0931, Train Acc: 0.3300 | Val Loss: 1.1421, Val Acc: 0.2333 [BEST CHECKPOINT SAVED]
+Epoch [09/35] (5.7s) — Train Loss: 1.0474, Train Acc: 0.3580 | Val Loss: 1.1462, Val Acc: 0.2533
+Epoch [10/35] (5.7s) — Train Loss: 1.0234, Train Acc: 0.3640 | Val Loss: 1.1537, Val Acc: 0.2333
+Epoch [11/35] (5.6s) — Train Loss: 0.9667, Train Acc: 0.4080 | Val Loss: 1.1753, Val Acc: 0.2000
+Epoch [12/35] (5.4s) — Train Loss: 0.8787, Train Acc: 0.4900 | Val Loss: 1.1977, Val Acc: 0.2267
+Epoch [13/35] (5.4s) — Train Loss: 0.8755, Train Acc: 0.4740 | Val Loss: 1.2363, Val Acc: 0.2067
+Epoch [14/35] (5.8s) — Train Loss: 0.7655, Train Acc: 0.5620 | Val Loss: 1.2405, Val Acc: 0.2267
+Epoch [15/35] (5.4s) — Train Loss: 0.7364, Train Acc: 0.5780 | Val Loss: 1.2917, Val Acc: 0.2467
+--> Early stopping triggered at Epoch 15. Best Val Loss: 1.1421, Best Val Acc: 0.2333
+Restoring best weights for Multimodal CNN (Lowest Val Loss: 1.1421)...
+
+--- Running Multimodal Ablation Studies on Unseen Test Subjects ---
+[Complete_Multimodal_Fusion] Complete — Acc: 0.2400 (24.00%), Macro-F1: 0.2308, MAE: 1.415, QWK: 0.234
+[Video_Only] Complete — Acc: 0.2150 (21.50%), Macro-F1: 0.1031, MAE: 1.205, QWK: 0.053
+[All_Biosignals_Only] Complete — Acc: 0.2000 (20.00%), Macro-F1: 0.1148, MAE: 2.000, QWK: -0.003
+[GSR_Only] Complete — Acc: 0.2000 (20.00%), Macro-F1: 0.0667, MAE: 2.000, QWK: 0.000
+[ECG_Only] Complete — Acc: 0.2000 (20.00%), Macro-F1: 0.0667, MAE: 2.000, QWK: 0.000
+[EMG_Only] Complete — Acc: 0.2000 (20.00%), Macro-F1: 0.0667, MAE: 2.000, QWK: 0.000
+
+Multimodal Ablation Summary Table:
+     Configuration  Accuracy  Macro_F1    MAE       QWK
+0  Complete Fusion     0.240  0.230839  1.415  0.234067
+1       Video Only     0.215  0.103107  1.205  0.053452
+2   All Biosignals     0.200  0.114837  2.000 -0.003344
+3         GSR Only     0.200  0.066667  2.000  0.000000
+4         ECG Only     0.200  0.066667  2.000  0.000000
+5         EMG Only     0.200  0.066667  2.000  0.000000
+=== [4/7] Sync modality_ablation_metrics.csv for Final Comparison ===
+  File "<string>", line 7
+    p = os.path.join(m_dir, f{n}_metrics.json)
+                            ^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?

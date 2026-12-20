@@ -1,0 +1,182 @@
+=== [STAGE 6 QUEUE WATCHER STARTED Saturday 19 December 2026 11:54:22 AM IST] waiting for PID 1453624 ===
+=== [PID 1453624 EXITED Saturday 19 December 2026 03:05:22 PM IST] ===
+=== [STAGE 6A] 5-FOLD SUBJECT CV: 3D_CNN_v2 (10 ep x 5 folds) (Saturday 19 December 2026 03:05:22 PM IST) ===
+
+============================================================================
+[v2:3D_CNN_cv5_f0] backbone=3D_CNN | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (63.5s) | Tr Acc 0.2737 | Val Loss 1.5728 5Cls 0.3120 QWK +0.364 PA2_F1 0.024 Bin 0.7717 AUC 0.8642 | Gates [V=0.25 E=0.11 B=0.64] [BEST VAL SAVED]
+Ep [02/10] (62.2s) | Tr Acc 0.2954 | Val Loss 1.5433 5Cls 0.3165 QWK +0.385 PA2_F1 0.082 Bin 0.7799 AUC 0.8732 | Gates [V=0.30 E=0.19 B=0.52] [BEST VAL SAVED]
+[v2:3D_CNN_cv5_f0] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (136.6s) | Tr Acc 0.3159 | Val Loss 1.5601 5Cls 0.3237 QWK +0.399 PA2_F1 0.046 Bin 0.7842 AUC 0.8759 | Gates [V=0.27 E=0.20 B=0.54]
+Ep [04/10] (136.3s) | Tr Acc 0.3409 | Val Loss 1.6062 5Cls 0.3313 QWK +0.409 PA2_F1 0.167 Bin 0.7891 AUC 0.8802 | Gates [V=0.37 E=0.17 B=0.47]
+Ep [05/10] (135.9s) | Tr Acc 0.3732 | Val Loss 1.5957 5Cls 0.3396 QWK +0.419 PA2_F1 0.182 Bin 0.7777 AUC 0.8811 | Gates [V=0.45 E=0.17 B=0.38]
+Ep [06/10] (136.3s) | Tr Acc 0.3968 | Val Loss 1.6125 5Cls 0.3220 QWK +0.420 PA2_F1 0.229 Bin 0.7804 AUC 0.8682 | Gates [V=0.43 E=0.21 B=0.35]
+Ep [07/10] (136.4s) | Tr Acc 0.4339 | Val Loss 1.7801 5Cls 0.3100 QWK +0.396 PA2_F1 0.183 Bin 0.7663 AUC 0.8660 | Gates [V=0.50 E=0.17 B=0.33]
+Ep [08/10] (136.2s) | Tr Acc 0.4686 | Val Loss 1.8827 5Cls 0.3200 QWK +0.392 PA2_F1 0.203 Bin 0.7511 AUC 0.8585 | Gates [V=0.53 E=0.15 B=0.32]
+Ep [09/10] (136.3s) | Tr Acc 0.4916 | Val Loss 1.9001 5Cls 0.3165 QWK +0.379 PA2_F1 0.223 Bin 0.7402 AUC 0.8451 | Gates [V=0.57 E=0.16 B=0.27]
+Ep [10/10] (136.5s) | Tr Acc 0.5156 | Val Loss 1.9175 5Cls 0.3157 QWK +0.382 PA2_F1 0.233 Bin 0.7457 AUC 0.8447 | Gates [V=0.57 E=0.16 B=0.27]
+  [TEST RAW 3D_CNN_cv5_f0] 5Cls=0.3434 F1=0.2447 QWK=+0.4652 PA2_F1=0.1105 | Bin=0.8306 (S=0.821/Sp=0.840) AUC=0.8951
+  [TEST CAL 3D_CNN_cv5_f0] T=1.765 tau=0.345 | 5Cls=0.3434 CI=(0.3176, 0.3623) QWK=+0.4652 CI=(0.3758, 0.5267) | Bin=0.8109 CI=(0.7554, 0.8521) (S=0.881/Sp=0.740) AUC=0.8951
+
+============================================================================
+[v2:3D_CNN_cv5_f1] backbone=3D_CNN | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (65.3s) | Tr Acc 0.2826 | Val Loss 1.6696 5Cls 0.2950 QWK +0.297 PA2_F1 0.038 Bin 0.7283 AUC 0.8021 | Gates [V=0.20 E=0.22 B=0.59] [BEST VAL SAVED]
+Ep [02/10] (65.3s) | Tr Acc 0.3147 | Val Loss 1.6630 5Cls 0.2998 QWK +0.321 PA2_F1 0.070 Bin 0.7315 AUC 0.8004 | Gates [V=0.29 E=0.27 B=0.44] [BEST VAL SAVED]
+[v2:3D_CNN_cv5_f1] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (149.3s) | Tr Acc 0.3303 | Val Loss 1.6030 5Cls 0.3126 QWK +0.364 PA2_F1 0.034 Bin 0.7549 AUC 0.8315 | Gates [V=0.23 E=0.34 B=0.43] [BEST VAL SAVED]
+Ep [04/10] (149.0s) | Tr Acc 0.3598 | Val Loss 1.7352 5Cls 0.3220 QWK +0.398 PA2_F1 0.143 Bin 0.7701 AUC 0.8362 | Gates [V=0.33 E=0.30 B=0.37]
+Ep [05/10] (148.9s) | Tr Acc 0.3840 | Val Loss 1.7397 5Cls 0.3228 QWK +0.395 PA2_F1 0.228 Bin 0.7658 AUC 0.8436 | Gates [V=0.34 E=0.30 B=0.37]
+Ep [06/10] (148.9s) | Tr Acc 0.4143 | Val Loss 1.6619 5Cls 0.3057 QWK +0.378 PA2_F1 0.163 Bin 0.7625 AUC 0.8457 | Gates [V=0.39 E=0.36 B=0.24]
+Ep [07/10] (148.9s) | Tr Acc 0.4526 | Val Loss 1.9369 5Cls 0.3057 QWK +0.381 PA2_F1 0.176 Bin 0.7592 AUC 0.8427 | Gates [V=0.42 E=0.26 B=0.32]
+Ep [08/10] (149.0s) | Tr Acc 0.4832 | Val Loss 1.9586 5Cls 0.3104 QWK +0.381 PA2_F1 0.223 Bin 0.7565 AUC 0.8414 | Gates [V=0.46 E=0.26 B=0.28]
+Ep [09/10] (148.9s) | Tr Acc 0.5134 | Val Loss 2.0659 5Cls 0.3015 QWK +0.346 PA2_F1 0.228 Bin 0.7283 AUC 0.8272 | Gates [V=0.50 E=0.24 B=0.26]
+Ep [10/10] (148.8s) | Tr Acc 0.5332 | Val Loss 2.0925 5Cls 0.3000 QWK +0.347 PA2_F1 0.223 Bin 0.7321 AUC 0.8259 | Gates [V=0.49 E=0.24 B=0.27]
+  [TEST RAW 3D_CNN_cv5_f1] 5Cls=0.3317 F1=0.2686 QWK=+0.4171 PA2_F1=0.0722 | Bin=0.7940 (S=0.732/Sp=0.857) AUC=0.8666
+  [TEST CAL 3D_CNN_cv5_f1] T=2.200 tau=0.480 | 5Cls=0.3317 CI=(0.2945, 0.3679) QWK=+0.4171 CI=(0.3071, 0.5153) | Bin=0.7951 CI=(0.7199, 0.8625) (S=0.747/Sp=0.843) AUC=0.8666
+
+============================================================================
+[v2:3D_CNN_cv5_f2] backbone=3D_CNN | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (65.1s) | Tr Acc 0.2855 | Val Loss 1.4947 5Cls 0.3295 QWK +0.426 PA2_F1 0.100 Bin 0.8092 AUC 0.8747 | Gates [V=0.37 E=0.21 B=0.42] [BEST VAL SAVED]
+Ep [02/10] (64.4s) | Tr Acc 0.3132 | Val Loss 1.5209 5Cls 0.3330 QWK +0.434 PA2_F1 0.071 Bin 0.8132 AUC 0.8790 | Gates [V=0.35 E=0.21 B=0.43]
+[v2:3D_CNN_cv5_f2] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (143.0s) | Tr Acc 0.3290 | Val Loss 1.5168 5Cls 0.3405 QWK +0.443 PA2_F1 0.120 Bin 0.8167 AUC 0.8883 | Gates [V=0.26 E=0.30 B=0.45]
+Ep [04/10] (143.0s) | Tr Acc 0.3610 | Val Loss 1.6360 5Cls 0.3235 QWK +0.428 PA2_F1 0.128 Bin 0.7974 AUC 0.8752 | Gates [V=0.38 E=0.21 B=0.41]
+Ep [05/10] (142.9s) | Tr Acc 0.3879 | Val Loss 1.6116 5Cls 0.3302 QWK +0.442 PA2_F1 0.201 Bin 0.8136 AUC 0.8844 | Gates [V=0.42 E=0.21 B=0.37]
+Ep [06/10] (142.7s) | Tr Acc 0.4246 | Val Loss 1.6318 5Cls 0.3232 QWK +0.436 PA2_F1 0.227 Bin 0.8066 AUC 0.8833 | Gates [V=0.44 E=0.25 B=0.31]
+Ep [07/10] (142.6s) | Tr Acc 0.4563 | Val Loss 1.7184 5Cls 0.3123 QWK +0.406 PA2_F1 0.217 Bin 0.7711 AUC 0.8633 | Gates [V=0.50 E=0.24 B=0.26]
+Ep [08/10] (142.5s) | Tr Acc 0.4866 | Val Loss 1.8445 5Cls 0.3135 QWK +0.413 PA2_F1 0.234 Bin 0.7724 AUC 0.8637 | Gates [V=0.51 E=0.21 B=0.28]
+Ep [09/10] (143.0s) | Tr Acc 0.5158 | Val Loss 1.9097 5Cls 0.3077 QWK +0.377 PA2_F1 0.214 Bin 0.7618 AUC 0.8449 | Gates [V=0.55 E=0.21 B=0.25]
+Ep [10/10] (142.8s) | Tr Acc 0.5384 | Val Loss 1.9856 5Cls 0.3030 QWK +0.366 PA2_F1 0.211 Bin 0.7491 AUC 0.8378 | Gates [V=0.57 E=0.20 B=0.24]
+  [TEST RAW 3D_CNN_cv5_f2] 5Cls=0.3039 F1=0.2580 QWK=+0.3407 PA2_F1=0.0939 | Bin=0.7321 (S=0.600/Sp=0.864) AUC=0.8112
+  [TEST CAL 3D_CNN_cv5_f2] T=1.385 tau=0.500 | 5Cls=0.3039 CI=(0.2737, 0.3329) QWK=+0.3407 CI=(0.2485, 0.4242) | Bin=0.7321 CI=(0.6693, 0.7919) (S=0.600/Sp=0.864) AUC=0.8112
+
+============================================================================
+[v2:3D_CNN_cv5_f3] backbone=3D_CNN | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (61.8s) | Tr Acc 0.2760 | Val Loss 1.5302 5Cls 0.3118 QWK +0.401 PA2_F1 0.127 Bin 0.7745 AUC 0.8629 | Gates [V=0.18 E=0.20 B=0.62] [BEST VAL SAVED]
+Ep [02/10] (61.4s) | Tr Acc 0.3099 | Val Loss 1.5076 5Cls 0.3124 QWK +0.409 PA2_F1 0.120 Bin 0.7719 AUC 0.8596 | Gates [V=0.33 E=0.34 B=0.33] [BEST VAL SAVED]
+[v2:3D_CNN_cv5_f3] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (138.4s) | Tr Acc 0.3256 | Val Loss 1.5334 5Cls 0.3361 QWK +0.454 PA2_F1 0.217 Bin 0.7888 AUC 0.8691 | Gates [V=0.36 E=0.22 B=0.42]
+Ep [04/10] (138.6s) | Tr Acc 0.3520 | Val Loss 1.6059 5Cls 0.3206 QWK +0.425 PA2_F1 0.239 Bin 0.7735 AUC 0.8775 | Gates [V=0.43 E=0.18 B=0.39]
+Ep [05/10] (138.3s) | Tr Acc 0.3849 | Val Loss 1.6865 5Cls 0.3233 QWK +0.431 PA2_F1 0.293 Bin 0.7500 AUC 0.8664 | Gates [V=0.47 E=0.24 B=0.29]
+Ep [06/10] (138.3s) | Tr Acc 0.4203 | Val Loss 1.7441 5Cls 0.3112 QWK +0.414 PA2_F1 0.255 Bin 0.7577 AUC 0.8597 | Gates [V=0.51 E=0.22 B=0.27]
+Ep [07/10] (138.6s) | Tr Acc 0.4558 | Val Loss 1.8190 5Cls 0.3180 QWK +0.420 PA2_F1 0.252 Bin 0.7730 AUC 0.8638 | Gates [V=0.51 E=0.19 B=0.30]
+Ep [08/10] (138.5s) | Tr Acc 0.4856 | Val Loss 1.9069 5Cls 0.3088 QWK +0.401 PA2_F1 0.269 Bin 0.7699 AUC 0.8494 | Gates [V=0.56 E=0.20 B=0.25]
+Ep [09/10] (138.4s) | Tr Acc 0.5177 | Val Loss 1.9808 5Cls 0.3100 QWK +0.395 PA2_F1 0.254 Bin 0.7653 AUC 0.8516 | Gates [V=0.56 E=0.17 B=0.26]
+Ep [10/10] (138.4s) | Tr Acc 0.5410 | Val Loss 1.9983 5Cls 0.3065 QWK +0.381 PA2_F1 0.259 Bin 0.7556 AUC 0.8448 | Gates [V=0.58 E=0.17 B=0.25]
+  [TEST RAW 3D_CNN_cv5_f3] 5Cls=0.3256 F1=0.2792 QWK=+0.4246 PA2_F1=0.1383 | Bin=0.8110 (S=0.765/Sp=0.857) AUC=0.8684
+  [TEST CAL 3D_CNN_cv5_f3] T=1.295 tau=0.470 | 5Cls=0.3256 CI=(0.2967, 0.3526) QWK=+0.4246 CI=(0.3551, 0.4911) | Bin=0.8101 CI=(0.7653, 0.855) (S=0.779/Sp=0.841) AUC=0.8685
+
+============================================================================
+[v2:3D_CNN_cv5_f4] backbone=3D_CNN | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (63.5s) | Tr Acc 0.2708 | Val Loss 1.5128 5Cls 0.3226 QWK +0.418 PA2_F1 0.166 Bin 0.7972 AUC 0.8727 | Gates [V=0.24 E=0.12 B=0.63] [BEST VAL SAVED]
+Ep [02/10] (63.5s) | Tr Acc 0.3012 | Val Loss 1.4956 5Cls 0.3398 QWK +0.458 PA2_F1 0.061 Bin 0.8177 AUC 0.8822 | Gates [V=0.33 E=0.21 B=0.46] [BEST VAL SAVED]
+[v2:3D_CNN_cv5_f4] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (138.0s) | Tr Acc 0.3133 | Val Loss 1.5561 5Cls 0.3350 QWK +0.458 PA2_F1 0.048 Bin 0.8185 AUC 0.8992 | Gates [V=0.33 E=0.18 B=0.49]
+Ep [04/10] (137.8s) | Tr Acc 0.3360 | Val Loss 1.5098 5Cls 0.3373 QWK +0.473 PA2_F1 0.141 Bin 0.8214 AUC 0.8951 | Gates [V=0.38 E=0.21 B=0.41]
+Ep [05/10] (138.0s) | Tr Acc 0.3649 | Val Loss 1.5271 5Cls 0.3342 QWK +0.473 PA2_F1 0.209 Bin 0.8230 AUC 0.9033 | Gates [V=0.40 E=0.23 B=0.37]
+Ep [06/10] (137.8s) | Tr Acc 0.3952 | Val Loss 1.6246 5Cls 0.3218 QWK +0.441 PA2_F1 0.199 Bin 0.7984 AUC 0.8799 | Gates [V=0.45 E=0.18 B=0.37]
+Ep [07/10] (137.7s) | Tr Acc 0.4298 | Val Loss 1.6789 5Cls 0.3242 QWK +0.447 PA2_F1 0.172 Bin 0.8024 AUC 0.8879 | Gates [V=0.46 E=0.20 B=0.34]
+Ep [08/10] (137.8s) | Tr Acc 0.4536 | Val Loss 1.7378 5Cls 0.3237 QWK +0.436 PA2_F1 0.211 Bin 0.7996 AUC 0.8876 | Gates [V=0.52 E=0.18 B=0.30]
+Ep [09/10] (137.7s) | Tr Acc 0.4856 | Val Loss 1.8146 5Cls 0.3108 QWK +0.413 PA2_F1 0.190 Bin 0.7923 AUC 0.8748 | Gates [V=0.55 E=0.18 B=0.27]
+Ep [10/10] (137.8s) | Tr Acc 0.5080 | Val Loss 1.8367 5Cls 0.3129 QWK +0.421 PA2_F1 0.194 Bin 0.7952 AUC 0.8789 | Gates [V=0.57 E=0.16 B=0.27]
+  [TEST RAW 3D_CNN_cv5_f4] 5Cls=0.3180 F1=0.2518 QWK=+0.3991 PA2_F1=0.0543 | Bin=0.7827 (S=0.778/Sp=0.788) AUC=0.8544
+  [TEST CAL 3D_CNN_cv5_f4] T=1.525 tau=0.660 | 5Cls=0.3180 CI=(0.2873, 0.3431) QWK=+0.3991 CI=(0.2934, 0.4917) | Bin=0.7770 CI=(0.7, 0.8438) (S=0.692/Sp=0.862) AUC=0.8544
+V2 RUN COMPLETE -> /home/user3/BIOVID-OM/outputs/server_rtx6000_cv5_3dcnn/v2_summary.json
+=== [STAGE 6B] 5-FOLD SUBJECT CV: videoSwin_v2 (10 ep x 5 folds) (Saturday 19 December 2026 04:52:26 PM IST) ===
+
+============================================================================
+[v2:videoSwin_cv5_f0] backbone=videoSwin | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (167.1s) | Tr Acc 0.2632 | Val Loss 1.5908 5Cls 0.3128 QWK +0.356 PA2_F1 0.008 Bin 0.7696 AUC 0.8499 | Gates [V=0.09 E=0.04 B=0.87] [BEST VAL SAVED]
+Ep [02/10] (164.7s) | Tr Acc 0.2918 | Val Loss 1.5527 5Cls 0.3267 QWK +0.389 PA2_F1 0.036 Bin 0.7842 AUC 0.8610 | Gates [V=0.22 E=0.09 B=0.69] [BEST VAL SAVED]
+[v2:videoSwin_cv5_f0] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (372.5s) | Tr Acc 0.3050 | Val Loss 1.5771 5Cls 0.3270 QWK +0.397 PA2_F1 0.094 Bin 0.7864 AUC 0.8731 | Gates [V=0.13 E=0.19 B=0.68]
+Ep [04/10] (372.3s) | Tr Acc 0.3178 | Val Loss 1.5310 5Cls 0.3139 QWK +0.409 PA2_F1 0.096 Bin 0.7821 AUC 0.8846 | Gates [V=0.14 E=0.33 B=0.53] [BEST VAL SAVED]
+Ep [05/10] (372.0s) | Tr Acc 0.3318 | Val Loss 1.4793 5Cls 0.3391 QWK +0.435 PA2_F1 0.110 Bin 0.7967 AUC 0.8915 | Gates [V=0.26 E=0.32 B=0.42] [BEST VAL SAVED]
+Ep [06/10] (372.1s) | Tr Acc 0.3536 | Val Loss 1.5085 5Cls 0.3289 QWK +0.426 PA2_F1 0.151 Bin 0.8033 AUC 0.8937 | Gates [V=0.30 E=0.26 B=0.44]
+Ep [07/10] (372.2s) | Tr Acc 0.3735 | Val Loss 1.6518 5Cls 0.3104 QWK +0.384 PA2_F1 0.194 Bin 0.7603 AUC 0.8821 | Gates [V=0.31 E=0.24 B=0.46]
+Ep [08/10] (372.1s) | Tr Acc 0.3887 | Val Loss 1.5921 5Cls 0.3211 QWK +0.419 PA2_F1 0.180 Bin 0.7772 AUC 0.8785 | Gates [V=0.36 E=0.23 B=0.41]
+Ep [09/10] (372.4s) | Tr Acc 0.3997 | Val Loss 1.6341 5Cls 0.3211 QWK +0.411 PA2_F1 0.187 Bin 0.7647 AUC 0.8740 | Gates [V=0.36 E=0.25 B=0.39]
+Ep [10/10] (372.2s) | Tr Acc 0.4104 | Val Loss 1.6534 5Cls 0.3154 QWK +0.408 PA2_F1 0.189 Bin 0.7554 AUC 0.8690 | Gates [V=0.38 E=0.25 B=0.37]
+  [TEST RAW videoSwin_cv5_f0] 5Cls=0.3516 F1=0.3085 QWK=+0.5014 PA2_F1=0.1236 | Bin=0.8339 (S=0.812/Sp=0.856) AUC=0.9117
+  [TEST CAL videoSwin_cv5_f0] T=1.350 tau=0.425 | 5Cls=0.3516 CI=(0.3212, 0.376) QWK=+0.5014 CI=(0.4088, 0.5673) | Bin=0.8306 CI=(0.7703, 0.8736) (S=0.860/Sp=0.802) AUC=0.9117
+
+============================================================================
+[v2:videoSwin_cv5_f1] backbone=videoSwin | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (178.9s) | Tr Acc 0.2839 | Val Loss 1.5972 5Cls 0.2911 QWK +0.318 PA2_F1 0.058 Bin 0.7223 AUC 0.8030 | Gates [V=0.07 E=0.11 B=0.81] [BEST VAL SAVED]
+Ep [02/10] (178.2s) | Tr Acc 0.3151 | Val Loss 1.6208 5Cls 0.3033 QWK +0.347 PA2_F1 0.105 Bin 0.7342 AUC 0.8077 | Gates [V=0.13 E=0.31 B=0.57]
+[v2:videoSwin_cv5_f1] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (408.1s) | Tr Acc 0.3218 | Val Loss 1.6098 5Cls 0.2987 QWK +0.344 PA2_F1 0.077 Bin 0.7321 AUC 0.8210 | Gates [V=0.10 E=0.30 B=0.60]
+Ep [04/10] (407.5s) | Tr Acc 0.3346 | Val Loss 1.5930 5Cls 0.3035 QWK +0.367 PA2_F1 0.140 Bin 0.7554 AUC 0.8254 | Gates [V=0.15 E=0.45 B=0.40] [BEST VAL SAVED]
+Ep [05/10] (407.6s) | Tr Acc 0.3588 | Val Loss 1.7551 5Cls 0.3011 QWK +0.359 PA2_F1 0.182 Bin 0.7500 AUC 0.8256 | Gates [V=0.22 E=0.33 B=0.45]
+Ep [06/10] (407.5s) | Tr Acc 0.3698 | Val Loss 1.7867 5Cls 0.3002 QWK +0.365 PA2_F1 0.155 Bin 0.7462 AUC 0.8255 | Gates [V=0.23 E=0.38 B=0.39]
+Ep [07/10] (407.4s) | Tr Acc 0.3920 | Val Loss 1.7990 5Cls 0.3022 QWK +0.356 PA2_F1 0.204 Bin 0.7293 AUC 0.8256 | Gates [V=0.27 E=0.35 B=0.37]
+Ep [08/10] (407.4s) | Tr Acc 0.4108 | Val Loss 1.8279 5Cls 0.2985 QWK +0.359 PA2_F1 0.180 Bin 0.7359 AUC 0.8232 | Gates [V=0.27 E=0.35 B=0.38]
+Ep [09/10] (407.7s) | Tr Acc 0.4241 | Val Loss 1.8606 5Cls 0.2941 QWK +0.344 PA2_F1 0.220 Bin 0.7152 AUC 0.8124 | Gates [V=0.32 E=0.36 B=0.33]
+Ep [10/10] (407.3s) | Tr Acc 0.4333 | Val Loss 1.8509 5Cls 0.2924 QWK +0.334 PA2_F1 0.199 Bin 0.7103 AUC 0.8051 | Gates [V=0.34 E=0.35 B=0.31]
+  [TEST RAW videoSwin_cv5_f1] 5Cls=0.3250 F1=0.2800 QWK=+0.4329 PA2_F1=0.1533 | Bin=0.8022 (S=0.809/Sp=0.796) AUC=0.8766
+  [TEST CAL videoSwin_cv5_f1] T=2.145 tau=0.500 | 5Cls=0.3250 CI=(0.292, 0.3556) QWK=+0.4329 CI=(0.3364, 0.5166) | Bin=0.8022 CI=(0.7337, 0.8631) (S=0.809/Sp=0.796) AUC=0.8766
+
+============================================================================
+[v2:videoSwin_cv5_f2] backbone=videoSwin | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (178.6s) | Tr Acc 0.2759 | Val Loss 1.4941 5Cls 0.3356 QWK +0.422 PA2_F1 0.087 Bin 0.8066 AUC 0.8798 | Gates [V=0.10 E=0.05 B=0.85] [BEST VAL SAVED]
+Ep [02/10] (178.0s) | Tr Acc 0.3045 | Val Loss 1.4985 5Cls 0.3361 QWK +0.431 PA2_F1 0.026 Bin 0.8127 AUC 0.8896 | Gates [V=0.19 E=0.15 B=0.67]
+[v2:videoSwin_cv5_f2] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (392.1s) | Tr Acc 0.3193 | Val Loss 1.5056 5Cls 0.3319 QWK +0.435 PA2_F1 0.086 Bin 0.8149 AUC 0.8888 | Gates [V=0.21 E=0.19 B=0.60]
+Ep [04/10] (391.9s) | Tr Acc 0.3297 | Val Loss 1.5017 5Cls 0.3332 QWK +0.436 PA2_F1 0.108 Bin 0.8158 AUC 0.8907 | Gates [V=0.22 E=0.29 B=0.50]
+Ep [05/10] (392.0s) | Tr Acc 0.3504 | Val Loss 1.5109 5Cls 0.3377 QWK +0.442 PA2_F1 0.087 Bin 0.8202 AUC 0.8959 | Gates [V=0.27 E=0.24 B=0.49]
+Ep [06/10] (392.2s) | Tr Acc 0.3736 | Val Loss 1.5252 5Cls 0.3377 QWK +0.433 PA2_F1 0.160 Bin 0.8118 AUC 0.8869 | Gates [V=0.37 E=0.21 B=0.42]
+Ep [07/10] (392.0s) | Tr Acc 0.3829 | Val Loss 1.5559 5Cls 0.3212 QWK +0.415 PA2_F1 0.184 Bin 0.7921 AUC 0.8832 | Gates [V=0.37 E=0.24 B=0.39]
+Ep [08/10] (392.3s) | Tr Acc 0.4055 | Val Loss 1.6197 5Cls 0.3291 QWK +0.410 PA2_F1 0.174 Bin 0.7882 AUC 0.8823 | Gates [V=0.36 E=0.23 B=0.41]
+Ep [09/10] (392.2s) | Tr Acc 0.4232 | Val Loss 1.6878 5Cls 0.3202 QWK +0.378 PA2_F1 0.170 Bin 0.7596 AUC 0.8635 | Gates [V=0.39 E=0.21 B=0.39]
+Ep [10/10] (392.1s) | Tr Acc 0.4225 | Val Loss 1.7120 5Cls 0.3182 QWK +0.371 PA2_F1 0.167 Bin 0.7522 AUC 0.8548 | Gates [V=0.40 E=0.22 B=0.38]
+  [TEST RAW videoSwin_cv5_f2] 5Cls=0.2961 F1=0.2253 QWK=+0.3165 PA2_F1=0.0996 | Bin=0.7250 (S=0.596/Sp=0.854) AUC=0.8019
+  [TEST CAL videoSwin_cv5_f2] T=1.390 tau=0.565 | 5Cls=0.2961 CI=(0.2654, 0.3284) QWK=+0.3165 CI=(0.2236, 0.4029) | Bin=0.7277 CI=(0.6656, 0.7909) (S=0.574/Sp=0.882) AUC=0.8019
+
+============================================================================
+[v2:videoSwin_cv5_f3] backbone=videoSwin | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (169.6s) | Tr Acc 0.2740 | Val Loss 1.5238 5Cls 0.3141 QWK +0.390 PA2_F1 0.039 Bin 0.7755 AUC 0.8471 | Gates [V=0.12 E=0.07 B=0.81] [BEST VAL SAVED]
+Ep [02/10] (169.3s) | Tr Acc 0.2979 | Val Loss 1.5163 5Cls 0.3112 QWK +0.396 PA2_F1 0.036 Bin 0.7730 AUC 0.8572 | Gates [V=0.13 E=0.21 B=0.67] [BEST VAL SAVED]
+[v2:videoSwin_cv5_f3] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (379.5s) | Tr Acc 0.3134 | Val Loss 1.5409 5Cls 0.3190 QWK +0.415 PA2_F1 0.061 Bin 0.7770 AUC 0.8571 | Gates [V=0.18 E=0.23 B=0.58]
+Ep [04/10] (379.1s) | Tr Acc 0.3281 | Val Loss 1.6122 5Cls 0.3206 QWK +0.398 PA2_F1 0.079 Bin 0.7709 AUC 0.8552 | Gates [V=0.18 E=0.29 B=0.53]
+Ep [05/10] (378.8s) | Tr Acc 0.3448 | Val Loss 1.6952 5Cls 0.3263 QWK +0.413 PA2_F1 0.049 Bin 0.7781 AUC 0.8443 | Gates [V=0.26 E=0.24 B=0.50]
+Ep [06/10] (378.8s) | Tr Acc 0.3725 | Val Loss 1.7309 5Cls 0.3098 QWK +0.366 PA2_F1 0.093 Bin 0.7495 AUC 0.8191 | Gates [V=0.34 E=0.34 B=0.32]
+Ep [07/10] (379.0s) | Tr Acc 0.3875 | Val Loss 1.7299 5Cls 0.3220 QWK +0.387 PA2_F1 0.152 Bin 0.7612 AUC 0.8308 | Gates [V=0.37 E=0.28 B=0.36]
+Ep [08/10] (379.1s) | Tr Acc 0.4011 | Val Loss 1.8205 5Cls 0.3116 QWK +0.381 PA2_F1 0.133 Bin 0.7495 AUC 0.8187 | Gates [V=0.41 E=0.24 B=0.35]
+Ep [09/10] (378.9s) | Tr Acc 0.4240 | Val Loss 1.8865 5Cls 0.2976 QWK +0.348 PA2_F1 0.127 Bin 0.7153 AUC 0.8063 | Gates [V=0.44 E=0.24 B=0.32]
+Ep [10/10] (379.0s) | Tr Acc 0.4280 | Val Loss 1.9084 5Cls 0.3033 QWK +0.353 PA2_F1 0.139 Bin 0.7316 AUC 0.8108 | Gates [V=0.44 E=0.23 B=0.33]
+  [TEST RAW videoSwin_cv5_f3] 5Cls=0.3379 F1=0.2566 QWK=+0.4219 PA2_F1=0.0482 | Bin=0.8149 (S=0.771/Sp=0.859) AUC=0.8839
+  [TEST CAL videoSwin_cv5_f3] T=1.520 tau=0.425 | 5Cls=0.3379 CI=(0.31, 0.3637) QWK=+0.4219 CI=(0.3514, 0.4892) | Bin=0.8096 CI=(0.7649, 0.8529) (S=0.791/Sp=0.828) AUC=0.8839
+
+============================================================================
+[v2:videoSwin_cv5_f4] backbone=videoSwin | epochs=10 (freeze=2) | head_lr=0.0001 bb_lr=3e-05 wd=0.001 drop=0.35 mod_drop=0.15 ls=0.05
+============================================================================
+Ep [01/10] (175.8s) | Tr Acc 0.2604 | Val Loss 1.5272 5Cls 0.3276 QWK +0.433 PA2_F1 0.064 Bin 0.8141 AUC 0.8727 | Gates [V=0.08 E=0.05 B=0.87] [BEST VAL SAVED]
+Ep [02/10] (175.4s) | Tr Acc 0.2938 | Val Loss 1.4986 5Cls 0.3327 QWK +0.444 PA2_F1 0.052 Bin 0.8149 AUC 0.8772 | Gates [V=0.15 E=0.15 B=0.70] [BEST VAL SAVED]
+[v2:videoSwin_cv5_f4] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (378.5s) | Tr Acc 0.3057 | Val Loss 1.4902 5Cls 0.3418 QWK +0.475 PA2_F1 0.115 Bin 0.8214 AUC 0.8945 | Gates [V=0.13 E=0.19 B=0.68] [BEST VAL SAVED]
+Ep [04/10] (378.3s) | Tr Acc 0.3251 | Val Loss 1.4762 5Cls 0.3498 QWK +0.491 PA2_F1 0.117 Bin 0.8306 AUC 0.8933 | Gates [V=0.24 E=0.22 B=0.54] [BEST VAL SAVED]
+Ep [05/10] (378.3s) | Tr Acc 0.3338 | Val Loss 1.5039 5Cls 0.3429 QWK +0.460 PA2_F1 0.139 Bin 0.8157 AUC 0.8935 | Gates [V=0.23 E=0.27 B=0.49]
+Ep [06/10] (378.3s) | Tr Acc 0.3530 | Val Loss 1.5144 5Cls 0.3426 QWK +0.480 PA2_F1 0.197 Bin 0.8274 AUC 0.8992 | Gates [V=0.25 E=0.20 B=0.55]
+Ep [07/10] (378.0s) | Tr Acc 0.3723 | Val Loss 1.5163 5Cls 0.3421 QWK +0.483 PA2_F1 0.219 Bin 0.8294 AUC 0.9006 | Gates [V=0.29 E=0.24 B=0.48]
+Ep [08/10] (378.6s) | Tr Acc 0.3910 | Val Loss 1.5512 5Cls 0.3374 QWK +0.478 PA2_F1 0.237 Bin 0.8149 AUC 0.8933 | Gates [V=0.36 E=0.22 B=0.42]
+Ep [09/10] (378.3s) | Tr Acc 0.4032 | Val Loss 1.5995 5Cls 0.3435 QWK +0.482 PA2_F1 0.233 Bin 0.8121 AUC 0.8965 | Gates [V=0.35 E=0.19 B=0.46]
+Ep [10/10] (378.4s) | Tr Acc 0.4152 | Val Loss 1.6209 5Cls 0.3406 QWK +0.470 PA2_F1 0.233 Bin 0.8004 AUC 0.8912 | Gates [V=0.39 E=0.19 B=0.42]
+  [TEST RAW videoSwin_cv5_f4] 5Cls=0.3227 F1=0.2862 QWK=+0.4266 PA2_F1=0.1107 | Bin=0.7755 (S=0.697/Sp=0.854) AUC=0.8681
+  [TEST CAL videoSwin_cv5_f4] T=1.550 tau=0.530 | 5Cls=0.3227 CI=(0.2798, 0.3578) QWK=+0.4266 CI=(0.3089, 0.5218) | Bin=0.7699 CI=(0.6896, 0.8369) (S=0.680/Sp=0.860) AUC=0.8681
+V2 RUN COMPLETE -> /home/user3/BIOVID-OM/outputs/server_rtx6000_cv5_videoswin/v2_summary.json
+=== [FINAL REPORT] AGGREGATING ALL 5-FOLD CV RESULTS (Saturday 19 December 2026 09:45:53 PM IST) ===
+[Multimodal_CNN_v2 | 5 folds] Bin=78.08±3.08% AUC=0.8631±0.0313 | 5Cls=31.78±1.56% F1=0.2573 QWK=+0.4088 PA2_F1=0.0997
+[3D_CNN_v2 | 5 folds] Bin=78.50±2.92% AUC=0.8592±0.0274 | 5Cls=32.45±1.32% F1=0.2605 QWK=+0.4093 PA2_F1=0.0938
+[videoSwin_v2 | 5 folds] Bin=78.80±3.59% AUC=0.8684±0.0364 | 5Cls=32.66±1.85% F1=0.2713 QWK=+0.4199 PA2_F1=0.1071
+Saved outputs/final_v2_cv5_report.{json,csv}
+=== ALL OVERNIGHT 5-FOLD CV COMPLETE (Saturday 19 December 2026 09:45:54 PM IST) ===

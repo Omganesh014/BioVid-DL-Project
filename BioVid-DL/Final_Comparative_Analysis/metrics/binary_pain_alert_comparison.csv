@@ -1,0 +1,7 @@
+model_name,binary_task,accuracy,precision,recall_severe_pain,f1_score,roc_auc,confusion_matrix
+Multimodal CNN (Complete Fusion),BL1 (No Pain) vs PA4 (Severe Pain),0.6375,0.6222222222222222,0.7,0.6588235294117647,0.7175,"[[23, 17], [12, 28]]"
+All Biosignals Only,BL1 (No Pain) vs PA4 (Severe Pain),0.4125,0.4186046511627907,0.45,0.43373493975903615,0.34874999999999995,"[[15, 25], [22, 18]]"
+Video Only Baseline,BL1 (No Pain) vs PA4 (Severe Pain),0.4875,0.48484848484848486,0.4,0.4383561643835616,0.52,"[[23, 17], [24, 16]]"
+ResNet-50,BL1 (No Pain) vs PA4 (Severe Pain),0.475,0.46153846153846156,0.3,0.36363636363636365,0.51875,"[[26, 14], [28, 12]]"
+ViViT,BL1 (No Pain) vs PA4 (Severe Pain),0.5,0.5,0.025,0.047619047619047616,0.519375,"[[39, 1], [39, 1]]"
+CNN-LSTM,BL1 (No Pain) vs PA4 (Severe Pain),0.5,0.0,0.0,0.0,0.4843749999999999,"[[40, 0], [40, 0]]"
