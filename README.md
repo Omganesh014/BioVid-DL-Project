@@ -200,6 +200,31 @@ Source: [final_v2_cv5_report.csv](file:///home/acernitro/X3D/ALL%20Projects/BIOV
 | **`3D_CNN_v2`** | 5 | 78.50% ± 2.92% | 0.8592 ± 0.0274 | 52.24% ± 1.97% | 32.45% ± 1.32% | 0.2605 ± 0.0122 | +0.4093 ± 0.0406 | 0.0938 ± 0.0293 |
 | **`Multimodal_CNN_v2`** | 5 | 78.08% ± 3.08% | 0.8631 ± 0.0313 | 51.69% ± 1.34% | 31.78% ± 1.56% | 0.2573 ± 0.0143 | +0.4088 ± 0.0400 | 0.0997 ± 0.0552 |
 
+### 6. `v3`: Subject-Baseline Bio + Real MediaPipe Pain AUs (`AU4/6/7/9/10/43`) + Pairwise Ranking Loss (Dec 20–21, 2026)
+
+Implemented in [src/extract_v3_features.py](file:///home/acernitro/X3D/ALL%20Projects/BIOVID/src/extract_v3_features.py), [src/models/gated_v3.py](file:///home/acernitro/X3D/ALL%20Projects/BIOVID/src/models/gated_v3.py), and [src/train_v3_subj_rank.py](file:///home/acernitro/X3D/ALL%20Projects/BIOVID/src/train_v3_subj_rank.py): unsupervised per-subject robust baseline-normalized `GSR`/`ECG`/`EMG` waves + `36-d` stats, 12 real Google MediaPipe FaceLandmarker pain blendshapes (`AU4/6/7/9/10/43`), 4-way learned reliability gate (`[Video, Emotion, Pain AUs, Baseline Bio]`), and `SubjectPairwiseRankingLossV3` (`PA4 > PA3 > PA2 > PA1 > BL1` within the same subject).
+
+#### A. Original Held-Out Test Split (`3,400` Clips, Raw Argmax `p = 0.5`)
+
+| Model / Ensemble | Val Loss | Bin Acc *(P/R/F1)* | 3-Cls Acc *(P/R/F1)* | 5-Cls Acc *(P/R/F1)* | `PA2` F1 | Gates `[V/E/AU/Bio]` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Multimodal_CNN_v3`** *(Best single 5-Cls!)* | **1.5120** | 77.13% *(0.772/0.771/0.771)* | 53.18% *(0.511/0.463/0.451)* | **33.97%** *(**0.320/0.340/0.313**)* | 0.2230 | `[0.21/0.21/0.28/0.29]` |
+| **`3D_CNN_v3`** *(Best single 3-Cls & `PA2`!)* | **1.5089** | 78.31% *(0.783/0.783/0.783)* | **53.91%** *(0.531/0.467/0.454)* | 33.18% *(0.303/0.332/0.299)* | **0.2389** | `[0.26/0.20/0.28/0.27]` |
+| **`videoSwin_v3`** | 1.5207 | 74.93% *(0.750/0.749/0.749)* | 53.00% *(0.522/0.449/0.417)* | 31.32% *(0.290/0.313/0.282)* | 0.1460 | `[0.12/0.20/0.43/0.24]` |
+| **`Part 2 v2+v3` (4-model hybrid ens.)** | — | **81.76%** *(0.818/0.818/0.818)* | **53.79%** *(0.541/0.464/0.447)* | **34.71%** *(0.316/0.347/0.267)* | — | — |
+| **`ALL v2+v3` (6-model hybrid ens.)** | — | 81.54% *(0.815/0.815/0.815)* | 53.65% *(0.520/0.462/0.443)* | 34.41% *(0.305/0.344/0.259)* | — | — |
+
+#### B. 5-Fold Subject-Independent CV (`77` Subjects, `mean ± std`)
+
+Source: [final_v3_cv5_report.csv](file:///home/acernitro/X3D/ALL%20Projects/BIOVID/outputs/final_v3_cv5_report.csv)
+
+| Model | Binary Acc | Binary AUROC | 3-Cls Triage | 5-Cls Acc | 5-Cls Macro-F1 | QWK | **`PA2` F1** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`videoSwin_v3`** | 74.50% ± 4.17% | 0.8280 ± 0.0360 | 51.87% ± 2.33% | 31.73% ± 1.75% | **0.2794 ± 0.0235** | +0.3685 ± 0.0570 | **0.1494 ± 0.0581** |
+| **`3D_CNN_v3`** | 75.08% ± 3.23% | 0.8319 ± 0.0350 | 51.76% ± 1.77% | 31.15% ± 1.27% | 0.2736 ± 0.0165 | +0.3684 ± 0.0476 | 0.1282 ± 0.0363 |
+| **`Multimodal_CNN_v3`** | 73.98% ± 3.26% | 0.8280 ± 0.0265 | 52.03% ± 1.54% | 31.35% ± 1.68% | 0.2782 ± 0.0205 | +0.3611 ± 0.0423 | 0.1294 ± 0.0782 |
+| **`ALL v2+v3` (6-model ens.)** | **78.72% ± 3.38%** | **0.8730 ± 0.0300** | **53.43% ± 2.02%** | **33.21% ± 1.62%** | 0.2620 ± 0.0166 | **+0.4150 ± 0.0535** | 0.0800 ± 0.0164 |
+
 ---
 
 ## 📈 Comprehensive Experimental Benchmarks (Research Benchmark)

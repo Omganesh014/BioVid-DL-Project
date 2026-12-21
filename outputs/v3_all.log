@@ -1,0 +1,657 @@
+=== [V3 STAGE 1/4] EXTRACT SUBJECT-BASELINE BIO + MEDIAPIPE PAIN AUs (Sunday 20 December 2026 12:52:52 PM IST) ===
+[v3 Extract] Manifest rows: 26000 | Unique subjects: 77
+[Bio] Matched 26000/26000 raw biosignal paths. Extracting across 24 workers...
+  [Bio] 5000/26000 (29.1s)
+  [Bio] 10000/26000 (41.0s)
+  [Bio] 15000/26000 (41.1s)
+  [Bio] 20000/26000 (41.3s)
+  [Bio] 25000/26000 (41.9s)
+  [Bio] 26000/26000 (42.0s)
+[Bio] Applying unsupervised per-subject robust baseline normalization...
+[Bio] Saved /home/user3/BIOVID-OM/BioVid-DL/shared/cache/v3_features/subj_bio_waves.npy (418.9 MB) & /home/user3/BIOVID-OM/BioVid-DL/shared/cache/v3_features/subj_bio_feats.npy (3.6 MB) in 46.0s
+[AU] Extracting 12 Pain AUs (AU4/6/7/9/10/43) across 24 workers (8 frames/clip -> interp 16)...
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b780030c0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b70002460, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78010d40, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: INFO: [environment.cc:36] Creating LiteRT environment with options[compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b780031b0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b780031b0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b700029a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b780031b0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b70010620, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78010e30, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: INFO: [environment.cc:36] Creating LiteRT environment with options
+[accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b58002210, name=CpuAcceleratorINFO: 
+[accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78010e30, name=CpuAcceleratorINFO: 
+[cpu_registry.cc:75] XNNPACK CPU accelerator registered.INFO: 
+[cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78010e30, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78002fb0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b80002f90, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78002b90, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+[accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b780031b0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b80002f90, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78003160, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78003fc0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b70003480, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78010e30, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b70002820, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b80004a60, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78202ff0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b70044ff0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b70202780, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b80002f90, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b780e88f0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b80002f90, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b80005510, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: INFO: [environment.cc:36] Creating LiteRT environment with options[environment.cc:36] Creating LiteRT environment with options
+
+INFO: INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b8001b900, name=CpuAccelerator[accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b581163f0, name=CpuAccelerator
+
+INFO: INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.[cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b70113980, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b780e88f0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b80004fd0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b780112f0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b780031b0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78010e30, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78004ea0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78004ae0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78002ec0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78010b40, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b800f3470, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b700029a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b70002460, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b80007770, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b70010620, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78003160, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78205c10, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b780031b0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78002ec0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b80002f90, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78010b40, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78013890, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78003370, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b8001b880, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b74005d40, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78002b90, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b780e85b0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b800078d0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b802109b0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78010810, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78002b80, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b80002f90, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b8001b700, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b70003750, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78003170, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b78010df0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b84002fb0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b780066a0, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b70014310, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+INFO: [environment.cc:36] Creating LiteRT environment with options
+INFO: [accelerator_registry.cc:54] RegisterAccelerator: ptr=0x7e3b80002f90, name=CpuAccelerator
+INFO: [cpu_registry.cc:75] XNNPACK CPU accelerator registered.
+INFO: [compiled_model.cc:1292] Flatbuffer model initialized directly from incoming litert model.
+  [AU] 2500/26000 | face_detect_rate=100.0% (12.5s)
+  [AU] 5000/26000 | face_detect_rate=100.0% (21.2s)
+  [AU] 7500/26000 | face_detect_rate=99.9% (30.0s)
+  [AU] 10000/26000 | face_detect_rate=100.0% (41.4s)
+  [AU] 12500/26000 | face_detect_rate=100.0% (50.2s)
+  [AU] 15000/26000 | face_detect_rate=99.9% (59.0s)
+  [AU] 17500/26000 | face_detect_rate=100.0% (67.9s)
+  [AU] 20000/26000 | face_detect_rate=99.9% (79.2s)
+  [AU] 22500/26000 | face_detect_rate=99.9% (88.1s)
+  [AU] 25000/26000 | face_detect_rate=99.9% (97.0s)
+  [AU] 26000/26000 | face_detect_rate=99.9% (99.8s)
+[AU] Saved /home/user3/BIOVID-OM/BioVid-DL/shared/cache/v3_features/pain_aus_subj_norm.npy (9.5 MB) & /home/user3/BIOVID-OM/BioVid-DL/shared/cache/v3_features/pain_aus_stats.npy in 100.4s
+[v3 Extract] ALL COMPLETE in 146.4s
+=== [V3 STAGE 2/4] TRAIN ORIGINAL SPLIT: Multimodal_CNN_v3, 3D_CNN_v3, videoSwin_v3 (10 ep) (Sunday 20 December 2026 12:55:19 PM IST) ===
+
+==============================================================================
+[v3:Multimodal_CNN_v3] backbone=Multimodal_CNN | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (36.7s) | Tr Acc 0.2678 Rk 1.088 | Val Loss 1.5122 5Cls 0.3350 QWK +0.398 PA2 0.188 Bin 0.7400 AUC 0.8163 | G[V=0.12 E=0.14 A=0.33 B=0.40] [BEST VAL SAVED]
+Ep [02/10] (34.0s) | Tr Acc 0.2978 Rk 1.026 | Val Loss 1.5120 5Cls 0.3367 QWK +0.403 PA2 0.179 Bin 0.7367 AUC 0.8243 | G[V=0.21 E=0.21 A=0.25 B=0.33] [BEST VAL SAVED]
+[v3:Multimodal_CNN_v3] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (72.3s) | Tr Acc 0.3046 Rk 0.999 | Val Loss 1.5159 5Cls 0.3270 QWK +0.388 PA2 0.147 Bin 0.7508 AUC 0.8360 | G[V=0.18 E=0.24 A=0.17 B=0.42]
+Ep [04/10] (74.3s) | Tr Acc 0.3147 Rk 0.980 | Val Loss 1.5246 5Cls 0.3370 QWK +0.400 PA2 0.082 Bin 0.7417 AUC 0.8421 | G[V=0.26 E=0.21 A=0.17 B=0.36]
+Ep [05/10] (75.1s) | Tr Acc 0.3242 Rk 0.947 | Val Loss 1.5508 5Cls 0.3437 QWK +0.421 PA2 0.115 Bin 0.7483 AUC 0.8351 | G[V=0.25 E=0.22 A=0.21 B=0.32]
+Ep [06/10] (74.3s) | Tr Acc 0.3376 Rk 0.912 | Val Loss 1.5953 5Cls 0.3340 QWK +0.396 PA2 0.152 Bin 0.7500 AUC 0.8315 | G[V=0.30 E=0.19 A=0.22 B=0.29]
+Ep [07/10] (74.1s) | Tr Acc 0.3467 Rk 0.886 | Val Loss 1.6386 5Cls 0.3273 QWK +0.392 PA2 0.110 Bin 0.7400 AUC 0.8257 | G[V=0.29 E=0.20 A=0.19 B=0.32]
+Ep [08/10] (74.2s) | Tr Acc 0.3618 Rk 0.859 | Val Loss 1.7611 5Cls 0.3147 QWK +0.357 PA2 0.090 Bin 0.7275 AUC 0.8036 | G[V=0.32 E=0.19 A=0.21 B=0.28]
+Ep [09/10] (74.5s) | Tr Acc 0.3741 Rk 0.818 | Val Loss 1.7887 5Cls 0.3083 QWK +0.337 PA2 0.081 Bin 0.7183 AUC 0.7975 | G[V=0.34 E=0.19 A=0.19 B=0.28]
+Ep [10/10] (74.5s) | Tr Acc 0.3814 Rk 0.813 | Val Loss 1.8593 5Cls 0.3047 QWK +0.317 PA2 0.088 Bin 0.7033 AUC 0.7882 | G[V=0.35 E=0.18 A=0.20 B=0.27]
+  [TEST RAW Multimodal_CNN_v3] 5Cls=0.3397 F1=0.3130 QWK=+0.4024 PA2=0.2230 | 3Cls=0.5318 | Bin=0.7713 AUC=0.8599
+  [TEST CAL Multimodal_CNN_v3] T=1.545 tau=0.445 cut5=0.3238 | 5Cls=0.3397 CI=(0.2855, 0.3904) QWK=+0.4024 | 3Cls=0.5285 | Bin=0.7735 CI=(0.6722, 0.8633) AUC=0.8599
+
+==============================================================================
+[v3:3D_CNN_v3] backbone=3D_CNN | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (70.2s) | Tr Acc 0.2631 Rk 1.089 | Val Loss 1.5222 5Cls 0.3207 QWK +0.387 PA2 0.259 Bin 0.7383 AUC 0.8156 | G[V=0.18 E=0.12 A=0.32 B=0.37] [BEST VAL SAVED]
+Ep [02/10] (70.0s) | Tr Acc 0.2993 Rk 1.023 | Val Loss 1.5089 5Cls 0.3323 QWK +0.412 PA2 0.272 Bin 0.7450 AUC 0.8236 | G[V=0.26 E=0.19 A=0.27 B=0.29] [BEST VAL SAVED]
+[v3:3D_CNN_v3] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (167.1s) | Tr Acc 0.3050 Rk 0.982 | Val Loss 1.5406 5Cls 0.3230 QWK +0.415 PA2 0.162 Bin 0.7600 AUC 0.8457 | G[V=0.23 E=0.17 A=0.13 B=0.46]
+Ep [04/10] (167.1s) | Tr Acc 0.3404 Rk 0.912 | Val Loss 1.5941 5Cls 0.3213 QWK +0.390 PA2 0.147 Bin 0.7358 AUC 0.8282 | G[V=0.29 E=0.18 A=0.13 B=0.40]
+Ep [05/10] (166.8s) | Tr Acc 0.3635 Rk 0.842 | Val Loss 1.7508 5Cls 0.3117 QWK +0.375 PA2 0.151 Bin 0.7433 AUC 0.8354 | G[V=0.33 E=0.15 A=0.17 B=0.35]
+Ep [06/10] (167.0s) | Tr Acc 0.3945 Rk 0.769 | Val Loss 1.7788 5Cls 0.3207 QWK +0.384 PA2 0.207 Bin 0.7342 AUC 0.8319 | G[V=0.34 E=0.18 A=0.15 B=0.33]
+Ep [07/10] (167.1s) | Tr Acc 0.4202 Rk 0.715 | Val Loss 1.9827 5Cls 0.2953 QWK +0.346 PA2 0.178 Bin 0.7192 AUC 0.8236 | G[V=0.36 E=0.18 A=0.14 B=0.32]
+Ep [08/10] (167.3s) | Tr Acc 0.4500 Rk 0.662 | Val Loss 2.1037 5Cls 0.2973 QWK +0.330 PA2 0.182 Bin 0.6967 AUC 0.8025 | G[V=0.38 E=0.16 A=0.16 B=0.30]
+Ep [09/10] (167.5s) | Tr Acc 0.4751 Rk 0.632 | Val Loss 2.1096 5Cls 0.2953 QWK +0.340 PA2 0.205 Bin 0.7058 AUC 0.8075 | G[V=0.40 E=0.18 A=0.15 B=0.27]
+Ep [10/10] (167.3s) | Tr Acc 0.4909 Rk 0.609 | Val Loss 2.1679 5Cls 0.2960 QWK +0.336 PA2 0.206 Bin 0.7058 AUC 0.8076 | G[V=0.42 E=0.18 A=0.14 B=0.27]
+  [TEST RAW 3D_CNN_v3] 5Cls=0.3318 F1=0.2995 QWK=+0.4176 PA2=0.2389 | 3Cls=0.5391 | Bin=0.7831 AUC=0.8622
+  [TEST CAL 3D_CNN_v3] T=1.490 tau=0.445 cut5=0.3379 | 5Cls=0.3318 CI=(0.2835, 0.375) QWK=+0.4176 | 3Cls=0.5376 | Bin=0.7765 CI=(0.6813, 0.8653) AUC=0.8622
+
+==============================================================================
+[v3:videoSwin_v3] backbone=videoSwin | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (189.5s) | Tr Acc 0.2690 Rk 1.085 | Val Loss 1.5240 5Cls 0.3230 QWK +0.392 PA2 0.163 Bin 0.7433 AUC 0.8178 | G[V=0.10 E=0.11 A=0.36 B=0.43] [BEST VAL SAVED]
+Ep [02/10] (189.1s) | Tr Acc 0.2972 Rk 1.034 | Val Loss 1.5207 5Cls 0.3267 QWK +0.390 PA2 0.118 Bin 0.7350 AUC 0.8171 | G[V=0.12 E=0.20 A=0.40 B=0.29] [BEST VAL SAVED]
+[v3:videoSwin_v3] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (456.2s) | Tr Acc 0.3016 Rk 1.008 | Val Loss 1.5439 5Cls 0.3213 QWK +0.392 PA2 0.179 Bin 0.7475 AUC 0.8357 | G[V=0.07 E=0.18 A=0.17 B=0.58]
+Ep [04/10] (455.3s) | Tr Acc 0.3160 Rk 0.978 | Val Loss 1.5409 5Cls 0.3427 QWK +0.419 PA2 0.240 Bin 0.7542 AUC 0.8424 | G[V=0.09 E=0.18 A=0.15 B=0.59]
+Ep [05/10] (455.5s) | Tr Acc 0.3256 Rk 0.936 | Val Loss 1.5587 5Cls 0.3423 QWK +0.422 PA2 0.136 Bin 0.7658 AUC 0.8386 | G[V=0.13 E=0.30 A=0.10 B=0.47]
+Ep [06/10] (455.3s) | Tr Acc 0.3486 Rk 0.893 | Val Loss 1.6272 5Cls 0.3423 QWK +0.420 PA2 0.223 Bin 0.7650 AUC 0.8458 | G[V=0.17 E=0.22 A=0.21 B=0.39]
+Ep [07/10] (455.8s) | Tr Acc 0.3644 Rk 0.858 | Val Loss 1.7201 5Cls 0.3320 QWK +0.401 PA2 0.154 Bin 0.7567 AUC 0.8360 | G[V=0.21 E=0.22 A=0.16 B=0.41]
+Ep [08/10] (455.2s) | Tr Acc 0.3801 Rk 0.815 | Val Loss 1.8404 5Cls 0.3317 QWK +0.392 PA2 0.180 Bin 0.7658 AUC 0.8353 | G[V=0.24 E=0.22 A=0.16 B=0.38]
+Ep [09/10] (455.4s) | Tr Acc 0.3943 Rk 0.782 | Val Loss 1.8277 5Cls 0.3327 QWK +0.372 PA2 0.197 Bin 0.7508 AUC 0.8307 | G[V=0.26 E=0.23 A=0.16 B=0.35]
+Ep [10/10] (455.5s) | Tr Acc 0.3994 Rk 0.775 | Val Loss 1.8393 5Cls 0.3350 QWK +0.384 PA2 0.192 Bin 0.7600 AUC 0.8318 | G[V=0.26 E=0.22 A=0.15 B=0.37]
+  [TEST RAW videoSwin_v3] 5Cls=0.3132 F1=0.2816 QWK=+0.3922 PA2=0.1460 | 3Cls=0.5300 | Bin=0.7493 AUC=0.8466
+  [TEST CAL videoSwin_v3] T=1.555 tau=0.415 cut5=0.3268 | 5Cls=0.3132 CI=(0.2626, 0.3631) QWK=+0.3922 | 3Cls=0.5291 | Bin=0.7485 CI=(0.6522, 0.8354) AUC=0.8466
+V3 RUN COMPLETE -> /home/user3/BIOVID-OM/outputs/server_rtx6000_v3/v3_summary.json
+=== [V3 STAGE 3A/4] 5-FOLD CV: Multimodal_CNN_v3 (10 ep x 5) (Sunday 20 December 2026 02:39:31 PM IST) ===
+
+==============================================================================
+[v3:Multimodal_CNN_v3_cv5_f0] backbone=Multimodal_CNN | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (31.7s) | Tr Acc 0.2666 Rk 1.090 | Val Loss 1.5427 5Cls 0.3104 QWK +0.341 PA2 0.162 Bin 0.7380 AUC 0.8031 | G[V=0.18 E=0.12 A=0.33 B=0.37] [BEST VAL SAVED]
+Ep [02/10] (30.5s) | Tr Acc 0.2916 Rk 1.016 | Val Loss 1.5478 5Cls 0.3217 QWK +0.354 PA2 0.156 Bin 0.7429 AUC 0.8180 | G[V=0.17 E=0.17 A=0.26 B=0.41]
+[v3:Multimodal_CNN_v3_cv5_f0] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (61.0s) | Tr Acc 0.3040 Rk 0.986 | Val Loss 1.5235 5Cls 0.3261 QWK +0.384 PA2 0.083 Bin 0.7516 AUC 0.8310 | G[V=0.16 E=0.26 A=0.15 B=0.43] [BEST VAL SAVED]
+Ep [04/10] (60.6s) | Tr Acc 0.3174 Rk 0.970 | Val Loss 1.5387 5Cls 0.3202 QWK +0.354 PA2 0.125 Bin 0.7424 AUC 0.8263 | G[V=0.24 E=0.23 A=0.23 B=0.30]
+Ep [05/10] (60.0s) | Tr Acc 0.3297 Rk 0.932 | Val Loss 1.5394 5Cls 0.3213 QWK +0.365 PA2 0.223 Bin 0.7418 AUC 0.8280 | G[V=0.20 E=0.26 A=0.24 B=0.30]
+Ep [06/10] (60.4s) | Tr Acc 0.3291 Rk 0.921 | Val Loss 1.5361 5Cls 0.3174 QWK +0.348 PA2 0.088 Bin 0.7364 AUC 0.8316 | G[V=0.23 E=0.29 A=0.18 B=0.30]
+Ep [07/10] (60.5s) | Tr Acc 0.3413 Rk 0.895 | Val Loss 1.5992 5Cls 0.3189 QWK +0.355 PA2 0.122 Bin 0.7451 AUC 0.8294 | G[V=0.24 E=0.22 A=0.22 B=0.31]
+Ep [08/10] (60.7s) | Tr Acc 0.3585 Rk 0.873 | Val Loss 1.5848 5Cls 0.3265 QWK +0.355 PA2 0.137 Bin 0.7348 AUC 0.8293 | G[V=0.28 E=0.25 A=0.18 B=0.29]
+Ep [09/10] (60.4s) | Tr Acc 0.3597 Rk 0.847 | Val Loss 1.5984 5Cls 0.3198 QWK +0.329 PA2 0.113 Bin 0.7272 AUC 0.8208 | G[V=0.32 E=0.25 A=0.18 B=0.25]
+Ep [10/10] (60.3s) | Tr Acc 0.3730 Rk 0.835 | Val Loss 1.6280 5Cls 0.3220 QWK +0.330 PA2 0.137 Bin 0.7266 AUC 0.8208 | G[V=0.32 E=0.24 A=0.18 B=0.26]
+  [TEST RAW Multimodal_CNN_v3_cv5_f0] 5Cls=0.3400 F1=0.3077 QWK=+0.4260 PA2=0.0542 | 3Cls=0.5503 | Bin=0.7907 AUC=0.8703
+  [TEST CAL Multimodal_CNN_v3_cv5_f0] T=1.625 tau=0.490 cut5=0.3327 | 5Cls=0.3400 CI=(0.309, 0.378) QWK=+0.4260 | 3Cls=0.5463 | Bin=0.7903 CI=(0.7302, 0.8397) AUC=0.8703
+
+==============================================================================
+[v3:Multimodal_CNN_v3_cv5_f1] backbone=Multimodal_CNN | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (34.1s) | Tr Acc 0.2729 Rk 1.058 | Val Loss 1.6216 5Cls 0.2959 QWK +0.304 PA2 0.177 Bin 0.7196 AUC 0.7864 | G[V=0.16 E=0.14 A=0.25 B=0.45] [BEST VAL SAVED]
+Ep [02/10] (33.2s) | Tr Acc 0.3133 Rk 0.980 | Val Loss 1.6318 5Cls 0.2985 QWK +0.318 PA2 0.156 Bin 0.7098 AUC 0.7929 | G[V=0.20 E=0.18 A=0.24 B=0.39]
+[v3:Multimodal_CNN_v3_cv5_f1] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (66.4s) | Tr Acc 0.3194 Rk 0.962 | Val Loss 1.5868 5Cls 0.3004 QWK +0.320 PA2 0.218 Bin 0.7114 AUC 0.8040 | G[V=0.22 E=0.26 A=0.19 B=0.33] [BEST VAL SAVED]
+Ep [04/10] (65.8s) | Tr Acc 0.3270 Rk 0.933 | Val Loss 1.6730 5Cls 0.3017 QWK +0.303 PA2 0.165 Bin 0.7114 AUC 0.7976 | G[V=0.15 E=0.28 A=0.19 B=0.39]
+Ep [05/10] (65.5s) | Tr Acc 0.3382 Rk 0.913 | Val Loss 1.6745 5Cls 0.2983 QWK +0.309 PA2 0.210 Bin 0.7065 AUC 0.7937 | G[V=0.21 E=0.27 A=0.18 B=0.34]
+Ep [06/10] (65.6s) | Tr Acc 0.3468 Rk 0.894 | Val Loss 1.6934 5Cls 0.2967 QWK +0.324 PA2 0.158 Bin 0.7239 AUC 0.7968 | G[V=0.22 E=0.30 A=0.16 B=0.32]
+Ep [07/10] (65.6s) | Tr Acc 0.3496 Rk 0.873 | Val Loss 1.7223 5Cls 0.2983 QWK +0.320 PA2 0.224 Bin 0.7120 AUC 0.7858 | G[V=0.22 E=0.32 A=0.14 B=0.32]
+Ep [08/10] (65.4s) | Tr Acc 0.3655 Rk 0.852 | Val Loss 1.6553 5Cls 0.2930 QWK +0.306 PA2 0.183 Bin 0.7087 AUC 0.7899 | G[V=0.28 E=0.33 A=0.14 B=0.25]
+Ep [09/10] (65.6s) | Tr Acc 0.3754 Rk 0.833 | Val Loss 1.7255 5Cls 0.2985 QWK +0.306 PA2 0.177 Bin 0.7098 AUC 0.7910 | G[V=0.29 E=0.28 A=0.16 B=0.27]
+Ep [10/10] (65.4s) | Tr Acc 0.3862 Rk 0.810 | Val Loss 1.7291 5Cls 0.3013 QWK +0.306 PA2 0.168 Bin 0.7054 AUC 0.7889 | G[V=0.29 E=0.29 A=0.17 B=0.26]
+  [TEST RAW Multimodal_CNN_v3_cv5_f1] 5Cls=0.3254 F1=0.2903 QWK=+0.3806 PA2=0.2504 | 3Cls=0.5248 | Bin=0.7522 AUC=0.8368
+  [TEST CAL Multimodal_CNN_v3_cv5_f1] T=2.045 tau=0.535 cut5=0.3143 | 5Cls=0.3254 CI=(0.2922, 0.3587) QWK=+0.3806 | 3Cls=0.5278 | Bin=0.7495 CI=(0.6723, 0.8188) AUC=0.8368
+
+==============================================================================
+[v3:Multimodal_CNN_v3_cv5_f2] backbone=Multimodal_CNN | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (32.9s) | Tr Acc 0.2696 Rk 1.090 | Val Loss 1.5080 5Cls 0.3161 QWK +0.368 PA2 0.055 Bin 0.7640 AUC 0.8483 | G[V=0.19 E=0.11 A=0.34 B=0.36] [BEST VAL SAVED]
+Ep [02/10] (32.5s) | Tr Acc 0.3069 Rk 1.006 | Val Loss 1.5179 5Cls 0.3125 QWK +0.367 PA2 0.147 Bin 0.7557 AUC 0.8484 | G[V=0.25 E=0.19 A=0.23 B=0.33]
+[v3:Multimodal_CNN_v3_cv5_f2] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (63.4s) | Tr Acc 0.3108 Rk 0.986 | Val Loss 1.5432 5Cls 0.3153 QWK +0.383 PA2 0.154 Bin 0.7596 AUC 0.8455 | G[V=0.19 E=0.22 A=0.26 B=0.33]
+Ep [04/10] (62.9s) | Tr Acc 0.3251 Rk 0.950 | Val Loss 1.5480 5Cls 0.3104 QWK +0.377 PA2 0.129 Bin 0.7592 AUC 0.8404 | G[V=0.22 E=0.30 A=0.21 B=0.28]
+Ep [05/10] (62.8s) | Tr Acc 0.3344 Rk 0.940 | Val Loss 1.5612 5Cls 0.3167 QWK +0.378 PA2 0.137 Bin 0.7566 AUC 0.8404 | G[V=0.26 E=0.30 A=0.16 B=0.28]
+Ep [06/10] (62.9s) | Tr Acc 0.3377 Rk 0.915 | Val Loss 1.5816 5Cls 0.3082 QWK +0.366 PA2 0.157 Bin 0.7469 AUC 0.8322 | G[V=0.26 E=0.29 A=0.15 B=0.30]
+Ep [07/10] (62.8s) | Tr Acc 0.3538 Rk 0.882 | Val Loss 1.6081 5Cls 0.3014 QWK +0.349 PA2 0.128 Bin 0.7303 AUC 0.8224 | G[V=0.28 E=0.28 A=0.19 B=0.25]
+Ep [08/10] (62.9s) | Tr Acc 0.3635 Rk 0.865 | Val Loss 1.6360 5Cls 0.3026 QWK +0.345 PA2 0.104 Bin 0.7382 AUC 0.8249 | G[V=0.31 E=0.25 A=0.18 B=0.26]
+Ep [09/10] (62.7s) | Tr Acc 0.3657 Rk 0.836 | Val Loss 1.6283 5Cls 0.3014 QWK +0.340 PA2 0.098 Bin 0.7373 AUC 0.8209 | G[V=0.34 E=0.26 A=0.14 B=0.26]
+Ep [10/10] (62.8s) | Tr Acc 0.3749 Rk 0.825 | Val Loss 1.6366 5Cls 0.2968 QWK +0.335 PA2 0.088 Bin 0.7289 AUC 0.8184 | G[V=0.35 E=0.26 A=0.15 B=0.24]
+  [TEST RAW Multimodal_CNN_v3_cv5_f2] 5Cls=0.2943 F1=0.2578 QWK=+0.2968 PA2=0.0902 | 3Cls=0.4989 | Bin=0.7114 AUC=0.7907
+  [TEST CAL Multimodal_CNN_v3_cv5_f2] T=1.410 tau=0.590 cut5=0.2833 | 5Cls=0.2943 CI=(0.2615, 0.3325) QWK=+0.2968 | 3Cls=0.5054 | Bin=0.6913 CI=(0.6331, 0.757) AUC=0.7906
+
+==============================================================================
+[v3:Multimodal_CNN_v3_cv5_f3] backbone=Multimodal_CNN | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (32.2s) | Tr Acc 0.2622 Rk 1.091 | Val Loss 1.5421 5Cls 0.3088 QWK +0.354 PA2 0.177 Bin 0.7214 AUC 0.8048 | G[V=0.14 E=0.08 A=0.26 B=0.52] [BEST VAL SAVED]
+Ep [02/10] (31.2s) | Tr Acc 0.2970 Rk 1.021 | Val Loss 1.5429 5Cls 0.3033 QWK +0.354 PA2 0.081 Bin 0.7281 AUC 0.8197 | G[V=0.25 E=0.15 A=0.21 B=0.40]
+[v3:Multimodal_CNN_v3_cv5_f3] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (61.6s) | Tr Acc 0.3113 Rk 0.985 | Val Loss 1.5178 5Cls 0.3084 QWK +0.360 PA2 0.224 Bin 0.7276 AUC 0.8100 | G[V=0.26 E=0.23 A=0.25 B=0.26] [BEST VAL SAVED]
+Ep [04/10] (61.0s) | Tr Acc 0.3222 Rk 0.955 | Val Loss 1.5629 5Cls 0.3059 QWK +0.355 PA2 0.177 Bin 0.7260 AUC 0.8100 | G[V=0.27 E=0.20 A=0.20 B=0.33]
+Ep [05/10] (60.8s) | Tr Acc 0.3340 Rk 0.930 | Val Loss 1.6024 5Cls 0.3108 QWK +0.361 PA2 0.172 Bin 0.7347 AUC 0.8118 | G[V=0.24 E=0.20 A=0.20 B=0.35]
+Ep [06/10] (61.0s) | Tr Acc 0.3484 Rk 0.898 | Val Loss 1.6043 5Cls 0.2973 QWK +0.330 PA2 0.158 Bin 0.7235 AUC 0.7943 | G[V=0.32 E=0.25 A=0.18 B=0.26]
+Ep [07/10] (61.0s) | Tr Acc 0.3640 Rk 0.852 | Val Loss 1.6813 5Cls 0.2953 QWK +0.320 PA2 0.161 Bin 0.7041 AUC 0.7819 | G[V=0.35 E=0.22 A=0.17 B=0.26]
+Ep [08/10] (60.8s) | Tr Acc 0.3723 Rk 0.823 | Val Loss 1.7055 5Cls 0.2916 QWK +0.304 PA2 0.148 Bin 0.6842 AUC 0.7671 | G[V=0.38 E=0.23 A=0.17 B=0.22]
+Ep [09/10] (60.9s) | Tr Acc 0.3925 Rk 0.795 | Val Loss 1.7655 5Cls 0.2865 QWK +0.293 PA2 0.137 Bin 0.6847 AUC 0.7647 | G[V=0.38 E=0.22 A=0.18 B=0.22]
+Ep [10/10] (61.0s) | Tr Acc 0.3918 Rk 0.777 | Val Loss 1.7681 5Cls 0.2918 QWK +0.305 PA2 0.142 Bin 0.6903 AUC 0.7675 | G[V=0.39 E=0.20 A=0.18 B=0.22]
+  [TEST RAW Multimodal_CNN_v3_cv5_f3] 5Cls=0.3025 F1=0.2822 QWK=+0.3538 PA2=0.1921 | 3Cls=0.5025 | Bin=0.7461 AUC=0.8298
+  [TEST CAL Multimodal_CNN_v3_cv5_f3] T=1.490 tau=0.470 cut5=0.3005 | 5Cls=0.3025 CI=(0.2737, 0.3357) QWK=+0.3538 | 3Cls=0.5056 | Bin=0.7447 CI=(0.69, 0.8054) AUC=0.8298
+
+==============================================================================
+[v3:Multimodal_CNN_v3_cv5_f4] backbone=Multimodal_CNN | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (33.1s) | Tr Acc 0.2592 Rk 1.095 | Val Loss 1.5112 5Cls 0.3208 QWK +0.385 PA2 0.019 Bin 0.7706 AUC 0.8534 | G[V=0.11 E=0.16 A=0.24 B=0.49] [BEST VAL SAVED]
+Ep [02/10] (31.6s) | Tr Acc 0.2932 Rk 1.023 | Val Loss 1.5070 5Cls 0.3302 QWK +0.402 PA2 0.067 Bin 0.7726 AUC 0.8633 | G[V=0.18 E=0.19 A=0.26 B=0.37] [BEST VAL SAVED]
+[v3:Multimodal_CNN_v3_cv5_f4] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (61.1s) | Tr Acc 0.3059 Rk 0.996 | Val Loss 1.5523 5Cls 0.3269 QWK +0.387 PA2 0.080 Bin 0.7690 AUC 0.8638 | G[V=0.18 E=0.13 A=0.23 B=0.45]
+Ep [04/10] (60.4s) | Tr Acc 0.3220 Rk 0.967 | Val Loss 1.5112 5Cls 0.3156 QWK +0.377 PA2 0.074 Bin 0.7641 AUC 0.8430 | G[V=0.26 E=0.28 A=0.21 B=0.24]
+Ep [05/10] (60.8s) | Tr Acc 0.3312 Rk 0.932 | Val Loss 1.5487 5Cls 0.3284 QWK +0.380 PA2 0.106 Bin 0.7669 AUC 0.8608 | G[V=0.24 E=0.18 A=0.26 B=0.33]
+Ep [06/10] (60.3s) | Tr Acc 0.3440 Rk 0.914 | Val Loss 1.6029 5Cls 0.3145 QWK +0.359 PA2 0.070 Bin 0.7464 AUC 0.8441 | G[V=0.24 E=0.20 A=0.22 B=0.34]
+Ep [07/10] (60.5s) | Tr Acc 0.3500 Rk 0.874 | Val Loss 1.6027 5Cls 0.3169 QWK +0.368 PA2 0.108 Bin 0.7480 AUC 0.8466 | G[V=0.28 E=0.22 A=0.21 B=0.29]
+Ep [08/10] (60.5s) | Tr Acc 0.3684 Rk 0.843 | Val Loss 1.6037 5Cls 0.3213 QWK +0.373 PA2 0.116 Bin 0.7476 AUC 0.8482 | G[V=0.29 E=0.23 A=0.17 B=0.31]
+Ep [09/10] (60.5s) | Tr Acc 0.3682 Rk 0.842 | Val Loss 1.6525 5Cls 0.3095 QWK +0.344 PA2 0.085 Bin 0.7339 AUC 0.8306 | G[V=0.32 E=0.24 A=0.19 B=0.26]
+Ep [10/10] (60.7s) | Tr Acc 0.3753 Rk 0.829 | Val Loss 1.6691 5Cls 0.3047 QWK +0.331 PA2 0.094 Bin 0.7246 AUC 0.8255 | G[V=0.33 E=0.23 A=0.19 B=0.25]
+  [TEST RAW Multimodal_CNN_v3_cv5_f4] 5Cls=0.3051 F1=0.2526 QWK=+0.3481 PA2=0.0603 | 3Cls=0.5171 | Bin=0.7270 AUC=0.8125
+  [TEST CAL Multimodal_CNN_v3_cv5_f4] T=1.600 tau=0.545 cut5=0.3010 | 5Cls=0.3051 CI=(0.2661, 0.34) QWK=+0.3481 | 3Cls=0.5161 | Bin=0.7230 CI=(0.6362, 0.7982) AUC=0.8125
+V3 RUN COMPLETE -> /home/user3/BIOVID-OM/outputs/server_rtx6000_v3_cv5_multimodal/v3_summary.json
+=== [V3 STAGE 3B/4] 5-FOLD CV: 3D_CNN_v3 (10 ep x 5) (Sunday 20 December 2026 03:27:35 PM IST) ===
+
+==============================================================================
+[v3:3D_CNN_v3_cv5_f0] backbone=3D_CNN | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (62.9s) | Tr Acc 0.2657 Rk 1.101 | Val Loss 1.5446 5Cls 0.3217 QWK +0.333 PA2 0.186 Bin 0.7315 AUC 0.8028 | G[V=0.17 E=0.09 A=0.36 B=0.38] [BEST VAL SAVED]
+Ep [02/10] (61.7s) | Tr Acc 0.2952 Rk 1.024 | Val Loss 1.5517 5Cls 0.3259 QWK +0.346 PA2 0.140 Bin 0.7473 AUC 0.8146 | G[V=0.23 E=0.10 A=0.31 B=0.35]
+[v3:3D_CNN_v3_cv5_f0] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (136.4s) | Tr Acc 0.3147 Rk 0.977 | Val Loss 1.5121 5Cls 0.3278 QWK +0.387 PA2 0.205 Bin 0.7625 AUC 0.8441 | G[V=0.26 E=0.20 A=0.21 B=0.33] [BEST VAL SAVED]
+Ep [04/10] (136.1s) | Tr Acc 0.3284 Rk 0.911 | Val Loss 1.5510 5Cls 0.3137 QWK +0.351 PA2 0.131 Bin 0.7293 AUC 0.8197 | G[V=0.33 E=0.17 A=0.22 B=0.27]
+Ep [05/10] (136.0s) | Tr Acc 0.3576 Rk 0.846 | Val Loss 1.5975 5Cls 0.3252 QWK +0.359 PA2 0.207 Bin 0.7413 AUC 0.8306 | G[V=0.34 E=0.17 A=0.24 B=0.25]
+Ep [06/10] (136.0s) | Tr Acc 0.3868 Rk 0.794 | Val Loss 1.7365 5Cls 0.3157 QWK +0.348 PA2 0.191 Bin 0.7424 AUC 0.8267 | G[V=0.34 E=0.13 A=0.21 B=0.31]
+Ep [07/10] (136.1s) | Tr Acc 0.4214 Rk 0.734 | Val Loss 1.8436 5Cls 0.3128 QWK +0.348 PA2 0.189 Bin 0.7315 AUC 0.8196 | G[V=0.40 E=0.14 A=0.18 B=0.28]
+Ep [08/10] (136.1s) | Tr Acc 0.4512 Rk 0.684 | Val Loss 1.8580 5Cls 0.3087 QWK +0.333 PA2 0.252 Bin 0.7196 AUC 0.8092 | G[V=0.43 E=0.12 A=0.16 B=0.28]
+Ep [09/10] (135.7s) | Tr Acc 0.4824 Rk 0.639 | Val Loss 2.0098 5Cls 0.3115 QWK +0.315 PA2 0.213 Bin 0.7185 AUC 0.8094 | G[V=0.45 E=0.11 A=0.17 B=0.27]
+Ep [10/10] (135.6s) | Tr Acc 0.5005 Rk 0.614 | Val Loss 2.0264 5Cls 0.3074 QWK +0.318 PA2 0.224 Bin 0.7163 AUC 0.8072 | G[V=0.47 E=0.11 A=0.17 B=0.25]
+  [TEST RAW 3D_CNN_v3_cv5_f0] 5Cls=0.3302 F1=0.2910 QWK=+0.4501 PA2=0.1211 | 3Cls=0.5506 | Bin=0.7984 AUC=0.8902
+  [TEST CAL 3D_CNN_v3_cv5_f0] T=1.570 tau=0.485 cut5=0.3221 | 5Cls=0.3302 CI=(0.3037, 0.3616) QWK=+0.4501 | 3Cls=0.5495 | Bin=0.8008 CI=(0.7347, 0.85) AUC=0.8902
+
+==============================================================================
+[v3:3D_CNN_v3_cv5_f1] backbone=3D_CNN | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (65.7s) | Tr Acc 0.2821 Rk 1.056 | Val Loss 1.5972 5Cls 0.2972 QWK +0.321 PA2 0.196 Bin 0.7201 AUC 0.7955 | G[V=0.17 E=0.12 A=0.33 B=0.38] [BEST VAL SAVED]
+Ep [02/10] (65.3s) | Tr Acc 0.3079 Rk 0.979 | Val Loss 1.6201 5Cls 0.2843 QWK +0.314 PA2 0.174 Bin 0.7147 AUC 0.7917 | G[V=0.20 E=0.16 A=0.26 B=0.39]
+[v3:3D_CNN_v3_cv5_f1] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (149.3s) | Tr Acc 0.3232 Rk 0.938 | Val Loss 1.6258 5Cls 0.3015 QWK +0.346 PA2 0.146 Bin 0.7179 AUC 0.8013 | G[V=0.21 E=0.22 A=0.18 B=0.39]
+Ep [04/10] (148.5s) | Tr Acc 0.3492 Rk 0.870 | Val Loss 1.7109 5Cls 0.3074 QWK +0.331 PA2 0.166 Bin 0.7179 AUC 0.8095 | G[V=0.29 E=0.17 A=0.18 B=0.35]
+Ep [05/10] (148.6s) | Tr Acc 0.3774 Rk 0.816 | Val Loss 1.7333 5Cls 0.3124 QWK +0.348 PA2 0.187 Bin 0.7277 AUC 0.8027 | G[V=0.32 E=0.21 A=0.17 B=0.30]
+Ep [06/10] (148.5s) | Tr Acc 0.4090 Rk 0.758 | Val Loss 1.8331 5Cls 0.2970 QWK +0.307 PA2 0.208 Bin 0.7076 AUC 0.7923 | G[V=0.36 E=0.18 A=0.21 B=0.25]
+Ep [07/10] (148.7s) | Tr Acc 0.4396 Rk 0.720 | Val Loss 2.0075 5Cls 0.2926 QWK +0.308 PA2 0.180 Bin 0.7147 AUC 0.8026 | G[V=0.38 E=0.17 A=0.18 B=0.27]
+Ep [08/10] (148.8s) | Tr Acc 0.4694 Rk 0.669 | Val Loss 1.9965 5Cls 0.2980 QWK +0.293 PA2 0.217 Bin 0.7109 AUC 0.7858 | G[V=0.40 E=0.19 A=0.16 B=0.25]
+Ep [09/10] (148.9s) | Tr Acc 0.4992 Rk 0.630 | Val Loss 2.1399 5Cls 0.2948 QWK +0.288 PA2 0.206 Bin 0.7098 AUC 0.7940 | G[V=0.42 E=0.16 A=0.16 B=0.27]
+Ep [10/10] (149.0s) | Tr Acc 0.5226 Rk 0.601 | Val Loss 2.1734 5Cls 0.2922 QWK +0.278 PA2 0.227 Bin 0.7049 AUC 0.7811 | G[V=0.44 E=0.16 A=0.17 B=0.23]
+  [TEST RAW 3D_CNN_v3_cv5_f1] 5Cls=0.3148 F1=0.2851 QWK=+0.3430 PA2=0.1690 | 3Cls=0.5115 | Bin=0.7353 AUC=0.8160
+  [TEST CAL 3D_CNN_v3_cv5_f1] T=2.055 tau=0.440 cut5=0.3200 | 5Cls=0.3148 CI=(0.2767, 0.356) QWK=+0.3430 | 3Cls=0.5109 | Bin=0.7429 CI=(0.6687, 0.8114) AUC=0.8160
+
+==============================================================================
+[v3:3D_CNN_v3_cv5_f2] backbone=3D_CNN | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (65.4s) | Tr Acc 0.2683 Rk 1.089 | Val Loss 1.5167 5Cls 0.3177 QWK +0.370 PA2 0.156 Bin 0.7588 AUC 0.8405 | G[V=0.13 E=0.13 A=0.27 B=0.47] [BEST VAL SAVED]
+Ep [02/10] (64.8s) | Tr Acc 0.3011 Rk 1.004 | Val Loss 1.5230 5Cls 0.3112 QWK +0.369 PA2 0.145 Bin 0.7491 AUC 0.8437 | G[V=0.17 E=0.24 A=0.19 B=0.40]
+[v3:3D_CNN_v3_cv5_f2] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (142.6s) | Tr Acc 0.3145 Rk 0.962 | Val Loss 1.5238 5Cls 0.3212 QWK +0.424 PA2 0.186 Bin 0.7803 AUC 0.8636 | G[V=0.25 E=0.20 A=0.15 B=0.40]
+Ep [04/10] (142.3s) | Tr Acc 0.3478 Rk 0.890 | Val Loss 1.6167 5Cls 0.3068 QWK +0.364 PA2 0.172 Bin 0.7452 AUC 0.8453 | G[V=0.32 E=0.21 A=0.11 B=0.36]
+Ep [05/10] (142.5s) | Tr Acc 0.3700 Rk 0.840 | Val Loss 1.6116 5Cls 0.3056 QWK +0.356 PA2 0.190 Bin 0.7518 AUC 0.8375 | G[V=0.32 E=0.24 A=0.15 B=0.29]
+Ep [06/10] (142.2s) | Tr Acc 0.4008 Rk 0.765 | Val Loss 1.6972 5Cls 0.3028 QWK +0.371 PA2 0.195 Bin 0.7579 AUC 0.8523 | G[V=0.37 E=0.18 A=0.14 B=0.32]
+Ep [07/10] (142.5s) | Tr Acc 0.4377 Rk 0.708 | Val Loss 1.7924 5Cls 0.2953 QWK +0.352 PA2 0.186 Bin 0.7276 AUC 0.8325 | G[V=0.40 E=0.18 A=0.13 B=0.30]
+Ep [08/10] (142.4s) | Tr Acc 0.4710 Rk 0.655 | Val Loss 1.8636 5Cls 0.2968 QWK +0.334 PA2 0.205 Bin 0.7285 AUC 0.8292 | G[V=0.43 E=0.17 A=0.14 B=0.27]
+Ep [09/10] (142.5s) | Tr Acc 0.4966 Rk 0.619 | Val Loss 1.9268 5Cls 0.2893 QWK +0.321 PA2 0.221 Bin 0.7127 AUC 0.8189 | G[V=0.45 E=0.16 A=0.11 B=0.28]
+Ep [10/10] (142.5s) | Tr Acc 0.5195 Rk 0.596 | Val Loss 1.9954 5Cls 0.2874 QWK +0.306 PA2 0.196 Bin 0.7066 AUC 0.8111 | G[V=0.46 E=0.16 A=0.11 B=0.26]
+  [TEST RAW 3D_CNN_v3_cv5_f2] 5Cls=0.2913 F1=0.2543 QWK=+0.3050 PA2=0.1717 | 3Cls=0.5000 | Bin=0.7136 AUC=0.7876
+  [TEST CAL 3D_CNN_v3_cv5_f2] T=1.520 tau=0.605 cut5=0.2865 | 5Cls=0.2913 CI=(0.261, 0.3236) QWK=+0.3050 | 3Cls=0.4952 | Bin=0.7087 CI=(0.6505, 0.7723) AUC=0.7876
+
+==============================================================================
+[v3:3D_CNN_v3_cv5_f3] backbone=3D_CNN | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (62.1s) | Tr Acc 0.2688 Rk 1.083 | Val Loss 1.5584 5Cls 0.3133 QWK +0.361 PA2 0.191 Bin 0.7276 AUC 0.8009 | G[V=0.13 E=0.10 A=0.28 B=0.49] [BEST VAL SAVED]
+Ep [02/10] (62.1s) | Tr Acc 0.3081 Rk 1.016 | Val Loss 1.5329 5Cls 0.3133 QWK +0.364 PA2 0.125 Bin 0.7347 AUC 0.8181 | G[V=0.23 E=0.20 A=0.22 B=0.35] [BEST VAL SAVED]
+[v3:3D_CNN_v3_cv5_f3] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (138.5s) | Tr Acc 0.3183 Rk 0.968 | Val Loss 1.5490 5Cls 0.3147 QWK +0.386 PA2 0.195 Bin 0.7403 AUC 0.8276 | G[V=0.26 E=0.21 A=0.28 B=0.25]
+Ep [04/10] (137.8s) | Tr Acc 0.3504 Rk 0.884 | Val Loss 1.5703 5Cls 0.3120 QWK +0.377 PA2 0.218 Bin 0.7378 AUC 0.8265 | G[V=0.28 E=0.26 A=0.16 B=0.30]
+Ep [05/10] (137.9s) | Tr Acc 0.3794 Rk 0.815 | Val Loss 1.7071 5Cls 0.3055 QWK +0.365 PA2 0.210 Bin 0.7265 AUC 0.8278 | G[V=0.37 E=0.17 A=0.12 B=0.33]
+Ep [06/10] (137.9s) | Tr Acc 0.4048 Rk 0.757 | Val Loss 1.7078 5Cls 0.3041 QWK +0.344 PA2 0.223 Bin 0.7255 AUC 0.8235 | G[V=0.36 E=0.21 A=0.15 B=0.28]
+Ep [07/10] (138.2s) | Tr Acc 0.4342 Rk 0.694 | Val Loss 1.8198 5Cls 0.2908 QWK +0.313 PA2 0.248 Bin 0.7005 AUC 0.7932 | G[V=0.41 E=0.20 A=0.16 B=0.22]
+Ep [08/10] (138.0s) | Tr Acc 0.4731 Rk 0.649 | Val Loss 1.9572 5Cls 0.2859 QWK +0.307 PA2 0.245 Bin 0.7112 AUC 0.7968 | G[V=0.45 E=0.18 A=0.15 B=0.23]
+Ep [09/10] (137.9s) | Tr Acc 0.5015 Rk 0.602 | Val Loss 1.9734 5Cls 0.2847 QWK +0.305 PA2 0.244 Bin 0.6959 AUC 0.7860 | G[V=0.48 E=0.19 A=0.12 B=0.21]
+Ep [10/10] (138.2s) | Tr Acc 0.5245 Rk 0.573 | Val Loss 2.0275 5Cls 0.2849 QWK +0.300 PA2 0.236 Bin 0.6893 AUC 0.7871 | G[V=0.49 E=0.17 A=0.13 B=0.21]
+  [TEST RAW 3D_CNN_v3_cv5_f3] 5Cls=0.3061 F1=0.2529 QWK=+0.3719 PA2=0.0881 | 3Cls=0.4958 | Bin=0.7706 AUC=0.8491
+  [TEST CAL 3D_CNN_v3_cv5_f3] T=1.585 tau=0.505 cut5=0.3074 | 5Cls=0.3061 CI=(0.2814, 0.3361) QWK=+0.3719 | 3Cls=0.5149 | Bin=0.7719 CI=(0.7223, 0.8283) AUC=0.8491
+
+==============================================================================
+[v3:3D_CNN_v3_cv5_f4] backbone=3D_CNN | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (63.5s) | Tr Acc 0.2622 Rk 1.087 | Val Loss 1.4945 5Cls 0.3289 QWK +0.416 PA2 0.203 Bin 0.7770 AUC 0.8592 | G[V=0.22 E=0.12 A=0.17 B=0.49] [BEST VAL SAVED]
+Ep [02/10] (63.4s) | Tr Acc 0.3025 Rk 1.016 | Val Loss 1.4889 5Cls 0.3247 QWK +0.421 PA2 0.094 Bin 0.7754 AUC 0.8623 | G[V=0.27 E=0.20 A=0.17 B=0.36] [BEST VAL SAVED]
+[v3:3D_CNN_v3_cv5_f4] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (137.6s) | Tr Acc 0.3088 Rk 0.978 | Val Loss 1.5416 5Cls 0.3234 QWK +0.417 PA2 0.095 Bin 0.7778 AUC 0.8703 | G[V=0.27 E=0.13 A=0.21 B=0.39]
+Ep [04/10] (137.3s) | Tr Acc 0.3350 Rk 0.905 | Val Loss 1.5138 5Cls 0.3195 QWK +0.412 PA2 0.062 Bin 0.7819 AUC 0.8639 | G[V=0.32 E=0.24 A=0.14 B=0.31]
+Ep [05/10] (137.3s) | Tr Acc 0.3660 Rk 0.838 | Val Loss 1.5874 5Cls 0.3345 QWK +0.466 PA2 0.112 Bin 0.8020 AUC 0.8832 | G[V=0.34 E=0.17 A=0.14 B=0.35]
+Ep [06/10] (137.3s) | Tr Acc 0.3972 Rk 0.783 | Val Loss 1.6031 5Cls 0.3095 QWK +0.422 PA2 0.182 Bin 0.7669 AUC 0.8517 | G[V=0.41 E=0.23 A=0.14 B=0.23]
+Ep [07/10] (137.5s) | Tr Acc 0.4222 Rk 0.715 | Val Loss 1.7262 5Cls 0.3160 QWK +0.388 PA2 0.226 Bin 0.7617 AUC 0.8444 | G[V=0.42 E=0.16 A=0.12 B=0.30]
+Ep [08/10] (137.3s) | Tr Acc 0.4534 Rk 0.667 | Val Loss 1.7887 5Cls 0.3103 QWK +0.395 PA2 0.195 Bin 0.7617 AUC 0.8452 | G[V=0.44 E=0.16 A=0.12 B=0.28]
+Ep [09/10] (137.3s) | Tr Acc 0.4846 Rk 0.639 | Val Loss 1.8617 5Cls 0.3035 QWK +0.378 PA2 0.211 Bin 0.7472 AUC 0.8364 | G[V=0.46 E=0.17 A=0.12 B=0.25]
+Ep [10/10] (137.2s) | Tr Acc 0.5009 Rk 0.616 | Val Loss 1.8886 5Cls 0.2998 QWK +0.369 PA2 0.196 Bin 0.7516 AUC 0.8335 | G[V=0.47 E=0.17 A=0.12 B=0.25]
+  [TEST RAW 3D_CNN_v3_cv5_f4] 5Cls=0.3153 F1=0.2846 QWK=+0.3721 PA2=0.0910 | 3Cls=0.5229 | Bin=0.7332 AUC=0.8166
+  [TEST CAL 3D_CNN_v3_cv5_f4] T=1.450 tau=0.520 cut5=0.3006 | 5Cls=0.3153 CI=(0.2777, 0.3474) QWK=+0.3721 | 3Cls=0.5176 | Bin=0.7296 CI=(0.6452, 0.803) AUC=0.8167
+V3 RUN COMPLETE -> /home/user3/BIOVID-OM/outputs/server_rtx6000_v3_cv5_3dcnn/v3_summary.json
+=== [V3 STAGE 3C/4] 5-FOLD CV: videoSwin_v3 (10 ep x 5) (Sunday 20 December 2026 05:14:25 PM IST) ===
+
+==============================================================================
+[v3:videoSwin_v3_cv5_f0] backbone=videoSwin | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (167.5s) | Tr Acc 0.2590 Rk 1.102 | Val Loss 1.5442 5Cls 0.2996 QWK +0.324 PA2 0.155 Bin 0.7375 AUC 0.8053 | G[V=0.11 E=0.13 A=0.35 B=0.41] [BEST VAL SAVED]
+Ep [02/10] (164.9s) | Tr Acc 0.2909 Rk 1.029 | Val Loss 1.5481 5Cls 0.3202 QWK +0.346 PA2 0.149 Bin 0.7451 AUC 0.8180 | G[V=0.12 E=0.15 A=0.30 B=0.42]
+[v3:videoSwin_v3_cv5_f0] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (372.0s) | Tr Acc 0.3107 Rk 1.000 | Val Loss 1.5343 5Cls 0.3141 QWK +0.386 PA2 0.192 Bin 0.7668 AUC 0.8388 | G[V=0.13 E=0.27 A=0.24 B=0.37] [BEST VAL SAVED]
+Ep [04/10] (372.0s) | Tr Acc 0.3201 Rk 0.971 | Val Loss 1.5015 5Cls 0.3330 QWK +0.405 PA2 0.122 Bin 0.7739 AUC 0.8529 | G[V=0.13 E=0.32 A=0.13 B=0.42] [BEST VAL SAVED]
+Ep [05/10] (372.2s) | Tr Acc 0.3327 Rk 0.920 | Val Loss 1.5425 5Cls 0.3265 QWK +0.376 PA2 0.192 Bin 0.7435 AUC 0.8353 | G[V=0.19 E=0.30 A=0.16 B=0.35]
+Ep [06/10] (371.8s) | Tr Acc 0.3433 Rk 0.900 | Val Loss 1.5357 5Cls 0.3341 QWK +0.390 PA2 0.133 Bin 0.7571 AUC 0.8505 | G[V=0.16 E=0.28 A=0.12 B=0.44]
+Ep [07/10] (371.9s) | Tr Acc 0.3584 Rk 0.864 | Val Loss 1.5627 5Cls 0.3280 QWK +0.380 PA2 0.138 Bin 0.7511 AUC 0.8431 | G[V=0.22 E=0.27 A=0.18 B=0.33]
+Ep [08/10] (371.8s) | Tr Acc 0.3805 Rk 0.823 | Val Loss 1.6042 5Cls 0.3157 QWK +0.349 PA2 0.199 Bin 0.7321 AUC 0.8312 | G[V=0.24 E=0.26 A=0.15 B=0.34]
+Ep [09/10] (371.8s) | Tr Acc 0.3891 Rk 0.801 | Val Loss 1.6573 5Cls 0.3120 QWK +0.333 PA2 0.146 Bin 0.7272 AUC 0.8237 | G[V=0.28 E=0.26 A=0.16 B=0.30]
+Ep [10/10] (372.1s) | Tr Acc 0.3945 Rk 0.793 | Val Loss 1.6506 5Cls 0.3087 QWK +0.332 PA2 0.140 Bin 0.7228 AUC 0.8207 | G[V=0.29 E=0.27 A=0.16 B=0.29]
+  [TEST RAW videoSwin_v3_cv5_f0] 5Cls=0.3447 F1=0.3110 QWK=+0.4614 PA2=0.1060 | 3Cls=0.5626 | Bin=0.8060 AUC=0.8841
+  [TEST CAL videoSwin_v3_cv5_f0] T=1.475 tau=0.510 cut5=0.3413 | 5Cls=0.3447 CI=(0.3087, 0.3828) QWK=+0.4614 | 3Cls=0.5611 | Bin=0.8081 CI=(0.7485, 0.8576) AUC=0.8841
+
+==============================================================================
+[v3:videoSwin_v3_cv5_f1] backbone=videoSwin | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (179.0s) | Tr Acc 0.2724 Rk 1.065 | Val Loss 1.6109 5Cls 0.2998 QWK +0.311 PA2 0.149 Bin 0.7266 AUC 0.7859 | G[V=0.08 E=0.07 A=0.24 B=0.61] [BEST VAL SAVED]
+Ep [02/10] (178.2s) | Tr Acc 0.3144 Rk 0.995 | Val Loss 1.6141 5Cls 0.2978 QWK +0.312 PA2 0.122 Bin 0.7212 AUC 0.7972 | G[V=0.15 E=0.12 A=0.27 B=0.46]
+[v3:videoSwin_v3_cv5_f1] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (407.6s) | Tr Acc 0.3232 Rk 0.964 | Val Loss 1.6730 5Cls 0.2998 QWK +0.306 PA2 0.128 Bin 0.7098 AUC 0.7920 | G[V=0.09 E=0.23 A=0.24 B=0.43]
+Ep [04/10] (407.1s) | Tr Acc 0.3268 Rk 0.938 | Val Loss 1.6642 5Cls 0.2917 QWK +0.313 PA2 0.145 Bin 0.7065 AUC 0.7910 | G[V=0.11 E=0.20 A=0.13 B=0.56]
+Ep [05/10] (407.1s) | Tr Acc 0.3385 Rk 0.906 | Val Loss 1.6255 5Cls 0.3022 QWK +0.349 PA2 0.230 Bin 0.7250 AUC 0.7980 | G[V=0.17 E=0.32 A=0.18 B=0.33]
+Ep [06/10] (407.0s) | Tr Acc 0.3538 Rk 0.867 | Val Loss 1.7376 5Cls 0.3120 QWK +0.349 PA2 0.095 Bin 0.7304 AUC 0.8085 | G[V=0.20 E=0.25 A=0.23 B=0.32]
+Ep [07/10] (406.9s) | Tr Acc 0.3781 Rk 0.832 | Val Loss 1.7377 5Cls 0.3163 QWK +0.349 PA2 0.213 Bin 0.7207 AUC 0.7963 | G[V=0.23 E=0.30 A=0.19 B=0.28]
+Ep [08/10] (406.9s) | Tr Acc 0.3926 Rk 0.804 | Val Loss 1.7672 5Cls 0.3037 QWK +0.340 PA2 0.158 Bin 0.7147 AUC 0.7990 | G[V=0.25 E=0.28 A=0.16 B=0.30]
+Ep [09/10] (406.9s) | Tr Acc 0.3994 Rk 0.790 | Val Loss 1.7892 5Cls 0.2991 QWK +0.319 PA2 0.144 Bin 0.7114 AUC 0.7929 | G[V=0.26 E=0.27 A=0.17 B=0.31]
+Ep [10/10] (407.4s) | Tr Acc 0.4098 Rk 0.768 | Val Loss 1.8077 5Cls 0.3046 QWK +0.331 PA2 0.158 Bin 0.7125 AUC 0.7973 | G[V=0.26 E=0.26 A=0.18 B=0.30]
+  [TEST RAW videoSwin_v3_cv5_f1] 5Cls=0.3254 F1=0.2805 QWK=+0.3454 PA2=0.1500 | 3Cls=0.5204 | Bin=0.7484 AUC=0.8109
+  [TEST CAL videoSwin_v3_cv5_f1] T=2.165 tau=0.515 cut5=0.3187 | 5Cls=0.3254 CI=(0.2882, 0.3624) QWK=+0.3454 | 3Cls=0.5174 | Bin=0.7467 CI=(0.6724, 0.8159) AUC=0.8109
+
+==============================================================================
+[v3:videoSwin_v3_cv5_f2] backbone=videoSwin | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (178.6s) | Tr Acc 0.2716 Rk 1.086 | Val Loss 1.5280 5Cls 0.3068 QWK +0.353 PA2 0.059 Bin 0.7583 AUC 0.8430 | G[V=0.11 E=0.08 A=0.22 B=0.60] [BEST VAL SAVED]
+Ep [02/10] (177.7s) | Tr Acc 0.3000 Rk 1.012 | Val Loss 1.5362 5Cls 0.3086 QWK +0.366 PA2 0.138 Bin 0.7561 AUC 0.8478 | G[V=0.13 E=0.20 A=0.22 B=0.44]
+[v3:videoSwin_v3_cv5_f2] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (391.6s) | Tr Acc 0.3115 Rk 0.988 | Val Loss 1.5667 5Cls 0.3132 QWK +0.378 PA2 0.138 Bin 0.7557 AUC 0.8471 | G[V=0.15 E=0.25 A=0.20 B=0.40]
+Ep [04/10] (391.3s) | Tr Acc 0.3253 Rk 0.949 | Val Loss 1.5532 5Cls 0.3202 QWK +0.411 PA2 0.132 Bin 0.7776 AUC 0.8622 | G[V=0.13 E=0.27 A=0.13 B=0.46]
+Ep [05/10] (391.4s) | Tr Acc 0.3345 Rk 0.917 | Val Loss 1.5525 5Cls 0.3140 QWK +0.393 PA2 0.116 Bin 0.7662 AUC 0.8534 | G[V=0.14 E=0.36 A=0.11 B=0.39]
+Ep [06/10] (391.7s) | Tr Acc 0.3461 Rk 0.889 | Val Loss 1.5465 5Cls 0.3074 QWK +0.405 PA2 0.142 Bin 0.7741 AUC 0.8489 | G[V=0.17 E=0.39 A=0.11 B=0.33]
+Ep [07/10] (391.4s) | Tr Acc 0.3722 Rk 0.838 | Val Loss 1.6026 5Cls 0.3095 QWK +0.384 PA2 0.102 Bin 0.7469 AUC 0.8354 | G[V=0.22 E=0.36 A=0.13 B=0.30]
+Ep [08/10] (391.4s) | Tr Acc 0.3803 Rk 0.817 | Val Loss 1.6194 5Cls 0.3144 QWK +0.400 PA2 0.140 Bin 0.7693 AUC 0.8511 | G[V=0.22 E=0.30 A=0.14 B=0.35]
+Ep [09/10] (390.9s) | Tr Acc 0.3970 Rk 0.784 | Val Loss 1.7040 5Cls 0.3119 QWK +0.381 PA2 0.150 Bin 0.7487 AUC 0.8342 | G[V=0.27 E=0.26 A=0.15 B=0.32]
+Ep [10/10] (391.1s) | Tr Acc 0.4088 Rk 0.778 | Val Loss 1.6956 5Cls 0.3109 QWK +0.379 PA2 0.144 Bin 0.7487 AUC 0.8319 | G[V=0.27 E=0.28 A=0.15 B=0.30]
+  [TEST RAW videoSwin_v3_cv5_f2] 5Cls=0.2917 F1=0.2380 QWK=+0.2893 PA2=0.0874 | 3Cls=0.4878 | Bin=0.7082 AUC=0.7848
+  [TEST CAL videoSwin_v3_cv5_f2] T=1.620 tau=0.700 cut5=0.2870 | 5Cls=0.2917 CI=(0.2618, 0.3283) QWK=+0.2893 | 3Cls=0.4898 | Bin=0.6891 CI=(0.6372, 0.75) AUC=0.7848
+
+==============================================================================
+[v3:videoSwin_v3_cv5_f3] backbone=videoSwin | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (169.3s) | Tr Acc 0.2633 Rk 1.084 | Val Loss 1.5379 5Cls 0.3098 QWK +0.362 PA2 0.229 Bin 0.7337 AUC 0.8074 | G[V=0.17 E=0.07 A=0.17 B=0.60] [BEST VAL SAVED]
+Ep [02/10] (169.1s) | Tr Acc 0.3056 Rk 1.011 | Val Loss 1.5291 5Cls 0.3157 QWK +0.384 PA2 0.228 Bin 0.7306 AUC 0.8224 | G[V=0.20 E=0.15 A=0.22 B=0.42] [BEST VAL SAVED]
+[v3:videoSwin_v3_cv5_f3] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (379.0s) | Tr Acc 0.3105 Rk 0.992 | Val Loss 1.5194 5Cls 0.3096 QWK +0.388 PA2 0.259 Bin 0.7316 AUC 0.8262 | G[V=0.11 E=0.27 A=0.23 B=0.39] [BEST VAL SAVED]
+Ep [04/10] (378.4s) | Tr Acc 0.3261 Rk 0.953 | Val Loss 1.5177 5Cls 0.3151 QWK +0.392 PA2 0.255 Bin 0.7418 AUC 0.8234 | G[V=0.16 E=0.28 A=0.19 B=0.36] [BEST VAL SAVED]
+Ep [05/10] (378.5s) | Tr Acc 0.3342 Rk 0.917 | Val Loss 1.6115 5Cls 0.3133 QWK +0.371 PA2 0.219 Bin 0.7332 AUC 0.8186 | G[V=0.21 E=0.23 A=0.13 B=0.43]
+Ep [06/10] (378.4s) | Tr Acc 0.3603 Rk 0.868 | Val Loss 1.6062 5Cls 0.3145 QWK +0.364 PA2 0.236 Bin 0.7311 AUC 0.8151 | G[V=0.27 E=0.26 A=0.17 B=0.30]
+Ep [07/10] (378.7s) | Tr Acc 0.3765 Rk 0.825 | Val Loss 1.6496 5Cls 0.3027 QWK +0.336 PA2 0.217 Bin 0.7138 AUC 0.7908 | G[V=0.32 E=0.23 A=0.19 B=0.25]
+Ep [08/10] (378.9s) | Tr Acc 0.3881 Rk 0.792 | Val Loss 1.7462 5Cls 0.2953 QWK +0.312 PA2 0.185 Bin 0.7010 AUC 0.7840 | G[V=0.34 E=0.23 A=0.17 B=0.27]
+Ep [09/10] (378.8s) | Tr Acc 0.3937 Rk 0.769 | Val Loss 1.7905 5Cls 0.2978 QWK +0.323 PA2 0.198 Bin 0.7071 AUC 0.7893 | G[V=0.33 E=0.20 A=0.17 B=0.30]
+Ep [10/10] (378.8s) | Tr Acc 0.4088 Rk 0.745 | Val Loss 1.8131 5Cls 0.2984 QWK +0.321 PA2 0.206 Bin 0.7051 AUC 0.7897 | G[V=0.34 E=0.18 A=0.17 B=0.30]
+  [TEST RAW videoSwin_v3_cv5_f3] 5Cls=0.3100 F1=0.2851 QWK=+0.3929 PA2=0.2550 | 3Cls=0.5047 | Bin=0.7684 AUC=0.8543
+  [TEST CAL videoSwin_v3_cv5_f3] T=1.545 tau=0.500 cut5=0.2965 | 5Cls=0.3100 CI=(0.2806, 0.3467) QWK=+0.3929 | 3Cls=0.5119 | Bin=0.7684 CI=(0.7162, 0.8294) AUC=0.8543
+
+==============================================================================
+[v3:videoSwin_v3_cv5_f4] backbone=videoSwin | ep=10 (freeze=2) | rank_w=0.6 | 4-way gate + Pain AUs + Subj-Base Bio
+==============================================================================
+Ep [01/10] (176.1s) | Tr Acc 0.2647 Rk 1.096 | Val Loss 1.4946 5Cls 0.3252 QWK +0.404 PA2 0.104 Bin 0.7726 AUC 0.8564 | G[V=0.09 E=0.06 A=0.29 B=0.55] [BEST VAL SAVED]
+Ep [02/10] (175.1s) | Tr Acc 0.2930 Rk 1.026 | Val Loss 1.4922 5Cls 0.3224 QWK +0.407 PA2 0.148 Bin 0.7641 AUC 0.8566 | G[V=0.12 E=0.11 A=0.34 B=0.43] [BEST VAL SAVED]
+[v3:videoSwin_v3_cv5_f4] Stage 2: Unfreezing visual backbone at lr=3e-05
+Ep [03/10] (377.9s) | Tr Acc 0.3042 Rk 1.007 | Val Loss 1.5174 5Cls 0.3289 QWK +0.409 PA2 0.146 Bin 0.7694 AUC 0.8635 | G[V=0.09 E=0.13 A=0.27 B=0.51]
+Ep [04/10] (377.6s) | Tr Acc 0.3219 Rk 0.967 | Val Loss 1.5240 5Cls 0.3294 QWK +0.408 PA2 0.157 Bin 0.7786 AUC 0.8603 | G[V=0.17 E=0.20 A=0.25 B=0.38]
+Ep [05/10] (377.6s) | Tr Acc 0.3379 Rk 0.923 | Val Loss 1.5751 5Cls 0.3311 QWK +0.422 PA2 0.132 Bin 0.7790 AUC 0.8678 | G[V=0.19 E=0.14 A=0.21 B=0.46]
+Ep [06/10] (377.7s) | Tr Acc 0.3557 Rk 0.893 | Val Loss 1.5617 5Cls 0.3255 QWK +0.427 PA2 0.153 Bin 0.7819 AUC 0.8642 | G[V=0.23 E=0.17 A=0.17 B=0.43]
+Ep [07/10] (377.6s) | Tr Acc 0.3683 Rk 0.836 | Val Loss 1.6124 5Cls 0.3250 QWK +0.434 PA2 0.161 Bin 0.7718 AUC 0.8641 | G[V=0.24 E=0.12 A=0.23 B=0.40]
+Ep [08/10] (377.8s) | Tr Acc 0.3833 Rk 0.808 | Val Loss 1.6084 5Cls 0.3302 QWK +0.429 PA2 0.160 Bin 0.7766 AUC 0.8639 | G[V=0.27 E=0.15 A=0.20 B=0.38]
+Ep [09/10] (377.9s) | Tr Acc 0.3929 Rk 0.788 | Val Loss 1.6637 5Cls 0.3227 QWK +0.404 PA2 0.156 Bin 0.7593 AUC 0.8516 | G[V=0.30 E=0.16 A=0.21 B=0.33]
+Ep [10/10] (377.9s) | Tr Acc 0.4013 Rk 0.775 | Val Loss 1.6786 5Cls 0.3203 QWK +0.398 PA2 0.175 Bin 0.7536 AUC 0.8468 | G[V=0.32 E=0.15 A=0.21 B=0.32]
+  [TEST RAW videoSwin_v3_cv5_f4] 5Cls=0.3145 F1=0.2826 QWK=+0.3537 PA2=0.1485 | 3Cls=0.5200 | Bin=0.7173 AUC=0.8058
+  [TEST CAL videoSwin_v3_cv5_f4] T=1.445 tau=0.535 cut5=0.3094 | 5Cls=0.3145 CI=(0.2752, 0.3492) QWK=+0.3537 | 3Cls=0.5133 | Bin=0.7128 CI=(0.6335, 0.7826) AUC=0.8058
+V3 RUN COMPLETE -> /home/user3/BIOVID-OM/outputs/server_rtx6000_v3_cv5_videoswin/v3_summary.json
+=== [V3 STAGE 4/4] AGGREGATING FINAL V3 5-FOLD REPORT (Sunday 20 December 2026 10:07:32 PM IST) ===
+[Multimodal_CNN_v3 | 5 folds] Bin=73.98±3.26% AUC=0.8280 | 5Cls=31.35±1.68% (cut=30.64%) F1=0.2782 QWK=+0.3611 PA2=0.1294
+[3D_CNN_v3 | 5 folds] Bin=75.08±3.23% AUC=0.8319 | 5Cls=31.15±1.27% (cut=30.73%) F1=0.2736 QWK=+0.3684 PA2=0.1282
+[videoSwin_v3 | 5 folds] Bin=74.50±4.17% AUC=0.8280 | 5Cls=31.73±1.75% (cut=31.06%) F1=0.2794 QWK=+0.3685 PA2=0.1494
+Saved outputs/final_v3_cv5_report.{json,csv}
+=== ALL V3 EXPERIMENTS COMPLETE (Sunday 20 December 2026 10:07:37 PM IST) ===

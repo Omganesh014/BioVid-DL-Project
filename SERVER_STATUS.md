@@ -98,3 +98,18 @@
   - `outputs/server_rtx6000_cv5_3dcnn/` (`628M` — 5-fold: `78.50±2.92%` Bin / `0.8592` AUC / `32.45±1.32%` 5-Cls)
   - `outputs/server_rtx6000_cv5_videoswin/` (`633M` — 5-fold: **`78.80±3.59%` Bin / `0.8684` AUC / `32.66±1.85%` 5-Cls / `0.1071` `PA2` F1**)
   - `outputs/final_v2_cv5_report.{json,csv}`, `outputs/all_improvements.log`, `outputs/cv5_backbones.log`, and runner scripts.
+
+
+## Final `v3` Experiment (`2026-12-20 22:07 IST` — Completed & Backed Up Byte-for-Byte)
+- **What Changed:** Unsupervised per-subject baseline-normalized `GSR`/`ECG`/`EMG` waves + `36-d` stats, 12 real Google MediaPipe Pain AUs (`AU4/6/7/9/10/43`), 4-way reliability gate, and `SubjectPairwiseRankingLossV3` (`PA4 > PA3 > PA2 > PA1 > BL1`).
+- **Local Backups Verified (`46` total `*_best.pt` across all suites, `0` mismatches):**
+  - `outputs/server_rtx6000_v3/` (`315.1 MB`, `3` `.pt` — `Multimodal_CNN_v3`: **`33.97%`** 5-Cls / **`0.3130`** Macro-F1 / **`0.2230`** `PA2` F1; `3D_CNN_v3`: **`53.91%`** 3-Cls / **`0.2389`** `PA2` F1 / `1.5089` val loss)
+  - `outputs/server_rtx6000_v3_cv5_multimodal/` (`255.6 MB`, `5` `.pt`)
+  - `outputs/server_rtx6000_v3_cv5_3dcnn/` (`658.6 MB`, `5` `.pt`)
+  - `outputs/server_rtx6000_v3_cv5_videoswin/` (`663.8 MB`, `5` `.pt`)
+  - `outputs/final_v3_cv5_report.{csv,json}`, `outputs/v3_all.log`, `outputs/run_v3_all.sh`
+  - `server_backup_2026-12-16/BioVid-DL/shared/cache/v3_features/` (`445.1 MiB` extracted AUs & subject-baseline biosignals).
+- **Best Overall Hybrid Ensembles (`v2 + v3`):**
+  - Original split `Part 2 v2+v3` (4-model): **`81.76%` Bin / `53.79%` 3-Cls / `34.71%` 5-Cls**
+  - 5-Fold CV `ALL v2+v3` (6-model, `77` subjects): **`0.8730 ± 0.0300` AUROC / `53.43% ± 2.02%` 3-Cls / `33.21% ± 1.62%` 5-Cls / `+0.4150` QWK**
+- **Server Closeout:** Safe to release `user3@172.16.0.27` once off-laptop backup of `.pt` weights is copied.

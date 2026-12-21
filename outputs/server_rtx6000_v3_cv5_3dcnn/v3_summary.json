@@ -1,0 +1,327 @@
+{
+  "3D_CNN_v3_cv5_f0": {
+    "tag": "3D_CNN_v3_cv5_f0",
+    "backbone": "3D_CNN",
+    "best_epoch": 3,
+    "best_val_loss": 1.5121,
+    "val_T": 1.57,
+    "val_tau": 0.485,
+    "val_cuts": [
+      1.5,
+      1.68,
+      1.96,
+      2.69
+    ],
+    "test_cutpoint_cls5_acc": 0.3221,
+    "test_raw": {
+      "nll": 1.4609,
+      "bin_acc": 0.7984,
+      "bin_sens": 0.7282,
+      "bin_spec": 0.8685,
+      "bin_f1": 0.7832,
+      "bin_auroc": 0.8902,
+      "triage3_acc": 0.5506,
+      "cls5_acc": 0.3302,
+      "cls5_f1": 0.291,
+      "qwk": 0.4501,
+      "f1_pa2": 0.1211
+    },
+    "test_cal": {
+      "nll": 1.4498,
+      "bin_acc": 0.8008,
+      "bin_sens": 0.7411,
+      "bin_spec": 0.8605,
+      "bin_f1": 0.7882,
+      "bin_auroc": 0.8902,
+      "triage3_acc": 0.5495,
+      "cls5_acc": 0.3302,
+      "cls5_f1": 0.291,
+      "qwk": 0.4501,
+      "f1_pa2": 0.1211
+    },
+    "ci95": {
+      "bin_acc": [
+        0.7347,
+        0.85
+      ],
+      "bin_auroc": [
+        0.8319,
+        0.9326
+      ],
+      "cls5_acc": [
+        0.3037,
+        0.3616
+      ],
+      "qwk": [
+        0.366,
+        0.5206
+      ]
+    },
+    "mean_test_gates": [
+      0.2734,
+      0.1799,
+      0.2149,
+      0.3318
+    ]
+  },
+  "3D_CNN_v3_cv5_f1": {
+    "tag": "3D_CNN_v3_cv5_f1",
+    "backbone": "3D_CNN",
+    "best_epoch": 1,
+    "best_val_loss": 1.5972,
+    "val_T": 2.055,
+    "val_tau": 0.44,
+    "val_cuts": [
+      1.55,
+      1.68,
+      1.96,
+      2.09
+    ],
+    "test_cutpoint_cls5_acc": 0.32,
+    "test_raw": {
+      "nll": 1.5553,
+      "bin_acc": 0.7353,
+      "bin_sens": 0.6761,
+      "bin_spec": 0.7946,
+      "bin_f1": 0.7187,
+      "bin_auroc": 0.816,
+      "triage3_acc": 0.5115,
+      "cls5_acc": 0.3148,
+      "cls5_f1": 0.2851,
+      "qwk": 0.343,
+      "f1_pa2": 0.169
+    },
+    "test_cal": {
+      "nll": 1.5127,
+      "bin_acc": 0.7429,
+      "bin_sens": 0.7489,
+      "bin_spec": 0.737,
+      "bin_f1": 0.7445,
+      "bin_auroc": 0.816,
+      "triage3_acc": 0.5109,
+      "cls5_acc": 0.3148,
+      "cls5_f1": 0.2851,
+      "qwk": 0.343,
+      "f1_pa2": 0.169
+    },
+    "ci95": {
+      "bin_acc": [
+        0.6687,
+        0.8114
+      ],
+      "bin_auroc": [
+        0.7304,
+        0.8871
+      ],
+      "cls5_acc": [
+        0.2767,
+        0.356
+      ],
+      "qwk": [
+        0.2344,
+        0.4462
+      ]
+    },
+    "mean_test_gates": [
+      0.1677,
+      0.1142,
+      0.3369,
+      0.3811
+    ]
+  },
+  "3D_CNN_v3_cv5_f2": {
+    "tag": "3D_CNN_v3_cv5_f2",
+    "backbone": "3D_CNN",
+    "best_epoch": 1,
+    "best_val_loss": 1.5167,
+    "val_T": 1.52,
+    "val_tau": 0.605,
+    "val_cuts": [
+      1.55,
+      1.88,
+      2.46,
+      2.74
+    ],
+    "test_cutpoint_cls5_acc": 0.2865,
+    "test_raw": {
+      "nll": 1.5802,
+      "bin_acc": 0.7136,
+      "bin_sens": 0.6707,
+      "bin_spec": 0.7565,
+      "bin_f1": 0.7007,
+      "bin_auroc": 0.7876,
+      "triage3_acc": 0.5,
+      "cls5_acc": 0.2913,
+      "cls5_f1": 0.2543,
+      "qwk": 0.305,
+      "f1_pa2": 0.1717
+    },
+    "test_cal": {
+      "nll": 1.5408,
+      "bin_acc": 0.7087,
+      "bin_sens": 0.5772,
+      "bin_spec": 0.8402,
+      "bin_f1": 0.6646,
+      "bin_auroc": 0.7876,
+      "triage3_acc": 0.4952,
+      "cls5_acc": 0.2913,
+      "cls5_f1": 0.2543,
+      "qwk": 0.305,
+      "f1_pa2": 0.1717
+    },
+    "ci95": {
+      "bin_acc": [
+        0.6505,
+        0.7723
+      ],
+      "bin_auroc": [
+        0.7151,
+        0.8609
+      ],
+      "cls5_acc": [
+        0.261,
+        0.3236
+      ],
+      "qwk": [
+        0.2131,
+        0.4037
+      ]
+    },
+    "mean_test_gates": [
+      0.1334,
+      0.1371,
+      0.2554,
+      0.4741
+    ]
+  },
+  "3D_CNN_v3_cv5_f3": {
+    "tag": "3D_CNN_v3_cv5_f3",
+    "backbone": "3D_CNN",
+    "best_epoch": 2,
+    "best_val_loss": 1.5329,
+    "val_T": 1.585,
+    "val_tau": 0.505,
+    "val_cuts": [
+      1.45,
+      1.63,
+      1.81,
+      2.8
+    ],
+    "test_cutpoint_cls5_acc": 0.3074,
+    "test_raw": {
+      "nll": 1.528,
+      "bin_acc": 0.7706,
+      "bin_sens": 0.7193,
+      "bin_spec": 0.8219,
+      "bin_f1": 0.7582,
+      "bin_auroc": 0.8491,
+      "triage3_acc": 0.4958,
+      "cls5_acc": 0.3061,
+      "cls5_f1": 0.2529,
+      "qwk": 0.3719,
+      "f1_pa2": 0.0881
+    },
+    "test_cal": {
+      "nll": 1.4934,
+      "bin_acc": 0.7719,
+      "bin_sens": 0.7167,
+      "bin_spec": 0.8272,
+      "bin_f1": 0.7586,
+      "bin_auroc": 0.8491,
+      "triage3_acc": 0.5149,
+      "cls5_acc": 0.3061,
+      "cls5_f1": 0.2529,
+      "qwk": 0.3719,
+      "f1_pa2": 0.0881
+    },
+    "ci95": {
+      "bin_acc": [
+        0.7223,
+        0.8283
+      ],
+      "bin_auroc": [
+        0.7972,
+        0.9072
+      ],
+      "cls5_acc": [
+        0.2814,
+        0.3361
+      ],
+      "qwk": [
+        0.2949,
+        0.4565
+      ]
+    },
+    "mean_test_gates": [
+      0.2273,
+      0.1828,
+      0.2361,
+      0.3538
+    ]
+  },
+  "3D_CNN_v3_cv5_f4": {
+    "tag": "3D_CNN_v3_cv5_f4",
+    "backbone": "3D_CNN",
+    "best_epoch": 2,
+    "best_val_loss": 1.4889,
+    "val_T": 1.45,
+    "val_tau": 0.52,
+    "val_cuts": [
+      1.55,
+      1.88,
+      2.06,
+      2.34
+    ],
+    "test_cutpoint_cls5_acc": 0.3006,
+    "test_raw": {
+      "nll": 1.5343,
+      "bin_acc": 0.7332,
+      "bin_sens": 0.6786,
+      "bin_spec": 0.7878,
+      "bin_f1": 0.7178,
+      "bin_auroc": 0.8166,
+      "triage3_acc": 0.5229,
+      "cls5_acc": 0.3153,
+      "cls5_f1": 0.2846,
+      "qwk": 0.3721,
+      "f1_pa2": 0.091
+    },
+    "test_cal": {
+      "nll": 1.5101,
+      "bin_acc": 0.7296,
+      "bin_sens": 0.6602,
+      "bin_spec": 0.799,
+      "bin_f1": 0.7094,
+      "bin_auroc": 0.8167,
+      "triage3_acc": 0.5176,
+      "cls5_acc": 0.3153,
+      "cls5_f1": 0.2846,
+      "qwk": 0.3721,
+      "f1_pa2": 0.091
+    },
+    "ci95": {
+      "bin_acc": [
+        0.6452,
+        0.803
+      ],
+      "bin_auroc": [
+        0.7149,
+        0.8889
+      ],
+      "cls5_acc": [
+        0.2777,
+        0.3474
+      ],
+      "qwk": [
+        0.2403,
+        0.4786
+      ]
+    },
+    "mean_test_gates": [
+      0.2718,
+      0.1926,
+      0.1505,
+      0.385
+    ]
+  }
+}
