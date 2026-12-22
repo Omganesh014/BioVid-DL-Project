@@ -33,6 +33,7 @@
   - [6. Held-Out Test Precision, Recall & Macro-F1](#6-held-out-test-precision-recall--macro-f1)
   - [7. Calibration, Threshold Tuning & Ordinal Cutpoints](#7-calibration-threshold-tuning--ordinal-cutpoints)
   - [8. Part C Continuous Pain Monitoring (11 Unseen 25-Min Sessions)](#8-part-c-continuous-pain-monitoring-11-unseen-25-min-sessions-3391-windows)
+  - [9. Hold-Out Robustness, Calibration & Identity-Leakage Audit](#9-hold-out-robustness-calibration--identity-leakage-audit)
 - [Visualizations](#-visualizations)
 - [Scientific & Viva FAQ](#-scientific--viva-faq)
 - [Repository Structure](#-repository-structure)
@@ -228,6 +229,45 @@ Evaluated with `5.52s` windows every `5.0s` (`78.6%` `BL1` baseline / `21.4%` ac
 | **`Multimodal_CNN` (`reg`)** | Per-window → Rolling 45s | 27.37% → **60.31%** | 0.1782 | 2.225 → **1.240** | **3.54 ms** |
 | **`Multimodal_CNN` (`full`)** | Per-window → Rolling 45s | 13.80% → **47.36%** | 0.1570 | 2.583 → **1.743** | 3.55 ms |
 
+### 9. Hold-Out Robustness, Calibration & Identity-Leakage Audit
+
+Script: [`src/eval_holdout_suite.py`](src/eval_holdout_suite.py) • Report: [`outputs/holdout_suite/holdout_suite_report.json`](outputs/holdout_suite/holdout_suite_report.json) *(all `26,000` clips / `77` canonical subjects; CPU runtime `18.33 s`)*
+
+#### A. True 77-Fold Leave-One-Subject-Out (LOSO) *(Strict Zero-Leakage)*
+
+| Model / Feature Set | BinAcc | AUROC | 3-Cls | 5-Cls | Macro-F1 | `PA2` F1 | QWK |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `raw_pain_aus_36d` *(Ridge)* | 62.79% | 0.6607 | 47.15% | 25.54% | 0.2360 | 0.1536 | +0.1640 |
+| `norm_pain_aus_36d` *(Ridge, subj-norm)* | 65.55% | 0.7032 | 48.73% | 26.51% | 0.2465 | 0.1601 | +0.2127 |
+| `subj_bio_36d` *(Ridge)* | 74.50% | 0.8258 | 51.85% | 31.76% | 0.2779 | 0.1238 | +0.3702 |
+| `bio_plus_aus_72d` *(L2 LogReg / Ridge)* | 76.27% | 0.8446 | **53.59%** | **33.28%** | **0.3004** | **0.1679** | +0.3959 |
+| `stack_v2v3_30d` *(77-fold LogReg / Ridge)* | **79.44%** | **0.8809** | 52.91% | 33.23% | 0.2653 | 0.0906 | +0.4167 |
+| *Ref:* `cv5_simple_avg_v2v3_6model` *(pooled)* | 79.36% | 0.8784 | **53.87%** | **33.56%** | 0.2813 | 0.1110 | **+0.4295** |
+
+#### B. Few-Shot Subject Calibration *(Reported Separately — NOT Zero-Shot)*
+
+6-model `v2+v3` OOF ensemble across `77` subjects (calibration clips strictly excluded from evaluation; 5 random draws per `k`):
+
+| Protocol | BinAcc | AUROC | 3-Cls | 5-Cls | Macro-F1 | `PA2` F1 | QWK |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `0shot_raw` *(zero-leakage ref)* | 79.36% | 0.8784 | 53.87% | 33.56% | 0.2813 | 0.1110 | +0.4295 |
+| `0shot_unsupervised_center` *(0 labels)* | **79.90%** | **0.8841** | **54.99%** | 33.03% | 0.2290 | 0.0643 | +0.4107 |
+| `bl1_only_1shot` *(noisy single baseline)* | 75.24% | 0.8103 | 49.74% | 30.78% | 0.2627 | 0.1119 | +0.3581 |
+| `bl1_pa4_affine_1shot` *(`PA1–3` unseen)* | 77.12% | 0.8410 | 47.93% | 31.70% | **0.3122** | **0.1946** | +0.4191 |
+| `bl1_pa4_logitshift_5shot` | 79.72% | 0.8817 | 54.05% | 32.89% | 0.2851 | 0.1372 | +0.4259 |
+| `all5_bias_5shot` *(upper bound)* | 79.84% | 0.8816 | **54.99%** | **34.05%** | 0.2953 | 0.1374 | **+0.4467** |
+| `all5_affine_5shot` *(ordinal `rint(E[y])`)* | 79.84% | **0.8877** | 53.69% | 28.92% | 0.2690 | **0.3204** | +0.4315 |
+
+#### C. Random Clip Hold-Out *(Identity-Leakage Diagnostic Only — NOT Valid Accuracy)*
+
+| Feature Set | Subject-CV5 *(Valid)* | Random Clip CV5 *(LEAKY)* | 77-Way Subject-ID Probe *(chance 1.30%)* |
+| :--- | :---: | :---: | :---: |
+| `raw_pain_aus_36d` | 63.28% / 0.6621 / 25.69% | 62.96% / 0.6705 / 25.58% | **28.74%** *(22× chance)* |
+| `norm_pain_aus_36d` | 65.50% / 0.7015 / 26.35% | 65.94% / 0.7095 / 26.62% | 20.67% *(-8 pts after norm)* |
+| `subj_bio_36d` | 74.42% / 0.8255 / 31.64% | 74.62% / 0.8285 / 31.77% | **15.56%** *(most invariant)* |
+| `bio_plus_aus_72d` | 75.78% / 0.8418 / 33.11% | 76.40% / 0.8472 / 33.51% | 31.63% |
+| `v2v3_stack_logits_30d` | 79.19% / 0.8792 / 33.33% | 79.38% / 0.8835 / 33.48% | **39.55%** *(30× chance)* |
+
 ---
 
 ## 🖼️ Visualizations
@@ -288,11 +328,13 @@ Evaluated with `5.52s` windows every `5.0s` (`78.6%` `BL1` baseline / `21.4%` ac
 │   ├── summarize_cv5.py / summarize_v3_cv5.py
 │   ├── realtime_inference.py                 # Streaming predictor, BaselineBioNormalizer & sequential decode
 │   ├── run_full_pipeline.py                  # End-to-end v1/reg CLI runner
-│   └── run_part_c_baseline_eval.py           # 11-subject Part C rolling-baseline evaluation
+│   ├── run_part_c_baseline_eval.py           # 11-subject Part C rolling-baseline evaluation
+│   └── eval_holdout_suite.py                 # 77-fold LOSO, few-shot calibration & identity-leakage audit
 └── outputs/                                  # Verified CSV/JSON reports, training histories, logs & plots
     ├── final_v2_cv5_report.{csv,json}        # v2 5-fold CV mean ± std
     ├── final_v3_cv5_report.{csv,json}        # v3 5-fold CV mean ± std
     ├── v2_ensemble_cutpoints_report.json     # v2 ensemble + ordinal cut_f1 report
+    ├── holdout_suite/                        # 77-fold LOSO, few-shot calibration & leakage diagnostic JSON
     ├── calibration_ensemble/                 # Temperature scaling, τ, hybrid weights & 95% CIs
     ├── part_c_baseline_norm/                 # Part C rolling-baseline timelines & summaries
     ├── rtx6000_analysis/                     # ROC, confusion matrices & 25-epoch training curves
