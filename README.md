@@ -472,7 +472,7 @@ python3 -m src.run_part_c_baseline_eval
 | :--- | :--- |
 | **Complete Self-Contained Notebook** | [`BIOVID_OM_Complete_Project.ipynb`](BIOVID_OM_Complete_Project.ipynb) |
 | **Master Defense & Viva Guide** | [`BioVid_Defense_and_Viva_Comprehensive_Guide.pdf`](BioVid_Defense_and_Viva_Comprehensive_Guide.pdf) / [DOCX](BioVid_Defense_and_Viva_Comprehensive_Guide.docx) |
-| **Architecture Diagrams** | [`DOcs/BIOVID_A2.pdf`](DOcs/BIOVID_A2.pdf) / [`DOcs/BIOVID_Architecture_Diagram.docx`](DOcs/BIOVID_Architecture_Diagram.docx) |
+| **Architecture Diagrams & Report** | [`DOcs/report/BIOVID_A2.pdf`](DOcs/report/BIOVID_A2.pdf) / [`DOcs/report/`](DOcs/report/) |
 | **Final `v2` & `v3` 5-Fold CV Reports** | [`outputs/final_v2_cv5_report.csv`](outputs/final_v2_cv5_report.csv) / [`outputs/final_v3_cv5_report.csv`](outputs/final_v3_cv5_report.csv) |
 | **Extended Clinical & Ordinal CSV** | [`outputs/rtx6000_analysis/extended_clinical_metrics.csv`](outputs/rtx6000_analysis/extended_clinical_metrics.csv) |
 
