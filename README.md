@@ -6,8 +6,8 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.15%2Bcu132-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![GPU](https://img.shields.io/badge/NVIDIA-RTX%206000%20Ada%2048GB-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](https://www.nvidia.com/)
 [![MediaPipe](https://img.shields.io/badge/MediaPipe-Pain%20AUs%20(4%2F6%2F7%2F9%2F10%2F43)-0097A7?style=for-the-badge)](https://ai.google.dev/edge/mediapipe)
-[![Validation](https://img.shields.io/badge/5--Fold%20CV-77%20Subjects%20(Zero%20Leakage)-6E5494?style=for-the-badge)](#5-5-fold-subject-independent-cross-validation-77-subjects)
-[![Compute](https://img.shields.io/badge/Logged%20Training-570%20Epochs%20%7C%2036.8%20hrs-orange?style=for-the-badge)](#experiment-progression)
+[![Validation](https://img.shields.io/badge/77--Fold%20LOSO-26%2C000%20Clips%20(Zero%20Leakage)-6E5494?style=for-the-badge)](#10-77-fold-loso-neural-v4-v5-v6-gbdt--ultimate-mega-ensemble)
+[![Champion](https://img.shields.io/badge/v6%20Ultimate-82.28%25%20Bin%20%7C%200.9088%20AUC%20%7C%2036.33%25%205--Cls-brightgreen?style=for-the-badge)](#-headline-results)
 
 **An end-to-end, strictly subject-independent multimodal deep learning benchmark on the BioVid Heat Pain Database (Parts A–C unified: 26,000 aligned 16-frame clips, 77 canonical subjects) combining video transformers, 3D CNNs, facial emotion embeddings, real MediaPipe pain Action Units, and subject-baseline-normalized physiological telemetry.**
 
@@ -34,6 +34,7 @@
   - [7. Calibration, Threshold Tuning & Ordinal Cutpoints](#7-calibration-threshold-tuning--ordinal-cutpoints)
   - [8. Part C Continuous Pain Monitoring (11 Unseen 25-Min Sessions)](#8-part-c-continuous-pain-monitoring-11-unseen-25-min-sessions-3391-windows)
   - [9. Hold-Out Robustness, Calibration & Identity-Leakage Audit](#9-hold-out-robustness-calibration--identity-leakage-audit)
+  - [10. 77-Fold LOSO Neural, `v4`, `v5`, `v6` GBDT & Ultimate Mega-Ensemble](#10-77-fold-loso-neural-v4-v5-v6-gbdt--ultimate-mega-ensemble)
 - [Visualizations](#-visualizations)
 - [Scientific & Viva FAQ](#-scientific--viva-faq)
 - [Repository Structure](#-repository-structure)
@@ -56,16 +57,17 @@ Automated pain intensity estimation from non-verbal cues is difficult because he
 
 ## 🏆 Headline Results
 
-| Clinical / Research Metric | Earlier `BioVid-DL/` Baseline | Best Single-Split Result (`3,400` clips, `12` unseen subj.) | Best 5-Fold CV (`77` subjects, `mean ± std`) |
-| :--- | :---: | :---: | :---: |
-| **Binary Triage (`BL1` vs `PA4`) Acc** | 65.00% | **82.87%** *(`full_3D_CNN` cal)* / **82.43%** *(`P1+P2 v2`)* | **78.80% ± 3.59%** *(`videoSwin_v2`)* |
-| **Binary AUROC (`BL1` vs `PA4`)** | 0.7040 | **0.8975** `[0.816, 0.960]` *(`3D_CNN_v2`)* | **0.8730 ± 0.0300** *(`ALL v2+v3` 6-model)* |
-| **3-Class Triage Acc** | ~45% | **53.91%** *(`3D_CNN_v3`)* / **53.79%** *(`P2 v2+v3`)* | **53.43% ± 2.02%** *(`ALL v2+v3` 6-model)* |
-| **5-Class Pain Accuracy** | 23.50% | **34.71%** *(`P2 v2+v3`)* / **33.97%** *(`Multimodal_CNN_v3`)* | **33.21% ± 1.62%** *(`ALL v2+v3` 6-model)* |
-| **5-Class Macro-F1** | 0.1919 | **0.3190** *(`v2 ens. + cut_f1`)* / **0.3130** *(`MM_v3` raw)* | **0.2794 ± 0.0235** *(`videoSwin_v3` raw)* |
-| **Ordinal Agreement (`QWK`)** | +0.1820 | **+0.4791** *(`v2 3D+Swin + cut_f1`)* / **+0.4522** *(`3D_CNN_v2`)* | **+0.4199 ± 0.0592** *(`videoSwin_v2`)* |
-| **Mid-Class `PA2` F1** | — | **0.2389** *(`3D_CNN_v3` raw)* / **0.2230** *(`MM_v3` raw)* | **0.1494 ± 0.0581** *(`videoSwin_v3` raw)* |
-| **Part C Streaming (11 × ~25 min)** | — | **61.43%** *(`videoSwin`, 8.94 ms)* / **60.31%** *(`MM_reg`, 3.54 ms)* | — |
+| Clinical / Research Metric | Earlier `BioVid-DL/` Baseline | Best Single-Split (`12` subj.) | Best 5-Fold CV (`77` subj.) | **Champion `v6 ULTIMATE` (77-Fold LOSO, `26k` clips)** |
+| :--- | :---: | :---: | :---: | :---: |
+| **Binary Triage (`BL1` vs `PA4`) Acc** | 65.00% | **82.87%** *(`full_3D_CNN` cal)* | 78.80% ± 3.59% *(`videoSwin_v2`)* | **82.28%** *(k=10: **93.94%**)* |
+| **Binary AUROC (`BL1` vs `PA4`)** | 0.7040 | 0.8975 *(`3D_CNN_v2`)* | 0.8730 ± 0.0300 *(`ALL v2+v3`)* | **0.9088** *(`v6_xgb_204d`: **0.9028**)* |
+| **3-Class Triage Acc (`0 \| 1–2 \| 3–4`)** | ~45% | 53.91% *(`3D_CNN_v3`)* | 53.43% ± 2.02% *(`ALL v2+v3`)* | **57.69%** *(0\|2\|4: **58.74%**, k=10: **67.31%**)* |
+| **5-Class Pain Accuracy (Exact)** | 23.50% | 34.71% *(`P2 v2+v3`)* | 33.21% ± 1.62% *(`ALL v2+v3`)* | **36.33%** *(k=10: **49.00%**, NLL **1.3997**)* |
+| **5-Class Within-1 (`±1` Ordinal Acc)** | — | — | — | **71.69%** *(MAE **1.058** levels)* |
+| **5-Class Macro-F1** | 0.1919 | 0.3190 *(`v2 + cut_f1`)* | 0.2794 ± 0.0235 *(`Swin_v3`)* | **0.3500** raw / **0.3617** *(`+ cut_f1`)* |
+| **Ordinal Agreement (`QWK`)** | +0.1820 | +0.4791 *(`v2 + cut_f1`)* | +0.4199 ± 0.0592 *(`Swin_v2`)* | **+0.4937** raw / **+0.5341** *(`+ cut_f1`)* |
+| **Mid-Class `PA2` F1** | — | 0.2389 *(`3D_CNN_v3`)* | 0.1494 ± 0.0581 *(`Swin_v3`)* | **0.2392** raw *(`cat_292d`)* / **0.2759** *(`+ cut_f1`)* |
+| **Part C Streaming (11 × ~25 min)** | — | **61.43%** *(`videoSwin`, 8.94 ms)* / **60.31%** *(`MM_reg`, 3.54 ms)* | — | — |
 
 ---
 
@@ -125,6 +127,10 @@ Total logged RTX 6000 Ada training: **`570` epochs / `36.82` GPU-hours** (plus ~
 | **`v2` (`server_rtx6000_v2` + CV5)** | 18-d bio stats, 3-way gate, `CE+MSE+CORAL`, 2-stage FT | 180 ep / 9.02 hrs | `3D_CNN_v2` **0.8975** AUROC / **+0.4522** QWK; `cut_f1` ens. **PA2 F1 `0.218`**, **QWK `+0.4791`** |
 | **`v3` (`server_rtx6000_v3` + CV5)** | Subject-baseline bio, MediaPipe AUs, pairwise ranking | 180 ep / 8.99 hrs | `MM_v3` **33.97%** 5-Cls / **0.313** Macro-F1; `3D_CNN_v3` **53.91%** 3-Cls / **0.239** `PA2` F1 |
 | **`v2 + v3` Hybrid Ensemble** | Combines `v2` extreme precision + `v3` mid-class AUs/ranking | <1 min | **34.71%** orig 5-Cls; **0.8730** CV AUROC / **53.43%** CV 3-Cls / **33.21%** CV 5-Cls |
+| **Neural 77-Fold LOSO (`Bio+AU`, Frozen & E2E Video)** | Full 77-fold subject-independent Bio+AU, frozen Kinetics & E2E `3D_CNN`/`videoSwin` | ~75 hrs | `Bio+AU` **77.25% / 33.25%**; Frozen ens. **77.31% / 33.76%**; E2E `3D_CNN` **74.95%**; E2E `Swin` **75.55%** |
+| **`v4` SSL BioMAE + 60-d Physio + Peak + Soft-Ord** | Unlabeled `BioMAE-1D`, 60-d phasic EDA/HRV/EMG, peak-window (`2–5 s`), Gaussian `σ=0.65` | 16.9 min | **78.57% / 0.8745 / 55.09% / 33.77% / `+0.4785` `cut_f1` QWK** |
+| **`v5` Ablations, Multi-Seed, `DINOv2`, CrossAttn & GBDT** | 6 ablations, 3-seed `v4`, `DINOv2-base`, 5-token Transformer, `HistGradientBoosting` `204-d` | ~3.4 hrs | `v5_gbdt_204d` **81.44% / 0.9005 / 35.17%**; `ULTIMATE v5` **82.06% / 0.9064 / 35.85% / `+0.5315` QWK** |
+| **`v6` Multimodal GBDT + Ultimate Mega-Ensemble** | `CatBoost` + `XGBoost` + `LightGBM` + `HGB` + `ExtraTrees` (`204-d` & in-fold PCA `292-d`) + nested stacking | 35.7 min | **`v6_cat_204d` 35.98% 5-Cls**; **`v6 ULTIMATE` 82.28% / 0.9088 / 57.69% / 36.33% / `+0.5341` QWK** |
 
 ---
 
@@ -268,6 +274,68 @@ Script: [`src/eval_holdout_suite.py`](src/eval_holdout_suite.py) • Report: [`o
 | `bio_plus_aus_72d` | 75.78% / 0.8418 / 33.11% | 76.40% / 0.8472 / 33.51% | 31.63% |
 | `v2v3_stack_logits_30d` | 79.19% / 0.8792 / 33.33% | 79.38% / 0.8835 / 33.48% | **39.55%** *(30× chance)* |
 
+### 10. 77-Fold LOSO Neural, `v4`, `v5`, `v6` GBDT & Ultimate Mega-Ensemble
+
+Sources: [`outputs/server_rtx6000_neural_holdout/FINAL_MEGA_ENSEMBLE_REPORT.json`](outputs/server_rtx6000_neural_holdout/FINAL_MEGA_ENSEMBLE_REPORT.json) • [`outputs/server_rtx6000_v5_upgrade/ultimate_ensemble/ULTIMATE_MEGA_ENSEMBLE_REPORT.json`](outputs/server_rtx6000_v5_upgrade/ultimate_ensemble/ULTIMATE_MEGA_ENSEMBLE_REPORT.json) • [`outputs/server_rtx6000_v6_gbdt/V6_FINAL_LEADERBOARD.json`](outputs/server_rtx6000_v6_gbdt/V6_FINAL_LEADERBOARD.json) *(strict zero-leakage **77-fold LOSO** across all `26,000` clips / `77` canonical subjects)*
+
+#### A. Complete 77-Fold LOSO Leaderboard
+
+| Model / Ensemble | BinAcc | AUROC | 3-Cls | 5-Cls | Macro-F1 | `PA2` F1 | QWK | NLL |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `loso77_e2e_3D` *(E2E raw video, 5 ep)* | 74.95% | 0.8365 | 49.70% | 31.35% | 0.2893 | 0.1660 | +0.3753 | 1.6882 |
+| `loso77_e2e_Swin` *(E2E raw video, 5 ep)* | 75.55% | 0.8385 | 51.87% | 32.33% | 0.2934 | 0.1426 | +0.3829 | 1.5980 |
+| `loso77_bio_au` *(Bio+AU, no video!)* | 77.25% | 0.8492 | 53.52% | 33.25% | 0.3151 | 0.1833 | +0.4028 | 1.5384 |
+| `loso77_frozen_3D` *(Kinetics-400 + Bio/AU/Emo)* | 76.67% | 0.8520 | 53.42% | 33.33% | 0.3109 | 0.1464 | +0.3996 | 1.5355 |
+| `loso77_frozen_Swin` *(Kinetics-400 + Bio/AU/Emo)* | 77.07% | 0.8586 | 53.50% | 33.17% | 0.3098 | 0.1669 | +0.4025 | 1.5177 |
+| `v4_ssl_soft_peak` *(SSL BioMAE + 60-d + Soft-Ord)* | 78.57% | 0.8745 | 55.09% | 33.77% | 0.3083 | 0.1152 | +0.4443 | 1.4778 |
+| `v4_multiseed3` *(seeds 101/202/303)* | 79.77% | 0.8803 | 55.61% | 34.53% | 0.3170 | 0.1239 | +0.4570 | 1.4643 |
+| `v5_dinov2_only_gated` *(`DINOv2-base`)* | 79.24% | 0.8780 | 54.96% | 34.02% | 0.3098 | 0.1213 | +0.4480 | 1.4752 |
+| `v5_crossattn_5tok` *(5-token Transformer)* | 78.60% | 0.8689 | 54.04% | 34.11% | 0.3271 | 0.1317 | +0.4515 | 1.5057 |
+| `v5_gbdt_204d` *(`HistGradientBoosting`)* | 81.44% | 0.9005 | 56.16% | 35.17% | 0.3456 | 0.2287 | +0.4679 | 1.4372 |
+| `v6_hgb_292d` *(in-fold PCA + 204-d)* | 81.70% | 0.8996 | 56.47% | 35.21% | 0.3459 | 0.2265 | +0.4668 | 1.4348 |
+| `v6_et_292d` *(`ExtraTrees`)* | 77.91% | 0.8725 | 55.37% | 34.21% | 0.3307 | 0.2005 | +0.4421 | 1.4621 |
+| `v6_lgb_292d` *(`LightGBM`)* | 81.76% | 0.9013 | 56.74% | 35.70% | 0.3504 | 0.2287 | +0.4736 | 1.4277 |
+| `v6_xgb_204d` *(`XGBoost` GPU)* | 81.69% | **0.9028** | 56.93% | 35.70% | 0.3495 | 0.2224 | +0.4772 | 1.4149 |
+| `v6_xgb_292d` *(`XGBoost` GPU, PCA)* | 81.54% | 0.9022 | 57.10% | 35.95% | 0.3514 | 0.2266 | +0.4770 | 1.4159 |
+| **`v6_cat_204d`** *(`CatBoost` GPU)* | 81.37% | 0.9015 | **57.16%** | **35.98%** | **0.3538** | 0.2381 | **+0.4838** | **1.4098** |
+| `v6_cat_292d` *(`CatBoost` GPU, PCA)* | 81.50% | 0.9007 | **57.18%** | 35.88% | 0.3520 | **0.2392** | +0.4828 | 1.4131 |
+| **`ULTIMATE v5`** *(11-model, nested simplex)* | 82.06% | 0.9064 | 57.40% | 35.85% | 0.3434 *(cut: **0.3623**)* | 0.1959 *(cut: 0.2634)* | +0.4866 *(cut: +0.5315)* | — |
+| **`v6 ULTIMATE`** *(17-model, nested simplex)* | **82.28%** | **0.9088** | **57.69%** | **36.33%** | **0.3500** *(cut: 0.3617)* | **0.2068** *(cut: **0.2759**)* | **+0.4937** *(cut: **+0.5341**)* | **1.3997** |
+
+*(Wilcoxon signed-rank across 77 subjects: **`ULTIMATE v5`** beats `Bio+AU`, `frozen_Swin`, `e2e_3D`, `e2e_Swin`, and `v4` at **`p < 1e-6`** on every metric; **`v6 ULTIMATE`** further improves QWK significantly over `ULTIMATE v5`, **`p = 0.0124`**.)*
+
+#### B. `v4` Ablation Study *(77-Fold LOSO — What Actually Drove the Jump?)*
+
+Source: [`outputs/server_rtx6000_v5_upgrade/models_loso77/v5_ablations_and_models.csv`](outputs/server_rtx6000_v5_upgrade/models_loso77/v5_ablations_and_models.csv)
+
+| Ablation | BinAcc | AUROC | 3-Cls | 5-Cls | Macro-F1 | QWK | `cut_f1` QWK / `PA2` |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`ablate_no_physio_v4`** *(drops 60-d EDA/HRV/EMG!)* | **76.01%** | **0.8516** | **52.83%** | **32.41%** | **0.2946** | **+0.3958** | +0.4353 / 0.2396 |
+| `ablate_ce_only` *(flat CE loss)* | 79.70% | 0.8797 | 55.98% | 34.79% | 0.3328 | +0.4486 | — |
+| `ablate_no_ssl` *(drops BioMAE-1D)* | 79.56% | 0.8808 | 54.68% | 33.95% | 0.2961 | +0.4386 | +0.4880 / 0.2474 |
+| `ablate_no_au_peak` *(drops peak-window AU)* | 79.73% | 0.8812 | 55.12% | 34.22% | 0.3095 | +0.4499 | +0.4821 / 0.2399 |
+| `ablate_sigma_050` | 79.23% | 0.8779 | 55.43% | 34.31% | 0.3062 | +0.4378 | +0.4861 / 0.2513 |
+| `ablate_sigma_085` | 79.01% | 0.8770 | 55.07% | 33.97% | 0.3175 | +0.4623 | +0.4877 / 0.2520 |
+
+> **Key Scientific Finding:** Dropping the **`60-d` phasic EDA / HRV / EMG** features caused the largest drop in the entire study (**`-3.25%` BinAcc, `-0.026` AUROC, `-1.8%` 5-Cls, `-0.054` QWK**).
+
+#### C. Clinical Triage, Multi-Clip Averaging & Expressive vs. Stoic Analysis *(`v6 ULTIMATE`, 100% Zero-Leakage)*
+
+| Clinical Metric | Score | Random Chance |
+| :--- | :---: | :---: |
+| **5-Class Within-1 (`±1` Ordinal Accuracy)** | **71.69%** *(MAE `1.058`)* | — |
+| **3-Class (`BL1 \| PA2 \| PA4`)** | **58.74%** | 33.3% |
+| **Binary (`BL1` vs `PA3–PA4` Mod–Severe)** | **78.64%** | 50.0% |
+| **Multi-Clip Avg `k = 3` *(~16 s)*** | **89.66%** Bin \| **63.13%** 3-Cls \| **42.74%** 5-Cls | — |
+| **Multi-Clip Avg `k = 5` *(~27 s)*** | **91.15%** Bin \| **64.92%** 3-Cls \| **46.35%** 5-Cls | — |
+| **Multi-Clip Avg `k = 10` *(~55 s)*** | **93.94%** Bin \| **67.31%** 3-Cls \| **49.00%** 5-Cls | — |
+| **Top-19 Expressive Subjects** *(`ULTIMATE v5`)* | **96.53%** Bin \| **0.9975** AUROC \| **46.83%** 5-Cls \| **+0.7124** QWK | — |
+| **Bottom-19 Stoic Subjects** *(`ULTIMATE v5`)* | **60.90%** Bin \| **0.6608** AUROC \| **24.11%** 5-Cls \| **+0.1539** QWK | — |
+
+#### D. Neural Few-Shot & Raw-RGB Identity-Leakage Diagnostic *(Reported Separately)*
+- **Neural Few-Shot Adaptation (`MM_v3` CV5 gate+head, `206 s`, NOT zero-shot):** `0-shot` `74.82% / 0.8284 / 31.44% / +0.3632 QWK` → `all5_5shot` **`75.88% / 0.8439 / 32.48% / 0.3207 MacF1 / 0.2538 PA2 / +0.3708 QWK`**.
+- **Deep Raw-RGB Random Clip Split (`77/77` overlap, LEAKY DIAGNOSTIC ONLY):** `MM_v3` jumped from valid CV5 `73.98% / 0.8280 / 52.03% / 31.35%` to leaky **`82.04% / 0.9249 / 60.04% / 37.04% / +0.5244 QWK`** — proving **`+8.06%` Bin / `+0.0969` AUROC / `+8.01%` 3-Cls / `+5.69%` 5-Cls** fake identity-leakage inflation!
+
 ---
 
 ## 🖼️ Visualizations
@@ -329,12 +397,29 @@ Script: [`src/eval_holdout_suite.py`](src/eval_holdout_suite.py) • Report: [`o
 │   ├── realtime_inference.py                 # Streaming predictor, BaselineBioNormalizer & sequential decode
 │   ├── run_full_pipeline.py                  # End-to-end v1/reg CLI runner
 │   ├── run_part_c_baseline_eval.py           # 11-subject Part C rolling-baseline evaluation
-│   └── eval_holdout_suite.py                 # 77-fold LOSO, few-shot calibration & identity-leakage audit
+│   ├── eval_holdout_suite.py                 # 77-fold LOSO, few-shot calibration & identity-leakage audit
+│   ├── extract_kinetics_embeddings.py        # Frozen Kinetics-400 r2plus1d_18 + swin3d_t + HSEmotion
+│   ├── extract_dinov2_embeddings.py          # Frozen DINOv2-base peak-window embeddings
+│   ├── extract_v4_physio_dynamics.py         # 60-d EDA/HRV/EMG phasic + 72-d peak-window AU dynamics
+│   ├── train_loso77_bio_au.py                # 77-fold LOSO Sensory3x1DCNN + PainAUEncoder
+│   ├── train_loso77_frozen_video.py          # 77-fold LOSO frozen 3D_CNN & videoSwin
+│   ├── train_loso77_e2e_video.py             # Resumable 77-fold E2E raw-video 3D_CNN & videoSwin
+│   ├── eval_neural_fewshot_adapt.py          # Neural few-shot gate+head adaptation (separate from zero-shot)
+│   ├── train_random_clip_diag.py             # Raw-RGB random clip leakage diagnostic ONLY
+│   ├── train_v4_ssl_soft_loso77.py           # SSL BioMAE-1D + peak-window + Gaussian soft ordinal LOSO-77
+│   ├── train_gbdt_loso77.py                  # HistGradientBoosting 204-d 77-fold LOSO
+│   ├── train_v5_ablations_and_crossattn.py   # 6 v4 ablations, 3-seed v4, DINOv2 & 5-token CrossAttn
+│   ├── train_v6_multimodal_gbdt.py           # CatBoost + XGBoost + LightGBM + HGB + ExtraTrees (204/292-d)
+│   ├── build_final_mega_ensemble.py          # Interim/final LOSO-77 mega-ensemble
+│   └── build_v5_ultimate_ensemble_and_stats.py  # Nested stacking, 95% CIs, Wilcoxon & failure analysis
 └── outputs/                                  # Verified CSV/JSON reports, training histories, logs & plots
     ├── final_v2_cv5_report.{csv,json}        # v2 5-fold CV mean ± std
     ├── final_v3_cv5_report.{csv,json}        # v3 5-fold CV mean ± std
     ├── v2_ensemble_cutpoints_report.json     # v2 ensemble + ordinal cut_f1 report
-    ├── holdout_suite/                        # 77-fold LOSO, few-shot calibration & leakage diagnostic JSON
+    ├── holdout_suite/                        # CPU 77-fold LOSO, few-shot calibration & leakage JSON
+    ├── server_rtx6000_neural_holdout/        # LOSO-77 Bio+AU, Frozen & E2E Video, v4 & Final Mega-Ens.
+    ├── server_rtx6000_v5_upgrade/            # v5 ablations, multi-seed, DINOv2, CrossAttn, GBDT & stats
+    ├── server_rtx6000_v6_gbdt/               # v6 CatBoost/XGBoost/LightGBM/HGB/ET & V6_FINAL_LEADERBOARD
     ├── calibration_ensemble/                 # Temperature scaling, τ, hybrid weights & 95% CIs
     ├── part_c_baseline_norm/                 # Part C rolling-baseline timelines & summaries
     ├── rtx6000_analysis/                     # ROC, confusion matrices & 25-epoch training curves
