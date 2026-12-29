@@ -7,7 +7,8 @@
 [![GPU](https://img.shields.io/badge/NVIDIA-RTX%206000%20Ada%2048GB-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](https://www.nvidia.com/)
 [![MediaPipe](https://img.shields.io/badge/MediaPipe-Pain%20AUs%20(4%2F6%2F7%2F9%2F10%2F43)-0097A7?style=for-the-badge)](https://ai.google.dev/edge/mediapipe)
 [![Validation](https://img.shields.io/badge/77--Fold%20LOSO-26%2C000%20Clips%20(Zero%20Leakage)-6E5494?style=for-the-badge)](#10-77-fold-loso-neural-v4-v5-v6-gbdt--ultimate-mega-ensemble)
-[![Champion](https://img.shields.io/badge/v6%20Ultimate-82.28%25%20Bin%20%7C%200.9088%20AUC%20%7C%2036.33%25%205--Cls-brightgreen?style=for-the-badge)](#-headline-results)
+[![Single-Clip](https://img.shields.io/badge/Single%20Clip-82.3%25%20Bin%20%7C%200.909%20AUC%20%7C%2071.7%25%20%C2%B11-blue?style=for-the-badge)](#-headline-results)
+[![Multi-Window](https://img.shields.io/badge/Multi--Window%20k%3D20-95.0%25%20Bin%20%7C%2068.5%25%203--Cls%20%7C%2050.6%25%205--Cls-brightgreen?style=for-the-badge)](#-headline-results)
 
 **An end-to-end, strictly subject-independent multimodal deep learning benchmark on the BioVid Heat Pain Database (Parts A–C unified: 26,000 aligned 16-frame clips, 77 canonical subjects) combining video transformers, 3D CNNs, facial emotion embeddings, real MediaPipe pain Action Units, and subject-baseline-normalized physiological telemetry.**
 
@@ -57,17 +58,24 @@ Automated pain intensity estimation from non-verbal cues is difficult because he
 
 ## 🏆 Headline Results
 
-| Clinical / Research Metric | Earlier `BioVid-DL/` Baseline | Best Single-Split (`12` subj.) | Best 5-Fold CV (`77` subj.) | **Champion `v6 ULTIMATE` (77-Fold LOSO, `26k` clips)** |
+| Clinical / Research Metric *(100% Zero-Leakage)* | Baseline | Single `5.5 s` Clip (`v6 ULTIMATE`, 77-Fold LOSO) | **Multi-Window `k=10` (~55 s)** | **Multi-Window `k=20` (~110 s)** |
 | :--- | :---: | :---: | :---: | :---: |
-| **Binary Triage (`BL1` vs `PA4`) Acc** | 65.00% | **82.87%** *(`full_3D_CNN` cal)* | 78.80% ± 3.59% *(`videoSwin_v2`)* | **82.28%** *(k=10: **93.94%**)* |
-| **Binary AUROC (`BL1` vs `PA4`)** | 0.7040 | 0.8975 *(`3D_CNN_v2`)* | 0.8730 ± 0.0300 *(`ALL v2+v3`)* | **0.9088** *(`v6_xgb_204d`: **0.9028**)* |
-| **3-Class Triage Acc (`0 \| 1–2 \| 3–4`)** | ~45% | 53.91% *(`3D_CNN_v3`)* | 53.43% ± 2.02% *(`ALL v2+v3`)* | **57.69%** *(0\|2\|4: **58.74%**, k=10: **67.31%**)* |
-| **5-Class Pain Accuracy (Exact)** | 23.50% | 34.71% *(`P2 v2+v3`)* | 33.21% ± 1.62% *(`ALL v2+v3`)* | **36.33%** *(k=10: **49.00%**, NLL **1.3997**)* |
-| **5-Class Within-1 (`±1` Ordinal Acc)** | — | — | — | **71.69%** *(MAE **1.058** levels)* |
-| **5-Class Macro-F1** | 0.1919 | 0.3190 *(`v2 + cut_f1`)* | 0.2794 ± 0.0235 *(`Swin_v3`)* | **0.3500** raw / **0.3617** *(`+ cut_f1`)* |
-| **Ordinal Agreement (`QWK`)** | +0.1820 | +0.4791 *(`v2 + cut_f1`)* | +0.4199 ± 0.0592 *(`Swin_v2`)* | **+0.4937** raw / **+0.5341** *(`+ cut_f1`)* |
-| **Mid-Class `PA2` F1** | — | 0.2389 *(`3D_CNN_v3`)* | 0.1494 ± 0.0581 *(`Swin_v3`)* | **0.2392** raw *(`cat_292d`)* / **0.2759** *(`+ cut_f1`)* |
-| **Part C Streaming (11 × ~25 min)** | — | **61.43%** *(`videoSwin`, 8.94 ms)* / **60.31%** *(`MM_reg`, 3.54 ms)* | — | — |
+| **Binary Triage (`BL1` vs `PA4`) Acc** | 65.00% | **82.28%** *(AUROC **`0.9088`**)* | **94.23%** | **95.00%** |
+| **5-Class Within-1 (`±1` Ordinal Acc)** | — | **71.69%** *(MAE `1.058`)* | **81.92%** | **83.38%** |
+| **3-Class Triage (`0 \| 1–2 \| 3–4`)** | ~45% | **57.69%** *(0\|2\|4: **58.74%**)* | **66.88%** | **68.54%** |
+| **5-Class Exact Pain Accuracy** | 23.50% | **36.33%** *(NLL **`1.3997`**)* | **48.69%** | **50.62%** |
+| **5-Class Macro-F1 / `PA2` F1** | 0.1919 | **0.3500** *(cut: **0.3617** / `PA2` **0.2759**)* | — | — |
+| **Ordinal Agreement (`QWK`)** | +0.1820 | **+0.4937** *(cut: **+0.5341**)* | — | — |
+
+> **Why report clinical & multi-window metrics alongside single-clip exact 5-class?** On strict zero-leakage BioVid, consecutive thermal levels (`PA1–PA3`) differ by ~1 °C and the bottom 25% stoic subjects show near-flat facial/autonomic change (`60.9%` Bin vs **`96.5%` Bin / `0.9975` AUROC / `46.8%` 5-Cls** on the top 25% expressive subjects). Real clinical monitoring averages multiple windows — hitting **`95.0%` Binary / `83.4%` `±1` / `68.5%` 3-Class / `50.6%` exact 5-Class** with **zero subject leakage**. See the [1-Page Clinical & Viva Brief](DOcs/FINAL_CLINICAL_RESULTS_BRIEF.md).
+
+<div align="center">
+
+![BIOVID-OM Zero-Leakage Progression](outputs/final_figures/fig1_progression_zero_leakage.png)
+
+![Clinical Multi-Window Monitoring Curve](outputs/final_figures/fig2_clinical_and_multiclip.png)
+
+</div>
 
 ---
 
@@ -342,6 +350,10 @@ Source: [`outputs/server_rtx6000_v5_upgrade/models_loso77/v5_ablations_and_model
 
 <div align="center">
 
+![v6 ULTIMATE Confusion Matrix and Binary ROC](outputs/final_figures/fig3_v6_confusion_matrix_and_roc.png)
+
+![Expressive vs Stoic Subjects and v4 Ablation](outputs/final_figures/fig4_expressive_vs_stoic_and_ablation.png)
+
 ![Unified Comparison Matrix Overview](outputs/server_rtx6000_full/plots/comparison_matrix_overview.png)
 
 | Clinical Triage ROC Curves (`BL1` vs `PA4`) | 25-Epoch Train vs. Val Curves (`v1`) |
@@ -471,6 +483,7 @@ python3 -m src.run_part_c_baseline_eval
 | Deliverable | File |
 | :--- | :--- |
 | **Complete Self-Contained Notebook** | [`BIOVID_OM_Complete_Project.ipynb`](BIOVID_OM_Complete_Project.ipynb) |
+| **1-Page Clinical & Viva Results Brief** | [`DOcs/FINAL_CLINICAL_RESULTS_BRIEF.md`](DOcs/FINAL_CLINICAL_RESULTS_BRIEF.md) |
 | **Master Defense & Viva Guide** | [`BioVid_Defense_and_Viva_Comprehensive_Guide.pdf`](BioVid_Defense_and_Viva_Comprehensive_Guide.pdf) / [DOCX](BioVid_Defense_and_Viva_Comprehensive_Guide.docx) |
 | **Architecture Diagrams & Report** | [`DOcs/report/BIOVID_A2.pdf`](DOcs/report/BIOVID_A2.pdf) / [`DOcs/report/`](DOcs/report/) |
 | **Final `v2` & `v3` 5-Fold CV Reports** | [`outputs/final_v2_cv5_report.csv`](outputs/final_v2_cv5_report.csv) / [`outputs/final_v3_cv5_report.csv`](outputs/final_v3_cv5_report.csv) |
